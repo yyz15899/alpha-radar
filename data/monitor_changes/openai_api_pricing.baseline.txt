@@ -74,6 +74,8 @@ $1.375 / 1M tokens for cached inputs
 $10.00 / 1M tokens
 $10.00 / 1M tokens for inputs
 $10.00 / 1M tokens for outputs
+$100
+$100/month if billed annually. $125/month if billed monthly.
 $11.00 / 1M tokens
 $11.00 / 1M tokens for inputs
 $12.00 / 1M tokens for outputs
@@ -93,9 +95,11 @@ $2.50 / 1M tokens for inputs
 $2.50 / 1M tokens for inputs
 $2.50 / 1M tokens for inputs
 $2.64 / 1M tokens for outputs
+$20
 $20 per paid Standard seat and $100 per paid Premium seat per month, pooled up to $500 per workspace. Annual plans receive a year’s credits upfront.
 $20.00 / 1M tokens
 $20.00 / 1M tokens for outputs
+$20/month if billed annually. $25/month if billed monthly.
 $22.00 / 1M tokens for outputs
 $24.00 / 1M tokens for outputs
 $26.40 / 1M tokens for outputs
@@ -690,7 +694,6 @@ Livestreams
 Looking for personal plans?
 Lowes
 Malti
-Manage Cookies
 Marketing
 Match Group
 Melayu
@@ -1154,6 +1157,7 @@ You can purchase ChatGPT Go, Plus, Pro, or Business with any major credit card. 
 YouTube
 Your Business plan now gives you 3x as much usage with GPT-6.3 Astra as with GPT-6.2 Astra.
 Your Business plan now gives you 3x as much usage with GPT-6.3 Astra as with GPT-6.2 Astra.
+Your privacy choices
 Zendesk
 [embedded]
 and our
@@ -1201,12 +1205,6 @@ to learn more.
 ~320 pages of text
 ~320 pages of text
 ~40 pages of text
-¥15,250
-¥15,250
-¥15,250/month if billed annually. ¥19,250/month if billed monthly.
-¥3,050
-¥3,050
-¥3,050/month if billed annually. ¥3,850/month if billed monthly.
 íslenska
 čeština
 Ελληνικά
