@@ -1,0 +1,210 @@
+# =====================================================================
+# config/monitors.yaml —— 网页蹲守 / 变更检测目标
+# 【与 sources.yaml 的分工】
+#   - sources.yaml = 每日雷达内容采集（写日报 / CSV）
+#   - 本文件 = 固定页面变更检测（哈希对比，有实质变化才告警）
+#   - 同一 RSS/Release 两边可并存：雷达收录资讯；监控检测“有新版本”
+# 【Phase 2 抓取优先级】
+#   - 若条目含 markdown_url（DeepSeek / xAI 等），优先抓 markdown_url（更干净、更稳）
+#   - 其次才用 url 的 HTML；Playwright 仅作可选回退（见 requirements-optional.txt）
+# Phase 0 实测可用 URL 见 docs/SOURCE_RESEARCH.md
+# =====================================================================
+
+version: 1
+
+defaults:
+  timeout_seconds: 25
+  max_retries: 2                 # 连续失败 3 次即记录原因并切换 fallback
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  first_run_baseline_only: true  # 首次运行只建基线，不推送
+  # 降噪：忽略这些正则匹配到的内容（时间戳、随机 token 等）
+  ignore_patterns:
+    - "\\b\\d{10,13}\\b"
+    - "Ray ID:\\s*[0-9a-f]+"
+
+monitors:
+  # ---------------- OpenAI ----------------
+  - id: openai_model_release_notes
+    name: "OpenAI 模型发布说明（Help Center）"
+    vendor: openai
+    url: "https://help.openai.com/en/articles/9624314-model-release-notes"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: html_text
+    selector: "article"
+    note: "platform.openai.com/docs/changelog 从 Phase 0 测试出口返回 403（Cloudflare 拦截），改用 Help Center 发布说明。"
+  - id: openai_news
+    name: "OpenAI News RSS"
+    vendor: openai
+    url: "https://openai.com/news/rss.xml"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: feed
+  - id: openai_api_pricing
+    name: "OpenAI API 定价"
+    vendor: openai
+    url: "https://openai.com/api/pricing/"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: raw_embedded
+    note: "会跳转到 openai.com/business/pricing/#api。API 单价（如 Input: $x / 1M tokens）在原始 HTML 的脚本数据中，可见文本里只有席位价格。"
+  - id: openai_python_releases
+    name: "openai-python SDK Releases"
+    vendor: openai
+    url: "https://github.com/openai/openai-python/releases.atom"
+    enabled: true
+    role: fallback
+    fetch: http
+    extract: feed
+  - id: openai_status
+    name: "OpenAI 状态页事件"
+    vendor: openai
+    url: "https://status.openai.com/history.rss"
+    enabled: false
+    role: optional
+    fetch: http
+    extract: feed
+
+  # ---------------- Anthropic ----------------
+  - id: claude_changelog
+    name: "Claude Changelog"
+    vendor: anthropic
+    url: "https://claude.com/changelog"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: html_text
+  - id: claude_changelog_rss
+    name: "Claude Changelog RSS"
+    vendor: anthropic
+    url: "https://claude.com/changelog/rss.xml"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: feed
+  - id: claude_pricing
+    name: "Claude 套餐与定价"
+    vendor: anthropic
+    url: "https://www.anthropic.com/pricing"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: html_text
+    note: "跳转到 claude.com/pricing。"
+  - id: anthropic_api_release_notes
+    name: "Anthropic API Release Notes（开发者文档）"
+    vendor: anthropic
+    url: "https://platform.claude.com/docs/en/release-notes/overview"
+    enabled: false
+    role: fallback
+    fetch: http
+    extract: html_text
+    note: "Phase 0 测试出口被重定向到 claude.com/app-unavailable-in-region（地区不可用）。GitHub Actions（美国）可能可用，Phase 2 上线后需复核；默认关闭。"
+  - id: anthropic_api_pricing_docs
+    name: "Anthropic API 定价（开发者文档）"
+    vendor: anthropic
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+    enabled: false
+    role: fallback
+    fetch: http
+    extract: html_text
+    note: "同样被重定向到地区不可用页；默认关闭，待 GitHub Actions 复核。"
+  - id: anthropic_sdk_releases
+    name: "anthropic-sdk-python Releases"
+    vendor: anthropic
+    url: "https://github.com/anthropics/anthropic-sdk-python/releases.atom"
+    enabled: true
+    role: fallback
+    fetch: http
+    extract: feed
+
+  # ---------------- Google Gemini ----------------
+  - id: gemini_changelog
+    name: "Gemini API Release notes"
+    vendor: google
+    url: "https://ai.google.dev/gemini-api/docs/changelog"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: raw_embedded
+    note: "跳转到 aistudio.google.com/docs/changelog。静态 HTML 的可见文本只有标题，但正文以 Markdown 形式嵌在原始 HTML 中；也可在 Phase 2 用 Playwright 渲染。"
+  - id: gemini_pricing
+    name: "Gemini Developer API pricing"
+    vendor: google
+    url: "https://ai.google.dev/gemini-api/docs/pricing"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: raw_embedded
+    note: "跳转到 aistudio.google.com/docs/pricing，价格表嵌在原始 HTML 中。"
+
+  # ---------------- DeepSeek ----------------
+  - id: deepseek_changelog
+    name: "DeepSeek API Change Log"
+    vendor: deepseek
+    url: "https://api-docs.deepseek.com/updates"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: html_text
+    markdown_url: "https://api-docs.deepseek.com/updates.md"
+  - id: deepseek_pricing
+    name: "DeepSeek Models & Pricing"
+    vendor: deepseek
+    url: "https://api-docs.deepseek.com/quick_start/pricing"
+    markdown_url: "https://api-docs.deepseek.com/quick_start/pricing.md"
+    note: "Phase 2 优先抓 markdown_url；HTML 为兜底。"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: html_text
+
+  # ---------------- xAI ----------------
+  - id: xai_release_notes
+    name: "xAI / Grok API Release notes"
+    vendor: xai
+    url: "https://docs.x.ai/docs/release-notes"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: html_text
+    markdown_url: "https://docs.x.ai/docs/release-notes.md"
+    note: "跳转到 docs.grok.com/developers/release-notes。"
+  - id: xai_models_pricing
+    name: "Grok models & pricing"
+    vendor: xai
+    url: "https://docs.x.ai/docs/models"
+    markdown_url: "https://docs.x.ai/docs/models.md"
+    note: "Phase 2 优先抓 markdown_url（若 404 再回退 HTML）；页面会跳转到 docs.grok.com/developers/models。"
+    enabled: true
+    role: primary
+    fetch: http
+    extract: html_text
+
+  # ---------------- 通用自定义网页模板 ----------------
+  # ---------------- 本地夹具（验收 / 回归，默认关闭）----------------
+  - id: fixture_local_changelog
+    name: "本地夹具 Changelog（tests/fixtures）"
+    vendor: fixture
+    url: "tests/fixtures/sample_changelog_v1.html"
+    enabled: false
+    role: optional
+    fetch: http
+    extract: html_text
+    selector: "#content"
+    note: "Phase 2 验收用。通过 ALPHA_RADAR_MONITOR_FORCE=fixture_local_changelog 强制启用；Round2 可改指向 v2 文件。"
+
+  - id: custom_example
+    name: "自定义网页监控示例（默认关闭）"
+    vendor: custom
+    url: "https://example.com/"
+    enabled: false
+    role: optional
+    fetch: http          # 若静态抓取拿不到内容，Phase 2 会支持改为 playwright
+    extract: html_text
+    selector: ""         # 可选：CSS 选择器，只监控页面某一块，例如 ".price" 或 "#content"
+    keyword: ""          # 可选：只在出现/消失某关键词时提醒
+    note: "复制本条，改 id、name、url 即可 10 秒添加商品降价 / 招聘 / 公告页监控。"

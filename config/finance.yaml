@@ -1,0 +1,155 @@
+# =====================================================================
+# config/finance.yaml —— 金融宏观指标、自选标的与阈值报警线配置
+# 说明：
+#   - provider 对应的接口均在 Phase 0（2026-12-24）实测过，详见 docs/SOURCE_RESEARCH.md
+#   - 阈值全部为示例，默认不启用具体数值（null），请按自己的策略填写
+#   - 静默原则：未触发阈值不单独报警，只汇总到日报底部；触发后带冷却期
+#   - Phase 3 已实现：src/collectors/finance_data.py 与 src/monitors/threshold_watcher.py 读取本文件
+#   - 阈值为 null 表示该规则不启用；daily_change_pct 表示单日涨跌幅绝对值达到该百分比即触发
+# =====================================================================
+
+version: 1
+
+defaults:
+  timeout_seconds: 20
+  max_retries: 2               # 连续失败 3 次即记录原因并切换 fallback_provider
+  alert_cooldown_hours: 24
+
+providers:
+  tencent_quote:
+    enabled: true
+    role: primary
+    url_template: "https://qt.gtimg.cn/q={symbols}"
+    encoding: gbk
+    note: "腾讯公开行情，支持 A 股/港股/美股指数，实测 200"
+  sina_quote:
+    enabled: true
+    role: primary
+    url_template: "https://hq.sinajs.cn/list={symbols}"
+    encoding: gbk
+    headers:
+      Referer: "https://finance.sina.com.cn"   # 新浪要求带 Referer
+    note: "新浪公开行情，支持 A 股/港股/美股指数、纽约黄金、在岸人民币、美债收益率，实测 200"
+  fred_csv:
+    enabled: true
+    role: primary
+    url_template: "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={start_date}"
+    user_agent: ""             # 重要：FRED 对浏览器 UA 不响应（实测超时），请使用客户端默认 UA
+    note: "FRED CSV 下载无需 API Key；FRED 官方 API 需要 Key，本项目不用"
+  frankfurter:
+    enabled: true
+    role: fallback
+    url_template: "https://api.frankfurter.dev/v1/latest?base={base}&symbols={symbols}"
+    note: "欧洲央行参考汇率，日频，实测 200"
+  csindex:
+    enabled: true
+    role: fallback
+    url_template: "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode={index_code}&startDate={start}&endDate={end}"
+    note: "中证指数官网历史行情，实测 200"
+  yahoo_chart:
+    enabled: true
+    role: fallback
+    url_template: "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1mo&interval=1d"
+    note: "yfinance 底层接口。Phase 0 测试出口被 Yahoo 以“中国大陆不可访问”拒绝（403），非浏览器 UA 返回 429；GitHub Actions（美国）预计可用，Phase 3 需复核"
+  eastmoney:
+    enabled: false
+    role: optional
+    url_template: "https://push2.eastmoney.com/api/qt/stock/get?secid={secid}&fields=f43,f57,f58,f169,f170,f60"
+    note: "实测连续 3 次 502 Bad Gateway，暂不启用"
+
+# ---------- 核心指数 ----------
+indices:
+  - id: sp500
+    name: "标普 500"
+    enabled: true
+    provider: tencent_quote
+    symbol: "usINX"
+    fallback_provider: sina_quote
+    fallback_symbol: "gb_$inx"
+    thresholds: { below: null, above: null, daily_change_pct: null }
+  - id: nasdaq_composite
+    name: "纳斯达克综合指数"
+    enabled: true
+    provider: tencent_quote
+    symbol: "usIXIC"
+    # 用户确认（Phase 0）：先用纳斯达克综合指数；Phase 3 在 GitHub Actions 美国节点再视情况补充纳斯达克 100
+    thresholds: { below: null, above: null, daily_change_pct: null }
+    note: "纳斯达克 100 在腾讯/新浪接口中的代码 Phase 0 未单独验证，暂用综合指数"
+  - id: csi300
+    name: "沪深 300"
+    enabled: true
+    provider: tencent_quote
+    symbol: "sh000300"
+    fallback_provider: sina_quote
+    fallback_symbol: "sh000300"
+    thresholds: { below: null, above: null, daily_change_pct: null }
+  - id: chinext
+    name: "创业板指"
+    enabled: false
+    provider: sina_quote
+    symbol: "sz399006"
+    thresholds: { below: null, above: null, daily_change_pct: null }
+  - id: hstech
+    name: "恒生科技指数"
+    enabled: true
+    provider: tencent_quote
+    symbol: "hkHSTECH"
+    fallback_provider: sina_quote
+    fallback_symbol: "rt_hkHSTECH"
+    thresholds: { below: null, above: null, daily_change_pct: null }
+
+# ---------- 宏观与避险锚 ----------
+macro:
+  - id: us10y
+    name: "10 年期美债收益率"
+    enabled: true
+    provider: fred_csv
+    series_id: "DGS10"
+    fallback_provider: sina_quote
+    fallback_symbol: "globalbd_us10yt"
+    unit: "%"
+    thresholds: { below: null, above: null, daily_change_pct: null }
+  - id: usd_index_broad
+    name: "美元指数（美联储广义贸易加权 DTWEXBGS）"
+    enabled: true
+    provider: fred_csv
+    series_id: "DTWEXBGS"
+    note: "FRED 广义美元指数，非 ICE DXY；更新有滞后（实测最新为 2026-12-18）"
+    thresholds: { below: null, above: null, daily_change_pct: null }
+  - id: gold
+    name: "纽约黄金（COMEX）"
+    enabled: true
+    provider: sina_quote
+    symbol: "hf_GC"
+    unit: "美元/盎司"
+    thresholds: { below: null, above: null, daily_change_pct: null }
+  - id: usdcny_onshore
+    name: "美元/人民币（在岸）"
+    enabled: true
+    provider: sina_quote
+    symbol: "fx_susdcny"
+    fallback_provider: frankfurter
+    thresholds: { below: null, above: null, daily_change_pct: null }
+  - id: usdcny_fred
+    name: "美元/人民币（FRED DEXCHUS，日频）"
+    enabled: false
+    provider: fred_csv
+    series_id: "DEXCHUS"
+    thresholds: { below: null, above: null, daily_change_pct: null }
+
+# ---------- 财经 / 宏观日历 ----------
+calendar:
+  - id: forexfactory_week
+    name: "本周全球财经日历（ForexFactory 公开 JSON 镜像）"
+    enabled: true
+    role: primary
+    url: "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+    # 用户确认：接受此第三方 JSON；实现时须加超时与异常跳过，并保留 FOMC 官方页兜底
+    filter_countries: ["USD", "CNY", "EUR", "JPY"]
+    min_impact: "High"          # High / Medium / Low
+  - id: fomc_calendar
+    name: "美联储 FOMC 会议日程"
+    enabled: true
+    role: primary
+    url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    fetch: http

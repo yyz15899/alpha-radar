@@ -1,0 +1,45 @@
+# 密钥与本地环境
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Playwright
+playwright-report/
+test-results/
+
+# 构建产物（GitHub Pages 看板输出目录，按需调整）
+site/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时文件
+*.log
+*.tmp
+
+# 正式运行数据必须纳入版本控制：
+# GitHub Actions 每次运行后执行 `git add data`，需要提交
+#   data/state.sqlite3、data/ai_projects.csv、data/daily/*.md、
+#   data/monitor_changes/*、data/weekly/*.md
+# 否则下次运行会丢失跨天去重记录和监控基线。因此这里不忽略它们。
+
+# dry-run 隔离目录与日志（永不提交）
+data/dry_run/
+logs/

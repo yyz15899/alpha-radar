@@ -1,0 +1,2607 @@
+# Gemini Developer API pricing
+## Gemini 2.5 Flash Image (Nano Banana) 🍌 {#gemini-2.5-flash-image}
+## Gemini 2.5 Flash Native Audio (Live API) {#gemini-2.5-flash-native-audio}
+## Gemini 2.5 Flash Preview TTS {#gemini-2.5-flash-preview-tts}
+## Gemini 2.5 Flash-Lite {#gemini-2.5-flash-lite}
+## Gemini 2.5 Pro Preview TTS {#gemini-2.5-pro-preview-tts}
+## Gemini 3 Flash Preview {#gemini-3-flash-preview}
+## Gemini 3 Pro Image (Nano Banana Pro) 🍌 {#gemini-3-pro-image}
+## Gemini 3.1 Flash Image (Nano Banana 2) 🍌 {#gemini-3.1-flash-image}
+## Gemini 3.1 Flash Lite Image (Nano Banana 2 Lite) 🍌 {#gemini-3.1-flash-lite-image}
+## Gemini 3.1 Flash TTS Preview {#gemini-3.1-flash-tts-preview}
+## Gemini 3.1 Flash-Lite {#gemini-3.1-flash-lite}
+## Gemini 3.1 Pro Preview {#gemini-3.1-pro-preview}
+## Gemini 3.5 Flash-Lite {#gemini-3.5-flash-lite}
+## Gemini 3.5 Live Translate {#gemini-3.5-live-translate-preview}
+## Gemini 3.5 Transcribe Live {#gemini-3.5-transcribe-live}
+## Gemini 3.5 Transcribe {#gemini-3.5-transcribe}
+## Gemini 3.6 Flash {#gemini-3.6-flash}
+## Gemini 3.8 Flash TTS {#gemini-3.8-flash-tts}
+## Gemini 3.8 Flash {#gemini-3.8-flash}
+## Gemini 3.8 Flash-Lite TTS {#gemini-3.8-flash-lite-tts}
+## Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking, and Gemini 3.1 Flash Live Preview {#gemini-3.8-live}
+## Gemini 4 Live Translate {#gemini-4-live-translate}
+## Gemini 4 Live {#gemini-4-live}
+## Gemini Carbon {#gemini-4-carbon}
+## Gemini Decision 1 {#gemini-decision}
+## Gemini Decision 2 {#gemini-decision-2}
+## Gemini Embedding 2 {#gemini-embedding-2}
+## Gemini Embedding {#gemini-embedding}
+## Gemini Helium {#gemini-helium}
+## Gemini Hydrogen {#gemini-4-hydrogen}
+## Gemini Live 1 {#gemini-live-1}
+## Gemini Live Duplex 1 {#gemini-live-duplex-1}
+## Gemini Nano Banana 2.1 🍌 {#gemini-nano-banana-2.1}
+## Gemini Nano Banana 3 🍌 {#gemini-nano-banana-3}
+## Gemini Neon {#gemini-4-neon}
+## Gemini Omni 1.2 Flash {#gemini-omni-1.2-flash}
+## Gemini Robotics ER 2 Preview {#gemini-robotics-er-2}
+## Gemini Robotics ER 2 Streaming Preview {#gemini-robotics-er-2-streaming}
+## Gemini Transcribe 1 {#gemini-transcribe-1}
+## Gemini Transcribe Live 1 {#gemini-transcribe-live-1}
+## Genie 4 {#genie-4}
+## Lyria 3 {#lyria-3}
+## Lyria 3.5 {#lyria-3-5}
+## Lyria 4 {#lyria-4}
+## Notes {#notes}
+## Pricing for agents {#pricing-for-agents}
+## Pricing for tools {#pricing-for-tools}
+## [Gemma 4](https://gemma.ai/models/gemma-4/model-card/) {#gemma-4}
+### How billing works {#duplex-billing}
+### Standby billing {#standby-billing}
+$0.01 (text / image / video)
+$0.01 (text / image / video)
+$0.01 (text / image / video)
+$0.0125 (text / image / video)
+$0.0125 (text / image / video)
+$0.015
+$0.018 (text / image / video)
+$0.0195 per image*
+$0.0195 per image*
+$0.02
+$0.02 per minute (see [Standby billing](/docs/models/gemini-live-duplex-1#standby-billing))
+$0.023/s for 360p at 1,931 tokens/s; $0.104/s for 1080p with upsampling at 8,688
+$0.025 (audio)
+$0.025 (audio)
+$0.025 (text / image / video)
+$0.0252 per 2K image,
+$0.0252 per 2K image,
+$0.03
+$0.03 (audio)
+$0.03 (audio)
+$0.03 (audio)
+$0.0375
+$0.0375
+$0.0375
+$0.0375
+$0.0375 (text)
+$0.0375 through December 31, 2026.
+$0.0375 through December 31, 2026.
+$0.0375 through December 31, 2026.
+$0.0375 through December 31, 2026.
+$0.039 per image*
+$0.04 per song
+$0.045 (text / image / video)
+$0.05
+$0.05 (audio)
+$0.05 (image/video)
+$0.05 (text / image / video)
+$0.05 (text / image / video)
+$0.05 (text / image / video)
+$0.05 (text / image / video)
+$0.05 (text / image / video)
+$0.05 through December 31, 2026. \\
+$0.0504 per 2K image,
+$0.0504 per 2K image,
+$0.0504 per image. Output images at 4K (4096x4096px) consume 3780 tokens and are
+$0.054 (audio)
+$0.0567 per 4K image,
+$0.067 per 1K image,
+$0.0702 per image*
+$0.075
+$0.075
+$0.075
+$0.075
+$0.075
+$0.075
+$0.075 per 1M tokens (implicit caching only, 95% discount)
+$0.075 starting January 1, 2027.
+$0.075 starting January 1, 2027.
+$0.075 starting January 1, 2027.
+$0.075 starting January 1, 2027.
+$0.075 through December 31, 2026.
+$0.075 through December 31, 2026.
+$0.08 per song
+$0.08 per song
+$0.09 (audio)
+$0.09 (text / image / video)
+$0.09 per minute, billed per second*
+$0.10
+$0.10
+$0.10
+$0.10
+$0.10
+$0.10
+$0.10 (audio)
+$0.10 (audio)
+$0.10 (audio)
+$0.10 (text / image / video)
+$0.10 per song*
+$0.10 starting January 1, 2027. \\
+$0.10 through December 31, 2026. \\
+$0.101 per 2K image,
+$0.105 per minute, billed per second ($0.09 audio + $0.015 video)*
+$0.113 per 4K image,
+$0.125 (text / image / video)
+$0.125 (text / image / video)
+$0.125 (text/image/video)
+$0.135
+$0.135
+$0.135 through December 31, 2026.
+$0.135 through December 31, 2026.
+$0.15
+$0.15
+$0.15 (audio)
+$0.15 (audio)
+$0.15 (audio)
+$0.15 (text / image / video / audio)
+$0.15 (text / image / video / audio)
+$0.15 (text / image)
+$0.15 (text / image)
+$0.15 starting January 1, 2027.
+$0.15 starting January 1, 2027.
+$0.18 (audio)
+$0.18 (text / image / video)
+$0.20
+$0.20
+$0.20
+$0.20
+$0.20 starting January 1, 2027. \\
+$0.20, prompts <= 200k tokens
+$0.20, prompts <= 200k tokens
+$0.20, prompts <= 200k tokens
+$0.225 ($0.00006 per image)
+$0.25 (audio)
+$0.25 (audio)
+$0.25 (text / image / video)
+$0.25 (text / image / video)
+$0.25 (text / image / video)
+$0.25 (text)
+$0.25 (text) through December 31, 2026.
+$0.25 (text) through December 31, 2026.
+$0.25 (text) through December 31, 2026.
+$0.25 (text) through December 31, 2026.
+$0.25 (text/image/video)
+$0.27
+$0.27 starting January 1, 2027.
+$0.27 starting January 1, 2027.
+$0.30 (audio)
+$0.30 (text / image / video / audio)
+$0.30 (text / image)
+$0.36
+$0.36, prompts <= 200k tokens
+$0.375 through December 31, 2026.
+$0.375 through December 31, 2026.
+$0.375 through December 31, 2026.
+$0.375 through December 31, 2026.
+$0.40
+$0.40, prompts > 200k
+$0.40, prompts > 200k
+$0.40, prompts > 200k
+$0.45 ($0.00012 per image)
+$0.45 (text / image / video)
+$0.50 (audio)
+$0.50 (audio)
+$0.50 (audio)
+$0.50 (text / image / video / audio) through December 31, 2026. \\
+$0.50 (text / image / video)
+$0.50 (text)
+$0.50 (text)
+$0.50 (text)
+$0.50 (text)
+$0.50 (text) starting January 1, 2027.
+$0.50 (text) starting January 1, 2027.
+$0.50 (text) starting January 1, 2027.
+$0.50 (text) starting January 1, 2027.
+$0.50 (text) through December 31, 2026.
+$0.50 (text) through December 31, 2026.
+$0.50 (text/image)
+$0.50 / 1,000,000 tokens per hour (storage price)
+$0.50 / 1,000,000 tokens per hour (storage price)
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\
+$0.54 (audio)
+$0.54 (text / image / video / audio)
+$0.54 (text / image)
+$0.72
+$0.72, prompts > 200k
+$0.75
+$0.75
+$0.75
+$0.75
+$0.75
+$0.75
+$0.75 (text and thinking)
+$0.75 (text)
+$0.75 (text)
+$0.75 (text)
+$0.75 (text/image/video)
+$0.75 (text/image/video)
+$0.75 starting January 1, 2027.
+$0.75 starting January 1, 2027.
+$0.75 starting January 1, 2027.
+$0.75 starting January 1, 2027.
+$0.75 through December 31, 2026.
+$0.75 through December 31, 2026.
+$0.90 (audio)
+$0.90 (text / image / video)
+$0.90 (text) through December 31, 2026.
+$0.90 (text) through December 31, 2026.
+$1.00 (audio)
+$1.00 (text / image / video / audio) starting January 1, 2027.
+$1.00 (text / image / video / audio) through December 31, 2026. \\
+$1.00 (text / image / video / audio) through December 31, 2026. \\
+$1.00 (text)
+$1.00 (text)
+$1.00 (text) starting January 1, 2027.
+$1.00 (text) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price)
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+$1.00 or $0.002/min (image/video)
+$1.00 or $0.002/min (image/video)
+$1.00 or ~$0.015/min (image/video at 1 FPS)
+$1.00, prompts <= 200k tokens
+$1.00, prompts <= 200k tokens
+$1.25
+$1.25
+$1.25 or $0.0019/min* (audio)
+$1.35 through December 31, 2026.
+$1.35 through December 31, 2026.
+$1.50
+$1.50
+$1.50
+$1.50
+$1.50
+$1.50
+$1.50
+$1.50
+$1.50 (text / image / video)
+$1.50 (text / reference image)
+$1.50 (text and thinking)
+$1.50 (text/image/video)
+$1.50 (text/image/video)
+$1.50 per 1M tokens
+$1.50 starting January 1, 2027.
+$1.50 starting January 1, 2027.
+$1.80 (audio)
+$1.80 (text) starting January 1, 2027.
+$1.80 (text) starting January 1, 2027.
+$1.80 / 1,000,000 tokens per hour (storage price)
+$1.80 / 1,000,000 tokens per hour (storage price)
+$1.80 / 1,000,000 tokens per hour (storage price)
+$1.875 through December 31, 2026.
+$1.875 through December 31, 2026.
+$1.875 through December 31, 2026.
+$1.875 through December 31, 2026.
+$10.00
+$10.00
+$10.00
+$10.00 (audio)
+$10.00 (audio)
+$10.00 (audio)
+$10.00 starting January 1, 2027.
+$10.00 starting January 1, 2027.
+$10.80 (audio) through December 31, 2026.
+$12.00 ($0.00079 per frame)
+$12.00 (audio)
+$12.00 (audio) starting January 1, 2027.
+$12.00 (text and thinking)
+$12.00 (video)*
+$12.00 or $0.002/min* (text)
+$12.00 or $0.018/min (audio)
+$12.00 or $0.018/min (audio)
+$12.00 or $0.018/min (audio)
+$12.00, prompts <= 200k tokens
+$120.00 (images)
+$13.50
+$13.50
+$13.50 starting January 1, 2027.
+$13.50 starting January 1, 2027.
+$14 / 1,000 search queries.
+$15.00
+$15.00 (images)
+$15.00 (images)
+$15.00 (images)
+$15.00 or $0.0026/min* (text)
+$16.20 (audio) through December 31, 2026.
+$17.50 (video, audio included)*
+$18.00 (audio) starting January 1, 2027.
+$18.00, prompts > 200k
+$2.00
+$2.00
+$2.00
+$2.00 (text / image / video / audio) starting January 1, 2027.
+$2.00 (text / image / video / audio) starting January 1, 2027.
+$2.00 (text)
+$2.00 (text/image),
+$2.00 or $0.003/min* (audio)
+$2.00, prompts <= 200k tokens
+$2.00, prompts > 200k tokens
+$2.00, prompts > 200k tokens
+$2.50
+$2.50 or $0.0038/min* (audio)
+$2.50 through December 31, 2026. \\
+$2.70
+$2.70
+$2.70
+$2.70 starting January 1, 2027.
+$2.70 starting January 1, 2027.
+$20.00
+$20.00 (audio)
+$20.00 (audio)
+$21.00 or $0.004/min* (text)
+$21.00 or $0.0315/min* (audio)
+$21.00 or $0.0315/min* (audio)
+$21.60 (audio) starting January 1, 2027.
+$21.60, prompts <= 200k tokens
+$27.00
+$3 (text and thinking)
+$3.00
+$3.00
+$3.00 (audio / video)
+$3.00 (audio) through December 31, 2026.
+$3.00 (audio) through December 31, 2026.
+$3.00 or $0.005/min (audio)
+$3.00 or $0.005/min (audio)
+$3.00 or $0.005/min (audio)
+$3.25 ($0.00008 per second)
+$3.50 or $0.005/min* (audio)
+$3.50 or $0.0053/min* (audio)
+$3.50 or $0.0053/min* (audio)
+$3.60, prompts <= 200k tokens
+$3.75
+$3.75
+$3.75
+$3.75
+$3.75 (text and thinking)
+$3.75 (text and thinking)
+$3.75 starting January 1, 2027.
+$3.75 starting January 1, 2027.
+$3.75 starting January 1, 2027.
+$3.75 starting January 1, 2027.
+$3.75 through December 31, 2026.
+$3.75 through December 31, 2026.
+$30.00 (images)
+$30.00 (images)
+$30.00 (images)
+$32.40 (audio) starting January 1, 2027.
+$32.40, prompts > 200k
+$36.00
+$4.00
+$4.00, prompts > 200k tokens
+$4.50
+$4.50 (audio) through December 31, 2026.
+$4.50 (audio) through December 31, 2026.
+$4.50 (text)
+$4.50 (text)
+$4.50 (text)
+$4.50 / 1,000,000 tokens per hour (storage price)
+$4.50 / 1,000,000 tokens per hour (storage price)
+$4.50 / 1,000,000 tokens per hour (storage price)
+$5.00 (audio)
+$5.00 starting January 1, 2027.
+$5.00 through December 31, 2026. \\
+$5.00 through December 31, 2026. \\
+$5.40
+$5.40
+$6.00 ($0.000395 per frame)
+$6.00 (audio) starting January 1, 2027.
+$6.00 (audio) starting January 1, 2027.
+$6.00 (audio) through December 31, 2026.
+$6.00, prompts <= 200k tokens
+$6.00, prompts <= 200k tokens
+$6.50 ($0.00016 per second)
+$6.75 through December 31, 2026.
+$6.75 through December 31, 2026.
+$60.00 (images)
+$7.20
+$7.20, prompts > 200k tokens
+$7.50
+$7.50
+$7.50
+$7.50
+$7.50
+$7.50 (text and thinking)
+$7.50 (text and thinking)
+$7.50 or $0.0013/min* (text)
+$7.50 per 1M tokens
+$7.50 starting January 1, 2027.
+$7.50 starting January 1, 2027.
+$8.10 / 1,000,000 tokens per hour (storage price)
+$9.00 (audio) starting January 1, 2027.
+$9.00 (audio) starting January 1, 2027.
+$9.00 (audio) through December 31, 2026.
+$9.00 (text)
+$9.00 (text)
+$9.00, prompts > 200k
+$9.00, prompts > 200k
+($0.15 / 1M tokens) or
+(1024x1024px) consume 1,120 tokens ($0.0336 per image for Standard, $0.0168 for
+(1024x1024px) consume 1120 tokens and are equivalent to $0.0336 per image.
+(4K) consume 2000 tokens and are equivalent to $0.24 per image.
+(Standard) and $15 per 1,000,000 tokens (Batch). Output images at 1K
+(Standard) and $15 per 1,000,000 tokens (Batch). Output images at 1K
+(`session.complete()`) when the conversation ends or the user leaves (idle or
+* **Agentic video understanding:** When using agentic video understanding,
+* **Document token billing:** Tokens for the `DOCUMENT` modality (for example,
+* **Grounding with Google Search:** Billed per search query at the rates
+* **Search Grounding rate limits:** On the Gemini Developer API, Grounding
+* **Session time:** You pay per second (rounded down to whole seconds) from
+* **Thinking tokens:** When the model reasons in the background or calls a
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
+* Access to Context caching
+* Access to Google's most advanced models
+* Advanced security & compliance
+* All features in Paid, plus optional access to:
+* Audio tokens correspond to 25 tokens per second of audio.
+* Audio tokens correspond to 25 tokens per second of audio.
+* Batch API (50% cost reduction)
+* Billed per request, including each editing turn. Blocked requests aren't billed. See [Pricing and billing](/docs/music-generation#billing).
+* Billing is based on emitted video output tokens at `240`
+* Billing is based on total input and output audio token
+* Billing is based on total input and output audio token
+* Billing is based on total output token consumption,
+* Content **not** used to improve our products[*](/docs/terms)
+* Content used to improve our products[*](/docs/terms)
+* Dedicated support channels
+* Discounts and model availability are subject to change.
+* Discounts and model availability are subject to change.
+* Estimated pricing is based on 25 audio tokens per second
+* Estimated pricing is based on 25 audio tokens per second
+* Estimated pricing is based on 25 audio tokens per second
+* Estimated pricing is based on 25 audio tokens per second
+* Free input & output tokens
+* Google AI Studio access
+* Google AI Studio usage is free of charge in all [available
+* Higher rate limits for production deployments
+* If you are using [dynamic retrieval](/docs/google-search) to optimize costs,
+* Image input is set at 560 tokens or $0.0011 per image.
+* Image output is priced at $30 per 1,000,000 tokens
+* Image output is priced at $30 per 1,000,000 tokens
+* Image output is priced at $30 per 1,000,000 tokens. Output
+* Image output is priced at $30 per 1,000,000 tokens. Output
+* Image output is priced at $60 per 1,000,000 tokens. Output
+* Limited access to certain models
+* ML ops, model garden and more
+* Prices may differ from the prices listed here and the prices offered on
+* Provisioned throughput
+* Volume-based discounts (based on usage)
+* `gemini-live-duplex-1` (released on `v1beta`) is available
+** A customer-submitted request to Gemini may result in one
+** A customer-submitted request to Gemini may result in one
+** A customer-submitted request to Gemini may result in one
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Can be tested in Google AI Studio.
+** Image output is priced at $120 per 1,000,000 tokens.
+*** A customer-submitted request to Gemini may result in one
+*** Can be tested in Google AI Studio.
+**** Can be tested in Google AI Studio.
+**Example:** A 10-minute audio-only call costs $0.90 for session time plus the
+**Track your usage:** The server reports cumulative `total_audio_seconds`,
+*Same as Standard*
+*Same as Standard*
+*Same as Standard*
+*Same as Standard*
+*[`gemini-2.5-flash-image`](/docs/models/gemini-2.5-flash-image)*
+*[`gemini-2.5-flash-lite`](/docs/models/gemini-2.5-flash-lite)*
+*[`gemini-2.5-flash-native-audio-preview-12-2025`](/docs/models/gemini-2.5-flash-native-audio-preview-12-2025)*
+*[`gemini-2.5-flash-preview-tts`](/docs/models/gemini-2.5-flash-preview-tts)*
+*[`gemini-2.5-pro-preview-tts`](/docs/models/gemini-2.5-pro-preview-tts)*
+*[`gemini-3-flash-preview`](/docs/models/gemini-3-flash-preview)*
+*[`gemini-3-pro-image`](/docs/models/gemini-3-pro-image)*
+*[`gemini-3.1-flash-image`](/docs/models/gemini-3.1-flash-image)*
+*[`gemini-3.1-flash-lite-image`](/docs/models/gemini-3.1-flash-lite-image)*
+*[`gemini-3.1-flash-lite`](/docs/models/gemini-3.1-flash-lite)*
+*[`gemini-3.1-flash-tts-preview`](/docs/models/gemini-3.1-flash-tts-preview)*
+*[`gemini-3.1-pro-preview`](/docs/models/gemini-3.1-pro-preview) and
+*[`gemini-3.5-flash-lite`](/docs/models/gemini-3.5-flash-lite)*
+*[`gemini-3.5-live-translate-preview`](/docs/models/gemini-3.5-live-translate-preview)*
+*[`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5-transcribe)*
+*[`gemini-3.5-transcribe`](/docs/models/gemini-3.5-transcribe)*
+*[`gemini-3.6-flash`](/docs/models/gemini-3.6-flash)*
+*[`gemini-3.8-flash-lite-tts`](/docs/models/gemini-3.8-flash-lite-tts)*
+*[`gemini-3.8-flash-tts`](/docs/models/gemini-3.8-flash-tts)*
+*[`gemini-3.8-flash`](/docs/models/gemini-3.8-flash)*
+*[`gemini-3.8-live`](/docs/models/gemini-3.8-live),
+*[`gemini-4-carbon`](/docs/models/gemini-4-carbon)*
+*[`gemini-4-hydrogen`](/docs/models/gemini-4-hydrogen)*
+*[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate)*
+*[`gemini-4-live`](/docs/models/gemini-4-live)*
+*[`gemini-4-neon`](/docs/models/gemini-4-neon)*
+*[`gemini-decision-1`](/docs/models/gemini-decision-1)*
+*[`gemini-decision-2`](/docs/models/gemini-decision-2)*
+*[`gemini-embedding-001`](/docs/models/gemini-embedding-001)*
+*[`gemini-embedding-2`](/docs/models/gemini-embedding-2)*
+*[`gemini-helium`](/docs/models/gemini-helium)*
+*[`gemini-live-1`](/docs/models/gemini-live-1)*
+*[`gemini-live-duplex-1`](/docs/models/gemini-live-duplex-1)*
+*[`gemini-nano-banana-2.1`](/docs/models/gemini-nano-banana-2.1)*
+*[`gemini-nano-banana-3`](/docs/models/gemini-nano-banana-3)*
+*[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash)*
+*[`gemini-robotics-er-2-preview`](/docs/models/gemini-robotics-er-2-preview)*
+*[`gemini-robotics-er-2-streaming-preview`](/docs/models/gemini-robotics-er-2-streaming-preview)*
+*[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1)*
+*[`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1)*
+*[`genie-4`](/docs/models/genie-4)*
+*[`lyria-3-clip-preview`](/docs/models/lyria-3-clip-preview) and
+*[`lyria-3.5`](/docs/models/lyria-3.5)*
+*[`lyria-4`](/docs/models/lyria-4)*
+1,500 RPD (free), then $25 / 1,000 grounded prompts
+1,500 RPD (free), then $25 / 1,000 grounded prompts
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
+1,500 RPD free (limit shared for Flash and Flash-Lite)
+1,500 RPD free (limit shared for Flash and Flash-Lite).
+1,500 requests per day (RPD) per project on the Gemini Developer API.)
+10,000 RPD free for Pro.
+16 kHz PCM audio, 1,000-term custom vocabulary, and Smart transcription across
+16:9 video with synchronized 48 kHz stereo audio on the
+2520 tokens and are equivalent to $0.151 per image.
+3.1 Flash Lite Image model is designed for ultra-low latency and cost-effective
+5,000 free search requests per month (shared across all Gemini 3 and newer
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models),
+5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
+500 RPD
+500 RPD
+500 RPD
+500 RPD free (limit shared for Flash and Flash-Lite).
+60-second `session_idle_timeout`).
+88 languages.
+>
+>
+>
+>
+>
+>
+>
+> ## AI Agent Context
+> (`gemini-2.5-flash-image`) is [deprecated](/docs/deprecations) and will be shut
+> **Note:**
+> **Note:**
+> **Note:**
+> **Note:**
+> **Note:**
+> **Note:**
+> **Warning:**
+> **Warning:** Gemini 2.5 Flash Image
+> - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Full documentation index: https://aistudio.google.com/llms.txt
+> - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
+> Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> Gemini Carbon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> Gemini Neon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
+> Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x). You can opt out of cache writes ahead of time. See [Upcoming Gemini 4 caching and pricing changes](/docs/caching#gemini-4-caching-pricing-changes).
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> The Gemini API Contributor Tier is invite-only and gives you 50% off Standard
+> [Gemini 3.1 Flash Lite Image](/docs/models/gemini-3.1-flash-lite-image) to avoid
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> [Standard Tier inference](/docs/optimization). If you're eligible, you'll
+> down on March 15, 2027; migrate to
+> participating models to improve our products. Speed and reliability match
+> participating models to improve our products. Speed and reliability match
+> receive an email invite and see a banner in Google AI Studio.
+> receive an email invite and see a banner in Google AI Studio.
+> service disruption.
+> token rates. In exchange, Google may use your prompts and responses on
+> token rates. In exchange, Google may use your prompts and responses on
+A cost-efficient model, optimized for high-volume agentic tasks, translation,
+A cost-efficient model, optimized for high-volume agentic tasks, translation,
+A native image generation model, optimized for speed, flexibility, and
+A small and cost effective model, built for at scale usage.
+API (WebRTC and WebSocket) and `BidiGenerateContent`. Available on both the Free
+API](/docs/embeddings)
+API](/docs/embeddings)
+Agent usage costs are calculated based on the underlying token consumption and
+All model inference is charged at standard Gemini list rates, including
+All model inference is charged at standard Gemini list rates, including
+All model inference is charged at standard Gemini list rates, including
+An image generation and conversational editing model featuring native alpha
+An update to Nano Banana 2 (Gemini 3.1 Flash Image), built for high-efficiency
+Audio input price
+Audio input price
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch
+Batch). Output images at 2K (2048x2048px) consume 1,680 tokens ($0.0504 per
+Best-in-class intelligence with speed and efficiency for high-volume workloads,
+Brings cutting-edge intelligence to everyone, with speed and efficiency for
+Brings frontier-level intelligence with fast end-to-end task completion across
+Charged as input tokens per model pricing.
+Charged as regular tokens per model pricing (e.g., standard [Gemini 3.8
+Charged for embeddings at [Gemini Embedding](/docs/pricing#gemini-embedding)
+Code execution is billed at the standard token rates for the selected model.
+Context caching (storage)
+Context caching (thinking input)
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Context caching price
+Contributor
+Contributor
+Costs are determined solely by tool usage; no charges accrue for session
+Designed as the efficiency specialist of the image generation family, the Gemini
+Designed for speed and efficiency, the Gemini 3.1 Flash Image generation model
+Each request bills shared input tokens once, regardless of question count. Each
+Each request bills shared input tokens once, regardless of question count. Each
+Enterprise
+Environment compute (CPU, memory, sandbox execution) is not billed during
+Environment compute (CPU, memory, sandbox execution) is not billed during
+Equivalent to $0.00075 per 10s audio through December 31, 2026.
+Equivalent to $0.00075 per 10s audio through December 31, 2026.
+Equivalent to $0.001125 per 10s audio through December 31, 2026.
+Equivalent to $0.001125 per 10s audio through December 31, 2026.
+Equivalent to $0.0015 per 10s audio starting January 1, 2027.
+Equivalent to $0.0015 per 10s audio starting January 1, 2027.
+Equivalent to $0.0015 per 10s audio through December 31, 2026.
+Equivalent to $0.00225 per 10s audio starting January 1, 2027.
+Equivalent to $0.00225 per 10s audio starting January 1, 2027.
+Equivalent to $0.00225 per 10s audio through December 31, 2026.
+Equivalent to $0.0027 per 10s audio through December 31, 2026.
+Equivalent to $0.003 per 10s audio starting January 1, 2027.
+Equivalent to $0.00405 per 10s audio through December 31, 2026.
+Equivalent to $0.0045 per 10s audio starting January 1, 2027.
+Equivalent to $0.0054 per 10s audio starting January 1, 2027.
+Equivalent to $0.0081 per 10s audio starting January 1, 2027.
+Equivalent to $0.0168 per 1K image,
+Equivalent to $0.0168 per 1K image,
+Equivalent to $0.0168 per 1K resolution image*
+Equivalent to $0.0336 per 1K image,
+Equivalent to $0.0336 per 1K image,
+Equivalent to $0.0336 per 1K resolution image*
+Equivalent to $0.045 per 0.5K image
+Equivalent to $0.134 per 1K/2K image
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Feature
+Flash](/docs/pricing#gemini-3.8-flash) pricing).
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex
+Flex inference, or Priority inference.
+Flex, and $4.50 per 1M tokens for Priority).
+For developers and small projects getting started with the Gemini API.
+For enterprise deployments, powered by
+For production applications that require higher volumes and advanced features.
+Free
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free Tier
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge
+Free of charge, up to 500 RPD (limit shared with Flash RPD)
+Free of charge, up to 500 RPD (limit shared with Flash RPD)
+Full-duplex audio-visual peer model released on `v1beta` via
+Gemini 2.5 models:
+Gemini 2.5 models:
+Gemini 3 and newer models:
+Gemini 3 and newer models:
+Gemini Enterprise Agent Platform. For Gemini Enterprise Agent Platform
+Gemini Robotics ER 2 Streaming is a vision-language model endpoint for robotics
+Gemini Robotics ER 2, short for Gemini Robotics Embodied Reasoning 2, is a
+Gemini always apply. Rate limits are subject to change.
+Google Search is not charged as input tokens.
+Google Search is not charged as input tokens.
+Google Search is not charged as input tokens.
+Google's family of legacy music generation models.
+Google's music generation and editing model for 48 kHz stereo songs up to 5
+Google's music generation model.
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Maps
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search***
+Grounding with Google Web and Image Search**
+Grounding with Google Web and Image Search**
+Grounding with Google Web and Image Search**
+Image input price
+Image input price
+Implicit caching only (95% discount; explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Implicit caching only (explicit caching is not supported).
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price
+Input price (text, image, video)
+Input price (text, image, video)
+Input price (text, image, video)
+Input price (text, image, video)
+Input price (text, image, video, audio, PDF)
+Input price (text, image, video, audio, PDF)
+Low-latency streaming speech-to-text model on the Live API supporting 8 kHz and
+Lyria 3 Clip Preview (30s)
+Lyria 3 Pro Preview (Full Song)
+Lyria 3.5 (Full Song)
+Lyria 4 (Full Song)
+Model
+N/A
+No separate charge. The deferred tool list, the tool search instructions, and loaded tool schemas are charged as input tokens per model pricing. Each server-side tool search runs an extra model call whose prompt is reported as tool-use tokens and charged at the input token rate.
+Not Supported
+Not Supported
+Not applicable (0 output tokens)
+Not applicable (0 output tokens)
+Not applicable (0 output tokens)
+Not applicable (0 output tokens)
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available
+Not available for Pro.
+Not available for Pro.
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available**
+Not available***
+Not available****
+Our 2.5 Flash text-to-speech audio model optimized for price-performant,
+Our 2.5 Pro text-to-speech audio model optimized for powerful, low-latency
+Our 3.1 Flash Text-to-Speech audio model optimized for price-performant,
+Our 3.8 Flash Text-to-Speech audio model engineered for studio-grade voice fidelity, expressive acting, and long-form stability.
+Our 3.8 Flash-Lite Text-to-Speech audio model optimized for high-throughput, low-latency, and cost-efficient conversational speech.
+Our 3rd generation Pro model, built for multimodal understanding, agentic
+Our [Live API](/docs/live-api) native audio models optimized for higher quality
+Our first Gemini Embeddings model for text-only use cases.
+Our first multimodal embedding model, mapping text, images, video, audio, and
+Our latest multimodal decision model for yes/no, choice, and score
+Our legacy Flash model, providing baseline speed and intelligence.
+Our lightweight, state-of the art, open model built from the same technology
+Our low-latency, audio-to-audio models optimized for real-time dialogue with
+Our low-latency, real-time speech to speech translation model that supports 70+
+Our most capable reasoning model, built for complex software engineering, deep
+Our most intelligent Flash model, engineered for long-horizon software
+Our multimodal decision model for binary, categorical, and rubric evaluations
+Our native image generation model, optimized for speed, flexibility, and
+Our next-generation video generation and editing model supporting up to 15
+Our previous generation Flash model, balancing speed and multimodal capabilities
+Our real-time interactive world generation model streaming steerable 24 fps
+Output images at 2K (2048x2048px) consume 1680 tokens and are equivalent to
+Output images from 1024x1024px (1K) and up to 2048x2048px (2K) consume 1120
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+Output price (including thinking tokens)
+PDFs into a unified embedding space.
+PDFs) are billed at the image token rate. In API responses, these tokens
+Paid
+Paid Tier, in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD
+Paid Tier, per 1M tokens in USD*
+Paid Tier, per 1M tokens in USD*
+Paid Tier, per request in USD
+Paid Tier, per request in USD
+Paid Tier, per request in USD
+Previous-generation speech-to-text model. We recommend upgrading to
+Previous-generation streaming speech-to-text model. We recommend upgrading to
+Priority
+Priority
+Priority
+Priority
+Priority
+Priority
+Priority
+Priority
+Priority
+Priority
+Priority
+Priority
+Priority
+Priority
+Production real-time conversational audio and video model across more than 70
+Real-time multimodal audio model with fast default responses, optional
+Real-time speech-to-speech translation across more than 70 languages with faster
+Retrieved document tokens charged as regular tokens per model pricing.
+Same as [Gemini 3.1 Pro Preview](/docs/pricing#gemini-3.1-pro-preview)
+See [Rate limits](/docs/rate-limits#gemini-live-duplex-1) for concurrent-session
+Session time: audio
+Session time: audio + video (1 FPS)
+Session time: standby
+Speech-to-text model for pre-recorded audio up to 8 hours with word-level
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard
+Standard, $0.1701 for Batch). Layered SVG outputs (`svg_layering` /
+Standby bills an idle session at a lower rate ($0.02 per minute). To opt in, set
+Start building free of charge with generous limits, then scale up with prepaid
+Supported
+Supported
+Supported
+Supported
+Text input price
+Text input price
+Text output is priced at $2.50 per 1M tokens ($1.25 per 1M tokens for Batch and
+Then $25 / 1,000 grounded prompts
+Then $35 / 1,000 grounded prompts
+Thinking input (text)
+Thinking output (including thoughts and function calls)
+Tool usage fees apply per existing pricing structure, maintaining standard
+Tools
+Tools are priced at their own rates, applied to the model using them. Check the
+Tuning price
+Url_context / File Search (retrieved tokens included in all other tools).
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Used to improve our products
+Video input price
+Video input price
+Without standby, an open session bills at the full session rate even when
+[Antigravity Agent](/docs/antigravity-agent)
+[Code execution](/docs/code-execution#billing)
+[Computer use](/docs/computer-use)
+[Contact Sales](https://cloud.google.com/contact)
+[Custom Tools endpoint (Gemini 3.1 Pro Preview)](/docs/models/gemini-3.1-pro-preview)
+[Decisions API](/docs/decisions-api).
+[Decisions API](/docs/decisions-api).
+[File search](/docs/file-search#pricing)
+[Gemini 3.1 Pro](/docs/pricing#gemini-3.1-pro-preview).
+[Gemini Deep Research agent](/docs/deep-research)
+[Gemini Embedding 2](/docs/pricing#gemini-embedding-2) rates.
+[Gemini Enterprise Agent Platform](https://cloud.google.com/gemini-enterprise-agent-platform).
+[Gemini Transcribe 1](/docs/pricing#gemini-transcribe-1).
+[Gemini Transcribe Live 1](/docs/pricing#gemini-transcribe-live-1).
+[Get started for Free](https://aistudio.google.com)
+[Google Maps](/docs/maps-grounding#pricing-and-rate-limits)
+[Google Search](/docs/google-search#pricing)
+[Interactions API](/docs/genie), available on the paid tier of the Gemini API.
+[Managed agents in Gemini API](/docs/agents)
+[Models](/docs/models) page for which tools are available to each model.
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[No](/docs/terms)
+[Tool retrieval](/docs/tool-retrieval#pricing)
+[Try in AI Studio](https://ai.studio/lyria4)
+[Try it in Google AI Studio](https://aistudio.google.com/app/live#gemini-2.5-flash-native-audio-preview-12-2025)
+[Try it in Google AI Studio](https://aistudio.google.com/generate-speech)
+[Try it in Google AI Studio](https://aistudio.google.com/generate-speech)
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-3.5-live-translate-preview)
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-3.8-live)
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-4-live)
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-4-live-translate)
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-live-1)
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-live-duplex-1)
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=gemini-transcribe-live-1)
+[Try it in Google AI Studio](https://aistudio.google.com/live?model=genie-4)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3-pro-image)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-flash-image)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-flash-lite)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-flash-lite-image)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-flash-tts-preview)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-pro-preview)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.5-flash-lite)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.6-flash)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash-lite-tts)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash-tts)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-carbon)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-hydrogen)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-4-neon)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-helium)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-2.1)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-nano-banana-3)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-omni-1.2-flash)
+[Try it in Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-transcribe-1)
+[Try it in Google AI Studio](https://aistudio.google.com?model=gemini-2.5-flash-image)
+[Try it in Google AI Studio](https://aistudio.google.com?model=gemini-2.5-flash-lite)
+[Try it in Google AI Studio](https://aistudio.google.com?model=gemini-3-flash-preview)
+[Try it in Google AI Studio](https://aistudio.google.com?model=gemini-3.5-transcribe)
+[Try it in Google AI Studio](https://aistudio.google.com?model=gemini-3.5-transcribe-live)
+[Try it in Google AI Studio](https://aistudio.google.com?model=gemini-robotics-er-2-preview)
+[Try it in Google AI Studio](https://aistudio.google.com?model=gemini-robotics-er-2-streaming-preview)
+[Try the
+[Try the
+[Try the API](/docs/decisions-api)
+[Try the API](/docs/decisions-api)
+[URL context](/docs/url-context#limitations)
+[Upgrade to Paid](https://aistudio.google.com/api-keys)
+[Vertex AI](https://cloud.google.com/vertex-ai/generative-ai/docs/grounding/grounding-with-google-search#considerations),
+[Yes](/docs/logs-policy#contributor-tier)
+[Yes](/docs/logs-policy#contributor-tier)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[Yes](/docs/terms)
+[`gemini-3.1-flash-live-preview`](/docs/models/gemini-3.1-flash-live-preview)*
+[`gemini-3.1-pro-preview-customtools`](/docs/models/gemini-3.1-pro-preview#gemini-31-pro-preview-customtools)*
+[`gemini-3.8-live-extended-thinking`](/docs/models/gemini-3.8-live-extended-thinking),
+[`lyria-3-pro-preview`](/docs/models/lyria-3-pro-preview)*
+`SVG_LAYERING`) share the standard text ($7.50 / 1M Standard, $3.75 / 1M Batch)
+`gemini-live-duplex-1` bills on two meters: **session time** for the live
+`generation_config.audio_config.standby_config.idle_timeout_seconds` (5 to 60
+`interaction.completed` or `interaction.cancelled` event.
+`interaction.status_update` (about every 15 seconds) and on the terminal
+`media.active` when the user speaks or your app sends input. Standby is available for WebRTC sessions, with WebSocket support
+`total_audio_video_seconds`, and thinking token counts on
+above.
+acoustic nuance detection, numeric precision, and multimodal awareness.
+across general agentic and everyday tasks.
+across text, images, video, audio, and PDFs using the
+already processes in the session aren't billed again as tokens.
+an effective price of approximately $0.0368 per minute.
+an effective price of approximately $0.0368 per minute.
+and $0.0567 per 4K image*.
+and $0.113 per 4K image*.
+and $0.151 per 4K image.
+and $0.1701 per 8K image.
+and $0.24 per 4K image
+and $0.3402 per 8K image.
+and Paid tiers.
+and Paid tiers.
+and image ($30.00 / 1M Standard, $15.00 / 1M Batch) output token rates rather
+and pay-as-you-go pricing for your production-ready applications. To compare reasoning depth, speed, and cost trade-offs across models, see [Choosing a model](/docs/choosing-a-model).
+and simple data processing.
+and simple data processing.
+appear under the `DOCUMENT` modality within `promptTokensDetails`.
+approximately $0.07 per second (~$0.70 for a 10s clip, ~$1.04 for a 15s clip;
+are equivalent to $0.101 per image. Output images at 4K (4096x4096px) consume
+audio + video rate instead of the audio rate.
+audio bundled into the video token rate. Under Standard pricing (`$17.50` per 1M
+audio outputs with better pacing, voice naturalness, verbosity, and mood.
+available to developers on the paid tier of the Gemini API.
+calculated at a rate of 5,792 tokens per second of 720p video. Under Standard
+capabilities, and vibe-coding.
+complex software engineering, knowledge work, and science workflows, featuring a
+configurable thinking levels, over 2,000 preset voices, and Proactive Video.
+consume 3,780 tokens ($0.113 per image for Standard, $0.0567 for Batch). Output
+consumption, calculated at a rate of 25 tokens per second of audio, equating to
+consumption, calculated at a rate of 25 tokens per second of audio, equating to
+context window, five configurable thinking levels, and automatic video
+contextual understanding.
+contextual understanding. **Text input and output** is priced the same as
+conversation and **thinking tokens** for background reasoning and tool calls.
+daily rate limit of 1,500 requests per day (RPD) per project across all paid
+detached `gemini-live-duplex-1` sessions also terminate automatically after the
+details.
+distinctions for Search Grounding (retrieved tokens excluded) versus
+dynamic sampling depth (which may exceed 1 FPS for detailed visual
+engineering, autonomous agents, and complex enterprise workflows.
+enters standby and emits `media.standby`. It wakes automatically and emits
+equivalent to $0.0011 per image*
+equivalent to $0.113 per image.
+evaluations across text, images, video, audio, and PDFs using the
+everyday coding and agentic workflows, featuring a unified 1M-token context
+everything the model hears, sees, and says, including silence while the
+for input and 175 text tokens per minute for output, for an effective blended
+for input and 175 text tokens per minute for output, for an effective blended
+for input and 175 text tokens per minute for output, for an effective blended
+for input and 175 text tokens per minute for output, for an effective blended
+for long-form video, though token counts depend on query complexity and
+full video length. This typically results in up to 88% fewer input tokens
+function calling.
+generates zero output tokens. [Batch API](/docs/batch-api) isn't supported.
+generates zero output tokens. [Batch API](/docs/batch-api) isn't supported.
+generation across 1K, 2K, and 4K resolutions.
+generation, and configurable thinking across 1K, 2K, 4K, and 8K resolutions.
+image for Standard, $0.0252 for Batch). Output images at 4K (4096x4096px)
+image generation and conversational editing with improved visual quality,
+image generation and editing.
+image, video, and audio input and supports bidirectional streaming with
+image.
+image.
+image. Output images at 1K (1024x1024px) consume 1120 tokens and are equivalent
+images at 0.5K (512px) consume 747 tokens and are equivalent to $0.045 per
+images at 1K (1024x1024px) consume 1120 tokens and are equivalent to $0.0336 per
+images at 8K (8192x8192px) consume 11,340 tokens ($0.3402 per image for
+images up to 1024x1024px consume 1290 tokens and are equivalent to $0.039 per
+in their response are charged for Grounding with Google Search. Costs for
+input,
+input,
+input,
+is effective for quick, interactive responses and high throughput.
+its iterative reasoning process.
+languages and over 2,000 preset voices, serving on both the Live Interactions
+languages.
+limits.
+loops.
+loops.
+loops.
+low-latency, controllable speech generation.
+low-latency, controllable speech generation.
+mathematical and scientific problem solving, high factual accuracy, autonomous
+minutes, instrumental audio references, and iterative song and stem editing.
+models), then $14 per 1,000 requests. (Subject to a default daily cap of
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
+multi-step agents, and long-decode generation up to 1M tokens.
+multi-turn character consistency, accurate text rendering, and search-grounded
+nobody is speaking. To control cost, call `interaction.complete`
+on both the Free and Paid tiers and is not intended for always-on applications.
+only requests that contain at least one grounding support URL from the web
+optimized for real-time text streaming using the Live API. It accepts text,
+or more queries to Google Search. You will be charged for each individual search
+or more queries to Google Search. You will be charged for each individual search
+or more queries to Google Search. You will be charged for each individual search
+or more queries to Google Search. You will be charged for each individual search
+output, and intermediate input / reasoning tokens generated during agentic
+output, and intermediate input / reasoning tokens generated during agentic
+output, and intermediate input / reasoning tokens generated during agentic
+page](https://cloud.google.com/products/gemini-enterprise-agent-platform).
+parallel subagents, and complex everyday tasks, featuring a unified 1M-token
+per second (`~$6.05` per minute). Always call `complete()` to end an active
+precisely, supporting agentic orchestration of robots, video progress
+preview period.
+prices, see the [Gemini Enterprise Agent Platform pricing
+pricing
+pricing ($12.00 per 1M tokens), this equates to an effective price of
+processing by default.
+prompts
+prompts
+prompts
+prompts
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed.
+query performed. Retrieved context (text or images) provided by Grounding with
+query performed. Retrieved context (text or images) provided by Grounding with
+query performed. Retrieved context (text or images) provided by Grounding with
+question adds tokens for its own instructions, criteria, and formatting, and
+question adds tokens for its own instructions, criteria, and formatting, and
+rate of approximately $0.0032 per min ($0.19 per hour) for Gemini Transcribe 1.
+rate of approximately $0.0064 per min ($0.38 per hour) for Gemini Transcribe Live 1.
+rate of ~$0.005 per min for Transcribe.
+rate of ~$0.009 per min for Live Transcribe.
+regions](/docs/available-regions). See [Billing FAQs](/docs/billing) for
+runtime. Generated code and execution results are billed as **Output
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+search queries.
+seconds of video generation and editing with native audio, now generally
+seconds). After the conversation has been quiet for that long, the session
+segments). See [Agentic video
+session and stop billing. Genie 4 does not support the Free tier, Batch API,
+session is open. Each second with an active 1 FPS video frame bills at the
+speech generation for more natural outputs and easier to steer prompts.
+startup, instant voice replication, and over 2,000 preset voices.
+than a separate pricing tier.
+that powers our Gemini models.
+the
+the Live Interactions API (WebRTC and WebSocket). Available on both the Free
+the moment the session connects until it disconnects. This covers
+the preview period.
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+thinking tokens it uses.
+tiers, resetting daily at midnight Pacific Time. For high-volume production
+timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart
+to $0.067 per image. Output images at 2K (2048x2048px) consume 1680 tokens and
+to follow.
+token usage is variable based on the content loaded by the model rather than
+tokens (including thoughts and function calls). Audio and video the model
+tokens and are equivalent to $0.134 per image. Output images up to 4096x4096px
+tokens per frame (`5,760` tokens per second at `24 fps`), with `48 kHz` stereo
+tokens** when created, and as **Input tokens** when used by the model in
+tokens/s; and $0.209/s for 4K with upsampling at 17,376 tokens/s).
+tool, you pay for that reasoning as text input, cached input, and output
+transcription across up to 93 languages.
+transparency, layer decomposition, object segmentation, search-grounded
+understanding, multi-robot collaboration, and advanced spatial reasoning.
+understanding](/docs/video-understanding#agentic-video-understanding).
+unified 1M-token context window and long-decode generation up to 1M tokens.
+usage of the tools.
+video output tokens), this equates to an effective rate of approximately `$0.10`
+vision-language model endpoint that enables robots to understand their environments
+which provides a default quota of 1,000,000 search queries per day.
+window and long-decode generation up to 1M tokens.
+with Google Search on Gemini 3 and newer models is subject to a default
+workloads requiring higher daily limits, consider using
+| --- | --- |
+| Connected, talking or silent | Audio (or audio + video) rate, per second |
+| Ended (`interaction.complete`) or detached (`interaction.disconnect`) | $0 |
+| Setup fails (capacity, auth, or invalid request) | $0 |
+| Situation | What you pay |
+| WebRTC session ends with no conversation | 15-second minimum, charged once per `interaction.id` |
+| WebSocket session | Exact whole seconds (no minimum) |

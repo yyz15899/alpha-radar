@@ -1,0 +1,119 @@
+Animating worlds
+https://openai.com/index/animating-worlds
+Wed, 23 Dec 2026 00:00:00 GMT
+---
+A Sonnet for Another Machine
+https://openai.com/index/surprising-agent-behavior-in-eim1
+Wed, 23 Dec 2026 00:00:00 GMT
+---
+The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra
+https://openai.com/index/chatgpt-financial-services-updates
+Tue, 22 Dec 2026 19:00:00 GMT
+---
+An update on OpenAI’s approach to safety cases
+https://openai.com/index/openai-safety-cases-update
+Tue, 22 Dec 2026 12:00:00 GMT
+---
+Opening an OpenAI Office in Canada
+https://openai.com/index/opening-an-openai-office-in-canada
+Tue, 22 Dec 2026 00:00:00 GMT
+---
+Introducing OpenAI Voyager
+https://openai.com/index/voyager
+Mon, 21 Dec 2026 14:00:00 GMT
+---
+GPT-Ada helps physicists make progress on decades-old problems
+https://openai.com/index/gpt-ada-physics
+Mon, 21 Dec 2026 06:00:00 GMT
+---
+The next generation of game development
+https://openai.com/index/next-generation-game-development
+Mon, 21 Dec 2026 05:44:00 GMT
+---
+Hebbia gets the right answer in 40% fewer steps with GPT-6.3
+https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra
+Mon, 21 Dec 2026 00:00:00 GMT
+---
+Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak
+https://openai.com/index/introducing-gpt-6-2-cyber
+Mon, 21 Dec 2026 00:00:00 GMT
+---
+Staying in the loop: Measuring human oversight of agent-mediated AI research
+https://openai.com/index/human-oversight-of-ai-research
+Fri, 18 Dec 2026 11:30:00 GMT
+---
+How we built Intelligent UI in ChatGPT
+https://openai.com/index/how-we-built-intelligent-ui
+Fri, 18 Dec 2026 08:00:00 GMT
+---
+Introducing GPT-Live-1.2 with full-duplex video
+https://openai.com/index/introducing-gpt-live-1-2
+Fri, 18 Dec 2026 08:00:00 GMT
+---
+Qodo reviews code 1.5x as fast with 50% fewer tokens
+https://openai.com/business/customer-stories/qodo
+Fri, 18 Dec 2026 00:00:00 GMT
+---
+Market beyond your means
+https://openai.com/index/market-beyond-your-means
+Fri, 18 Dec 2026 00:00:00 GMT
+---
+How a small wealth firm puts ChatGPT, Codex, and dots to work
+https://openai.com/business/customer-stories/abundance-wealth-counselors
+Fri, 18 Dec 2026 00:00:00 GMT
+---
+From better models to faster inference with Etched
+https://openai.com/index/faster-inference-with-etched
+Fri, 18 Dec 2026 00:00:00 GMT
+---
+Global post-election report
+https://openai.com/index/global-post-election-report
+Thu, 17 Dec 2026 17:00:00 GMT
+---
+PerfectTed is making AI everyone’s advantage
+https://openai.com/business/customer-stories/perfectted
+Thu, 17 Dec 2026 00:00:00 GMT
+---
+How Deutsche Telekom turns conversation into connection
+https://openai.com/business/customer-stories/deutsche-telekom-iaw
+Wed, 16 Dec 2026 00:00:00 GMT
+---
+How Brex is testing Daybreak to speed up security reviews
+https://openai.com/business/customer-stories/brex-daybreak-security-reviews
+Wed, 16 Dec 2026 00:00:00 GMT
+---
+The judgement bubble
+https://openai.com/index/the-judgement-bubble
+Tue, 15 Dec 2026 18:00:00 GMT
+---
+Dynamic Weird Machine Programming
+https://openai.com/index/dynamic-weird-machine-programming
+Tue, 15 Dec 2026 18:00:00 GMT
+---
+AI use is accelerating. So is the gap between companies.
+https://openai.com/index/enterprise-ai-in-2027
+Tue, 15 Dec 2026 06:00:00 GMT
+---
+How Meesho lets AI clear low-risk pull requests
+https://openai.com/business/customer-stories/meesho-code-review-codex
+Tue, 15 Dec 2026 08:00:00 GMT
+---
+OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”
+https://openai.com/index/norad-tracks-santa-2026
+Mon, 14 Dec 2026 20:00:00 GMT
+---
+Meet Skydive
+https://openai.com/index/meet-skydive
+Mon, 14 Dec 2026 18:00:00 GMT
+---
+Preserving human understanding in the age of superintelligence
+https://openai.com/index/preserving-human-understanding
+Mon, 14 Dec 2026 12:00:00 GMT
+---
+Is insurance the answer?
+https://openai.com/index/is-insurance-the-answer
+Mon, 14 Dec 2026 18:00:00 GMT
+---
+At CodeRabbit, a designer turns ideas into software with Codex
+https://openai.com/business/customer-stories/coderabbit-design-production-codex
+Mon, 14 Dec 2026 00:00:00 GMT

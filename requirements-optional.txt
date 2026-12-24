@@ -1,0 +1,11 @@
+# alpha-radar 可选依赖（按需安装，不影响日常 radar 秒级安装）
+# 安装示例：
+#   pip install -r requirements-optional.txt
+#   python -m playwright install --with-deps chromium   # 仅当需要 JS 渲染回退时
+
+# 金融历史数据（Phase 3）：Yahoo 会拒绝中国大陆 IP；GitHub Actions（美国）通常可用
+# 本机失败时请用 finance.yaml 中的新浪/腾讯/FRED 替代源
+yfinance>=0.2.40
+
+# JS 动态渲染页面回退（Phase 2）：仅当静态 HTTP 抓不到目标页时再装
+playwright>=1.45

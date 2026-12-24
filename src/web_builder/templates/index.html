@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Alpha-Radar 情报看板</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='34' fill='white'%3E%F0%9F%93%A1%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">📡</span>
+      <div>
+        <h1>Alpha-Radar</h1>
+        <p class="sub" id="builtAt">加载中…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="themeToggle" class="btn ghost" title="切换浅色/暗黑">主题</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="看板视图">
+    <button type="button" class="tab active" data-view="radar" role="tab" aria-selected="true">今日 AI 雷达</button>
+    <button type="button" class="tab" data-view="finance" role="tab" aria-selected="false">金融宏观</button>
+    <button type="button" class="tab" data-view="changes" role="tab" aria-selected="false">监控变更墙</button>
+    <button type="button" class="tab" data-view="archive" role="tab" aria-selected="false">历史归档</button>
+  </nav>
+
+  <main>
+    <section id="view-radar" class="view active" role="tabpanel">
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="搜索标题 / 一句话 / 标签…" autocomplete="off" />
+        <select id="categoryFilter" aria-label="分类筛选"><option value="">全部分类</option></select>
+        <select id="tagFilter" aria-label="标签筛选"><option value="">全部标签</option></select>
+        <span class="count" id="radarCount"></span>
+      </div>
+      <div id="radarGrid" class="card-grid"></div>
+      <p id="radarEmpty" class="empty hidden">没有匹配的条目。</p>
+    </section>
+
+    <section id="view-finance" class="view" role="tabpanel" hidden>
+      <div id="financeCards" class="card-grid finance-grid"></div>
+      <div class="panel">
+        <h2>趋势（近 7 / 30 天）</h2>
+        <div class="chart-controls">
+          <label><input type="radio" name="chartRange" value="7" checked /> 7 天</label>
+          <label><input type="radio" name="chartRange" value="30" /> 30 天</label>
+          <select id="chartMetric" aria-label="选择标的"></select>
+        </div>
+        <div id="chartWrap" class="chart-wrap">
+          <svg id="trendChart" viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="价格趋势"></svg>
+        </div>
+        <p id="chartHint" class="muted"></p>
+      </div>
+      <div class="panel two-col">
+        <div>
+          <h2>财经日历</h2>
+          <div id="calendarList"></div>
+        </div>
+        <div>
+          <h2>FOMC 下次会议</h2>
+          <div id="fomcList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-changes" class="view" role="tabpanel" hidden>
+      <div id="changesTimeline" class="timeline"></div>
+      <p id="changesEmpty" class="empty hidden">暂无监控变更或基线记录。</p>
+    </section>
+
+    <section id="view-archive" class="view" role="tabpanel" hidden>
+      <div class="toolbar archive-toolbar">
+        <label for="archiveKind">类型</label>
+        <select id="archiveKind" aria-label="日报或周报">
+          <option value="daily">历史日报</option>
+          <option value="weekly">历史周报</option>
+        </select>
+        <label for="dailySelect">日期</label>
+        <select id="dailySelect"></select>
+        <a class="btn" id="dlProjects" href="data/ai_projects.csv" download="ai_projects.csv">下载 ai_projects.csv</a>
+        <a class="btn" id="dlFinance" href="data/finance_history.csv" download="finance_history.csv">下载 finance_history.csv</a>
+      </div>
+      <article id="dailyContent" class="markdown-panel"></article>
+    </section>
+  </main>
+
+  <footer class="foot"><span>Alpha-Radar · 纯静态看板 · 数据不经第三方</span></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

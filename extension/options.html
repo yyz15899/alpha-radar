@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alpha-Radar 设置</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 24px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; cursor: pointer; }
+    .hint { color: #666; font-size: 0.9rem; }
+    #status { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Alpha-Radar 插件设置</h1>
+  <p class="hint">Token 与仓库信息只保存在本机 chrome.storage.local，不会上传到任何第三方。</p>
+  <label>GitHub owner/repo
+    <input id="repo" placeholder="yyz15899/alpha-radar" autocomplete="off" />
+  </label>
+  <label>分支名
+    <input id="branch" placeholder="main" autocomplete="off" />
+  </label>
+  <label>Fine-grained Personal Access Token
+    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" />
+  </label>
+  <p class="hint">最小权限：该仓库 Contents Read and write。不要勾选其他仓库或管理员权限。</p>
+  <button id="save" type="button">保存</button>
+  <div id="status"></div>
+  <script src="options.js"></script>
+</body>
+</html>

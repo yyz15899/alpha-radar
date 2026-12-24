@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alpha-Radar</title>
+  <style>
+    body { font-family: system-ui, sans-serif; width: 360px; margin: 0; padding: 12px; }
+    h1 { font-size: 1rem; margin: 0 0 8px; }
+    label { display: block; margin-top: 8px; font-size: 0.85rem; font-weight: 600; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 6px; margin-top: 2px; }
+    textarea { min-height: 48px; resize: vertical; }
+    button { margin-top: 10px; width: 100%; padding: 8px; cursor: pointer; }
+    .section { border-top: 1px solid #ddd; margin-top: 12px; padding-top: 8px; }
+    #status { margin-top: 8px; font-size: 0.85rem; white-space: pre-wrap; }
+    .muted { color: #666; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>Alpha-Radar 一键助手</h1>
+  <p class="muted" id="pageInfo">读取当前标签页…</p>
+
+  <div class="section">
+    <strong>一键收录到素材库</strong>
+    <label>备注 <input id="note" placeholder="可选备注" /></label>
+    <label>标签
+      <select id="tag">
+        <option>AI工具</option>
+        <option>开源</option>
+        <option>金融</option>
+        <option>其他</option>
+      </select>
+    </label>
+    <button id="btnBookmark" type="button">写入 data/bookmarks.csv</button>
+  </div>
+
+  <div class="section">
+    <strong>一键加入网页监控</strong>
+    <label>名称 <input id="monName" placeholder="默认用页面标题" /></label>
+    <label>CSS 选择器（可选） <input id="monSelector" placeholder="例如 article 或 main" /></label>
+    <label>关键词（可选） <input id="monKeyword" placeholder="命中才告警" /></label>
+    <button id="btnMonitor" type="button">追加到 config/monitors.yaml</button>
+  </div>
+
+  <div id="status"></div>
+  <p class="muted"><a href="options.html" target="_blank">打开设置</a></p>
+  <script src="popup.js"></script>
+</body>
+</html>

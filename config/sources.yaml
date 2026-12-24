@@ -1,0 +1,297 @@
+# =====================================================================
+# config/sources.yaml —— AI 开源 / 工具信息雷达信源配置
+# 说明：
+#   - 这里的每个 URL 都在 Phase 0（2026-12-24）从云端实测过，结果见 docs/SOURCE_RESEARCH.md
+#   - enabled: true/false 控制是否启用；你可以自由增删条目
+#   - role: primary=主源，fallback=备用源，optional=可选/噪音较多
+#   - 【与 monitors.yaml 的分工】
+#       * sources.yaml（本文件）= 每日雷达「内容采集」：抓新项目/新闻/Release，写入日报与 CSV
+#       * monitors.yaml = 「变更检测」：对固定页面做哈希/摘要对比，有实质变化才告警
+#       * 同一 RSS / Release 可能两边都有：雷达侧负责收录进日报；监控侧负责“有新版本就推送”
+#         不要在采集端重复做变更告警，也不要在监控端把每条新闻都当雷达条目写入 CSV
+#   - GitHub Search：请用 q_template（含字面量 >），由采集器一次 URL 编码；勿在完整 URL 里手写 %3E 再二次编码
+# =====================================================================
+
+version: 1
+
+defaults:
+  timeout_seconds: 20          # 单个请求超时
+  max_retries: 2               # 失败后最多再试 2 次（共 3 次），禁止无限重试
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+  max_age_days: 3              # 只收录最近 N 天的内容
+  max_items_per_source: 15     # 每个信源最多取多少条，控制噪音与 Token 消耗
+
+# ---------- GitHub 高增速 AI 开源项目 ----------
+github:
+  enabled: true
+  # 未认证限额：core 60 次/小时，search 10 次/分钟；配置 GITHUB_TOKEN 后提升
+  use_token_env: GITHUB_TOKEN
+  search_queries:
+    - id: new_ai_repos_30d
+      enabled: true
+      role: primary
+      # 用 q_template + 字面量 >，由 httpx params 一次编码；禁止写成 %3E 后再 quote
+      api_url: "https://api.github.com/search/repositories"
+      q_template: "topic:llm created:>{days_ago_30}"
+      sort: stars
+      order: desc
+      per_page: 30
+      purpose: "近 30 天新建、带 llm 话题的高星仓库"
+      filters:
+        min_stars: 100
+        min_forks: 5
+        exclude_archived: true
+        # 排除刷星/营销嫌疑：星标很高但 fork 极少
+        min_fork_star_ratio: 0.02
+        exclude_keywords: ["uncensored", "cracked", "free api key"]
+    - id: new_ai_agent_repos_30d
+      enabled: true
+      role: primary
+      api_url: "https://api.github.com/search/repositories"
+      q_template: "topic:ai-agents created:>{days_ago_30}"
+      sort: stars
+      order: desc
+      per_page: 30
+      purpose: "近 30 天新建的 AI Agent 项目"
+      filters:
+        min_stars: 50
+        exclude_archived: true
+    - id: active_ai_agent_repos
+      enabled: true
+      role: optional
+      api_url: "https://api.github.com/search/repositories"
+      q_template: "ai agent in:name,description stars:>500 pushed:>{days_ago_7}"
+      sort: stars
+      order: desc
+      per_page: 30
+      purpose: "近期活跃的知名 AI Agent 项目（偏成熟项目，适合周报）"
+
+  trending_pages:
+    # GitHub 没有官方 Trending API，只能解析 HTML；页面结构变化时会失效，作为补充
+    - id: trending_python_weekly
+      enabled: true
+      role: fallback
+      url: "https://github.com/trending/python?since=weekly"
+      purpose: "Python 周趋势榜（含 stars this week），需过滤 AI 相关"
+    - id: trending_daily
+      enabled: false
+      role: optional
+      url: "https://github.com/trending?since=daily"
+      purpose: "全语言日趋势榜，AI 相关比例不稳定"
+  # 星标增速：Search API 不直接给增速，需保存每日星标快照后对比（Phase 1 实现）
+  star_snapshot_enabled: true
+
+# ---------- Hugging Face ----------
+huggingface:
+  enabled: true
+  endpoints:
+    - id: hf_models_trending
+      enabled: true
+      role: primary
+      url: "https://huggingface.co/api/models?sort=trendingScore&limit=20"
+      purpose: "HF 趋势模型（返回 trendingScore / likes / downloads）"
+    - id: hf_spaces_trending
+      enabled: true
+      role: primary
+      url: "https://huggingface.co/api/spaces?sort=trendingScore&limit=20"
+      purpose: "HF 趋势 Spaces（在线 AI 应用/Demo）"
+    - id: hf_daily_papers
+      enabled: true
+      role: optional
+      url: "https://huggingface.co/api/daily_papers"
+      purpose: "HF Daily Papers（论文，噪音偏多，建议只取高赞）"
+    - id: hf_datasets_trending
+      enabled: false
+      role: optional
+      url: "https://huggingface.co/api/datasets?sort=trendingScore&limit=20"
+      purpose: "HF 趋势数据集"
+
+# ---------- Hacker News ----------
+hackernews:
+  enabled: true
+  endpoints:
+    - id: hn_algolia_front_page
+      enabled: true
+      role: primary
+      url: "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30"
+      purpose: "HN 首页，再按 AI 关键词过滤"
+    - id: hn_algolia_ai_recent
+      enabled: true
+      role: primary
+      url: "https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&hitsPerPage=50"
+      purpose: "HN 最新 AI 相关帖子（噪音多，需按 points 过滤）"
+      min_points: 30
+    - id: hn_firebase_top
+      enabled: false
+      role: fallback
+      url: "https://hacker-news.firebaseio.com/v0/topstories.json"
+      purpose: "HN 官方 Firebase API 热门 ID 列表（需逐条请求 item/{id}.json）"
+    - id: hnrss_frontpage
+      enabled: false
+      role: fallback
+      url: "https://hnrss.org/frontpage"
+      purpose: "HN 首页 RSS（第三方 hnrss.org）"
+  ai_keywords: ["AI", "LLM", "agent", "GPT", "Claude", "Gemini", "DeepSeek", "open-source model", "RAG", "inference"]
+
+# ---------- 精选 RSS / Atom ----------
+rss_feeds:
+  - id: simonwillison
+    name: "Simon Willison's Weblog"
+    url: "https://simonwillison.net/atom/everything/"
+    enabled: true
+    role: primary
+    category: indie_dev
+  - id: latent_space
+    name: "Latent Space"
+    url: "https://www.latent.space/feed"
+    enabled: true
+    role: primary
+    category: ai_engineering
+  - id: hf_blog
+    name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog/feed.xml"
+    enabled: true
+    role: primary
+    category: official
+  - id: openai_news
+    name: "OpenAI News"
+    url: "https://openai.com/news/rss.xml"
+    enabled: true
+    role: primary
+    category: official
+  - id: google_ai_blog
+    name: "Google Blog - AI"
+    url: "https://blog.google/technology/ai/rss/"
+    enabled: true
+    role: primary
+    category: official
+  - id: deepmind_blog
+    name: "Google DeepMind News"
+    url: "https://deepmind.google/blog/rss.xml"
+    enabled: true
+    role: primary
+    category: official
+  - id: github_blog_ai
+    name: "GitHub Blog - AI & ML"
+    url: "https://github.blog/ai-and-ml/feed/"
+    enabled: true
+    role: primary
+    category: official
+  - id: ollama_blog
+    name: "Ollama Blog"
+    url: "https://ollama.com/blog/rss.xml"
+    enabled: true
+    role: primary
+    category: official
+  - id: claude_changelog
+    name: "Claude Changelog"
+    url: "https://claude.com/changelog/rss.xml"
+    enabled: true
+    role: primary
+    category: official
+  - id: sebastian_raschka
+    name: "Ahead of AI (Sebastian Raschka)"
+    url: "https://magazine.sebastianraschka.com/feed"
+    enabled: true
+    role: optional
+    category: research
+  - id: interconnects
+    name: "Interconnects AI"
+    url: "https://www.interconnects.ai/feed"
+    enabled: true
+    role: optional
+    category: research
+  - id: import_ai
+    name: "Import AI"
+    url: "https://importai.substack.com/feed"
+    enabled: true
+    role: optional
+    category: newsletter
+  - id: lilian_weng
+    name: "Lil'Log (Lilian Weng)"
+    url: "https://lilianweng.github.io/index.xml"
+    enabled: true
+    role: optional
+    category: research   # 更新频率低（实测最新一篇为 2026-07-04）
+  - id: product_hunt
+    name: "Product Hunt"
+    url: "https://www.producthunt.com/feed"
+    enabled: false
+    role: optional
+    category: products   # Atom 可用，但不全是 AI，默认关闭
+  - id: arxiv_cs_ai
+    name: "arXiv cs.AI"
+    url: "https://rss.arxiv.org/rss/cs.AI"
+    enabled: false
+    role: optional
+    category: papers     # 每天数百条，噪音大，默认关闭
+
+# ---------- 核心开源仓库 Release（GitHub releases.atom，无需 API 配额）----------
+github_releases:
+  enabled: true
+  repos:
+    - repo: "huggingface/transformers"
+      url: "https://github.com/huggingface/transformers/releases.atom"
+      enabled: true
+    - repo: "ollama/ollama"
+      url: "https://github.com/ollama/ollama/releases.atom"
+      enabled: true
+    - repo: "ggml-org/llama.cpp"
+      url: "https://github.com/ggml-org/llama.cpp/releases.atom"
+      enabled: true
+    - repo: "openai/openai-python"
+      url: "https://github.com/openai/openai-python/releases.atom"
+      enabled: true
+    - repo: "openai/codex"
+      url: "https://github.com/openai/codex/releases.atom"
+      enabled: true
+    - repo: "anthropics/anthropic-sdk-python"
+      url: "https://github.com/anthropics/anthropic-sdk-python/releases.atom"
+      enabled: true
+    - repo: "googleapis/python-genai"
+      url: "https://github.com/googleapis/python-genai/releases.atom"
+      enabled: true
+
+# ---------- X (Twitter) 账号：仅作参考清单 ----------
+# 交付项目不依赖付费 X API。公共 RSS 桥接实测均不可用（见 docs/SOURCE_RESEARCH.md），
+# 因此用下方 free_alternative 中的官方博客 / GitHub / 文档源替代追踪。
+x_accounts:
+  enabled: false
+  note: "账号存在性已于 2026-12-24 通过 X 公开读取接口核对；不作为自动抓取源。"
+  accounts:
+    - handle: "OpenAI"
+      free_alternative: ["https://openai.com/news/rss.xml"]
+    - handle: "OpenAIDevs"
+      free_alternative: ["https://github.com/openai/openai-python/releases.atom", "https://github.com/openai/codex/releases.atom"]
+    - handle: "AnthropicAI"
+      free_alternative: ["https://www.anthropic.com/news", "https://claude.com/changelog/rss.xml"]
+    - handle: "claudeai"
+      free_alternative: ["https://claude.com/changelog/rss.xml"]
+    - handle: "GoogleDeepMind"
+      free_alternative: ["https://deepmind.google/blog/rss.xml"]
+    - handle: "GoogleAI"
+      free_alternative: ["https://blog.google/technology/ai/rss/"]
+    - handle: "deepseek_ai"
+      free_alternative: ["https://api-docs.deepseek.com/updates"]
+    - handle: "grok"
+      free_alternative: ["https://docs.x.ai/docs/release-notes"]
+    - handle: "huggingface"
+      free_alternative: ["https://huggingface.co/blog/feed.xml", "https://huggingface.co/api/models?sort=trendingScore&limit=20"]
+    - handle: "Alibaba_Qwen"
+      free_alternative: ["https://qwenlm.github.io/blog/index.xml"]
+    - handle: "ollama"
+      free_alternative: ["https://ollama.com/blog/rss.xml", "https://github.com/ollama/ollama/releases.atom"]
+    - handle: "simonw"
+      free_alternative: ["https://simonwillison.net/atom/everything/"]
+    - handle: "swyx"
+      free_alternative: ["https://www.latent.space/feed"]
+    - handle: "rasbt"
+      free_alternative: ["https://magazine.sebastianraschka.com/feed"]
+    - handle: "LangChain"
+      free_alternative: []
+    - handle: "MistralAI"
+      free_alternative: []
+    - handle: "karpathy"
+      free_alternative: []
+    - handle: "_akhaliq"
+      free_alternative: ["https://huggingface.co/api/daily_papers"]

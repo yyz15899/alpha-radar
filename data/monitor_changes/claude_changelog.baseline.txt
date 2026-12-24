@@ -1,0 +1,524 @@
+Changelog | Claude by Anthropic
+Skip to main content
+Product
+Products
+Claude
+Claude Code
+Claude Cowork
+Claude Duet
+Claude Platform
+Claude Tag
+Specialized
+Claude Security
+Claude Science
+Capabilities
+Artifacts
+Plugins
+Skills
+Extensions
+Claude in Chrome
+Claude for Google Workspace
+Claude for Microsoft 365
+Models
+Mythos (including Fable)
+Opus
+Sonnet
+Haiku
+Import to Claude
+Download apps
+Login
+(opens in new tab)
+Developers
+Build with
+Claude Code
+Claude Platform
+Claude Ship
+Code Review
+Managed Agents
+For developers
+Changelog
+Claude Academy
+Community
+Cookbooks
+Developer blog
+Platform Docs
+Developer docs
+Console
+Enterprise
+Enterprise
+Overview
+Claude Code for Enterprise
+Claude Platform
+Claude Ship
+Use Cases
+AI Agents
+Coding
+Commerce
+Departments
+Customer support
+Cybersecurity
+Legal
+Sales
+Industries
+Financial advisors
+Financial services
+Government
+Healthcare
+Higher education
+K-12 teachers
+Life sciences
+Manufacturing
+Nonprofits
+More for enterprises
+Claude Partner Network
+Startup program
+Browse marketplace
+Customers
+Contact sales
+Resources
+Insights
+Resources
+Articles
+Webinars
+Changelog
+Customer stories
+Marketplace
+Anthropic news
+Learn
+Claude Academy
+Courses
+Tutorials
+Use cases
+Connect
+Events
+Community
+Pricing
+Overview
+API
+Login
+Contact sales
+Try Claude
+Changelog
+Explore here
+Ask questions about this page
+Copy as markdown
+Changelog
+New features and improvements across Claude.
+Filter
+Launch stage
+Beta
+Deprecated
+Generally available
+Product
+Claude
+Claude Code
+Claude Duet
+Claude Managed Agents
+Claude Platform
+Claude Science
+Claude Security
+Claude Tag
+Feature
+Admin controls
+Artifacts
+Browser and computer use
+Code execution
+Design
+Extended thinking
+Fast mode
+Memory
+Plugins
+Projects
+Safeguards
+Security and compliance
+Usage and billing
+Voice
+Web search
+Surface
+Claude Console
+Claude for Google Workspace
+Claude for Microsoft 365
+Claude in Chrome
+CLI
+Desktop
+IDE
+Mobile
+Slack
+Web
+Model
+Claude Fable
+Claude Haiku
+Claude Mythos
+Claude Opus
+Claude Sonnet
+Department
+Data science
+Design
+Engineering
+Finance
+IT and admins
+Legal
+Marketing
+Operations
+Sales
+Security
+Account type
+API
+Enterprise
+Individual
+Team
+Get updates by RSS
+Copy link
+Dec 22, 2026
+Dec 22, 2026
+Projects can now message each other
+You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans.
+Beta
+Projects
+Claude
++2
+Dec 21, 2026
+Dec 21, 2026
+You can now choose a model and effort level in Claude Duet
+Pick a model and effort level for Claude Duet on Pro, Max, and Ultra plans and, where your organization allows it, on Team plans.
+Claude
+Claude Duet
+Individual
++1
+Dec 21, 2026
+Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6
+Claude Opus 5.6 and Claude Sonnet 5.6 now give more realistic estimates of how long their own work will take.
+Claude Platform
+Claude Opus
+Claude Sonnet
++2
+Dec 21, 2026
+Claude Opus 5.6 and data retention
+How data retention works with Opus 5.6 for businesses. Consumer plans don't change.
+Claude Platform
+Claude Opus
+Engineering
++1
+Dec 21, 2026
+Thinking is always on in Claude Sonnet 5.6
+Claude Sonnet 5.6 always has thinking on, so update any requests that skip up-front thinking before you switch.
+Claude Platform
+Claude Sonnet
+Engineering
++1
+Dec 21, 2026
+Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6
+Structured outputs no longer guarantee a schema match on Claude Opus 5.6 and Claude Sonnet 5.6, so update your app before you switch models.
+Claude Platform
+Claude Opus
+Claude Sonnet
++2
+Dec 21, 2026
+Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6
+On Claude Opus 5.6 and Claude Sonnet 5.6, each summary of Claude's thinking now arrives all at once.
+Claude Platform
+Claude Opus
+Claude Sonnet
++2
+Dec 21, 2026
+Introducing Claude 3D Builds, now in beta
+Describe an object you want to make, and Claude designs a 3D model you can refine, test, and build.
+Beta
+Claude
+Individual
+Dec 21, 2026
+Claude Opus 5.6 and Claude Sonnet 5.6
+Claude Opus 5.6 and Claude Sonnet 5.6, smarter models for everyday coding and professional work, are now available.
+Generally available
+Claude
+Claude Platform
++7
+Dec 21, 2026
+Admin API now returns Claude Academy enrollments
+Through the Admin API,
+eligible Claude Enterprise organizations
+can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization.
+Generally available
+Admin controls
+Claude
++2
+Dec 21, 2026
+The experimental advisor in Claude Code turns off in January
+Starting January 5, 2027, the experimental advisor feature turns off when you use Claude Code through Anthropic's own API and apps, and for now you can turn it back on with an environment variable.
+Deprecated
+Claude Code
+Individual
++3
+Dec 19, 2026
+Dec 19, 2026
+Also shipped this week: December 14–18
+Developers can now use the keyboard to select text and open links in Claude Code's fullscreen mode and bring back older messages in VS Code, and admins can set up company sign-in for Claude Code through their LLM gateway.
+Claude
+Dec 18, 2026
+Dec 18, 2026
+Privacy mode for Personal Finance is now available
+You can now open Personal Finance, in beta, without showing your balances to everyone nearby.
+Beta
+Claude
+Individual
+Dec 18, 2026
+Transfer files with connectors
+Now generally available, you can ask Claude to send your files to supported connected apps and save files from those apps.
+Generally available
+Plugins
+Claude
++4
+Dec 18, 2026
+Claude can now see images returned through the MCP connector
+In beta on the Messages API, Claude now gets the actual image when a tool on a remote MCP server returns one, instead of a line of text.
+Beta
+Claude Platform
+Engineering
++1
+Dec 18, 2026
+The self-hosted Agent Proxy for Claude Code is now available in beta
+The self-hosted Agent Proxy for Claude Code is now in beta, and it lets sessions on your self-hosted runners use your internal APIs and tools without being given your services' credentials.
+Beta
+Admin controls
+Claude Code
++4
+Dec 18, 2026
+Saved logins for Claude's browser tasks
+You can now save a login once, and on later visits Claude's cloud browser can sign in to that site for you.
+Beta
+Browser and computer use
+Claude
++1
+Dec 18, 2026
+Auto mode changes on February 16, 2027
+Update your Claude products and check any gateway you use before February 16, 2027, to keep using auto mode.
+Deprecated
+Claude Code
+Engineering
++1
+Dec 18, 2026
+You can now enter PINs and API keys in a secure form
+During a browser task, you can now enter PINs and API keys in a secure form instead of the chat.
+Browser and computer use
+Claude
+Enterprise
++2
+Dec 18, 2026
+Have Claude find verification codes on Team plans
+On Team plans, Claude can now find a two-step verification code during a browser task and fill it once you give your OK.
+Browser and computer use
+Claude
+Individual
++1
+View more
+© 2026 Anthropic PBC
+Products
+Claude
+Claude Code
+Claude Cowork
+Claude Duet
+Claude Tag
+Claude Science
+Claude Security
+Claude Ship
+Code Review
+Download app
+Pricing
+Log in
+Capabilities
+Artifacts
+Plugins
+Skills
+Extensions
+Claude in Chrome
+Claude for Google Workspace
+Claude for Microsoft 365
+Models
+Mythos (including Fable)
+Opus
+Sonnet
+Haiku
+Enterprise
+Overview
+Claude Code for Enterprise
+Departments
+Customer support
+Cybersecurity
+Legal
+Sales
+Industries
+Financial advisors
+Financial services
+Government
+Healthcare
+Higher education
+K-12 teachers
+Life sciences
+Manufacturing
+Nonprofits
+Small business
+Programs
+Campus
+Frontier Academy
+Scientists
+Startups
+Developers
+Developer docs
+Developer blog
+Community
+Console
+Engineering at Anthropic
+Platform
+Overview
+Marketplace
+Claude on AWS
+Google Cloud
+Microsoft Foundry
+Managed Agents
+Resources
+Overview
+Articles
+Webinars
+Changelog
+Claude partner network
+Claude Academy
+Customer stories
+Events
+Powered by Claude
+Service partners
+Help and security
+Availability
+Check files
+Regional compliance
+Report abuse
+Security and compliance
+Status
+Support center
+Company
+Anthropic
+Careers
+Policy
+Research
+Anthropic news
+Policy on the AI Exponential
+Responsible Scaling Policy
+Transparency
+Terms and policies
+Privacy choices
+Privacy policy
+Responsible disclosure policy
+Terms of service: Commercial
+Terms of service: Consumer
+Terms of Service: US K-12
+Data Processing Agreement: US K-12
+Usage Policy
+Products
+Claude
+Claude Code
+Claude Cowork
+Claude Duet
+Claude Tag
+Claude Science
+Claude Security
+Claude Ship
+Code Review
+Download app
+Pricing
+Log in
+Capabilities
+Artifacts
+Plugins
+Skills
+Extensions
+Claude in Chrome
+Claude for Google Workspace
+Claude for Microsoft 365
+Models
+Mythos (including Fable)
+Opus
+Sonnet
+Haiku
+Enterprise
+Overview
+Claude Code for Enterprise
+Departments
+Customer support
+Cybersecurity
+Legal
+Sales
+Industries
+Financial advisors
+Financial services
+Government
+Healthcare
+Higher education
+K-12 teachers
+Life sciences
+Manufacturing
+Nonprofits
+Small business
+Programs
+Campus
+Frontier Academy
+Scientists
+Startups
+Developers
+Developer docs
+Developer blog
+Community
+Console
+Engineering at Anthropic
+Platform
+Overview
+Marketplace
+Claude on AWS
+Google Cloud
+Microsoft Foundry
+Managed Agents
+Resources
+Overview
+Articles
+Webinars
+Changelog
+Claude partner network
+Claude Academy
+Customer stories
+Events
+Powered by Claude
+Service partners
+Help and security
+Availability
+Check files
+Regional compliance
+Report abuse
+Security and compliance
+Status
+Support center
+Company
+Anthropic
+Careers
+Policy
+Research
+Anthropic news
+Policy on the AI Exponential
+Responsible Scaling Policy
+Transparency
+Terms and policies
+Privacy choices
+Privacy policy
+Responsible disclosure policy
+Terms of service: Commercial
+Terms of service: Consumer
+Terms of Service: US K-12
+Data Processing Agreement: US K-12
+Usage Policy
+© 2026 Anthropic PBC
+Add to Preferred Sources
+English
+English
+日本語
+Deutsch
+Français
+한국어
+Italiano
+Español

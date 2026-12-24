@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Alpha-Radar 一键助手",
+  "version": "0.1.0",
+  "description": "一键收录素材到 bookmarks.csv，或追加网页监控到 monitors.yaml（仅写入你自己的 GitHub 仓库）。",
+  "action": {
+    "default_title": "Alpha-Radar",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*"
+  ]
+}
