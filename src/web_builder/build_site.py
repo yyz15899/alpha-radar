@@ -78,6 +78,14 @@ def _load_projects(data_dir: Path) -> list[dict[str, Any]]:
             stars_n = int(float(stars)) if stars not in ("", None) else None
         except ValueError:
             stars_n = None
+        raw_score = r.get("score") or ""
+        try:
+            score_n = int(float(raw_score)) if raw_score not in ("", None) else None
+        except ValueError:
+            score_n = None
+        gem_flag = str(r.get("is_hidden_gem") or "").strip().lower() in {"1", "true", "yes"}
+        if not gem_flag and score_n is not None and score_n >= 4 and stars_n is not None and 50 <= stars_n <= 2500:
+            gem_flag = True
         out.append(
             {
                 "name": r.get("name") or "",
@@ -92,6 +100,8 @@ def _load_projects(data_dir: Path) -> list[dict[str, Any]]:
                 "category": r.get("category") or "",
                 "category_label": CAT_LABELS.get(r.get("category") or "", r.get("category") or ""),
                 "date": r.get("date") or "",
+                "score": score_n,
+                "is_hidden_gem": gem_flag,
             }
         )
     return out
@@ -255,10 +265,14 @@ def build_site(
             encoding="utf-8",
         )
 
+    from src.storage.classics import build_classics_payload
+
+    classics = build_classics_payload(day=today_str())
     (dest / "data" / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     (dest / "data" / "projects.json").write_text(json.dumps(projects, ensure_ascii=False), encoding="utf-8")
     (dest / "data" / "finance.json").write_text(json.dumps(finance, ensure_ascii=False), encoding="utf-8")
     (dest / "data" / "changes.json").write_text(json.dumps(changes, ensure_ascii=False), encoding="utf-8")
+    (dest / "data" / "classics.json").write_text(json.dumps(classics, ensure_ascii=False), encoding="utf-8")
     (dest / "data" / "daily_index.json").write_text(
         json.dumps([{"date": d["date"], "file": d["file"], "size": d["size"], "kind": "daily"} for d in dailies], ensure_ascii=False, indent=2),
         encoding="utf-8",

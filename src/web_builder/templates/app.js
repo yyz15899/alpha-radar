@@ -5,9 +5,12 @@ const state = {
   projects: [],
   finance: { snapshot: {}, history: [] },
   changes: [],
+  classics: { categories: [], daily_picks: [], items: [] },
   dailyIndex: [],
   weeklyIndex: [],
   chartRange: 7,
+  radarMode: 'featured', // featured | gems | all
+  classicCat: '',
 };
 
 function $(id) { return document.getElementById(id); }
@@ -28,6 +31,107 @@ function el(tag, attrs, children) {
     node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
   });
   return node;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderInlineMd(raw) {
+  let s = escapeHtml(raw);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let inList = false;
+  let i = 0;
+
+  function closeList() {
+    if (inList) { out.push('</ul>'); inList = false; }
+  }
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trim = line.trim();
+
+    if (!trim || trim.startsWith('<!--')) {
+      closeList();
+      i += 1;
+      continue;
+    }
+
+    // Markdown table
+    if (trim.startsWith('|') && i + 1 < lines.length && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+      closeList();
+      const splitRow = function (r) {
+        return r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); });
+      };
+      const headers = splitRow(line);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) {
+        rows.push(splitRow(lines[i]));
+        i += 1;
+      }
+      let tbl = '<div class="md-table-wrap"><table><thead><tr>';
+      headers.forEach(function (h) { tbl += '<th>' + renderInlineMd(h) + '</th>'; });
+      tbl += '</tr></thead><tbody>';
+      rows.forEach(function (r) {
+        tbl += '<tr>';
+        r.forEach(function (c) { tbl += '<td>' + renderInlineMd(c) + '</td>'; });
+        tbl += '</tr>';
+      });
+      tbl += '</tbody></table></div>';
+      out.push(tbl);
+      continue;
+    }
+
+    if (trim.startsWith('### ')) {
+      closeList();
+      out.push('<h3>' + renderInlineMd(trim.slice(4)) + '</h3>');
+      i += 1; continue;
+    }
+    if (trim.startsWith('## ')) {
+      closeList();
+      out.push('<h2>' + renderInlineMd(trim.slice(3)) + '</h2>');
+      i += 1; continue;
+    }
+    if (trim.startsWith('# ')) {
+      closeList();
+      out.push('<h1>' + renderInlineMd(trim.slice(2)) + '</h1>');
+      i += 1; continue;
+    }
+    if (trim.startsWith('> ')) {
+      closeList();
+      out.push('<blockquote>' + renderInlineMd(trim.slice(2)) + '</blockquote>');
+      i += 1; continue;
+    }
+    if (trim === '---') {
+      closeList();
+      out.push('<hr />');
+      i += 1; continue;
+    }
+    if (trim.startsWith('- ') || trim.startsWith('* ')) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push('<li>' + renderInlineMd(trim.slice(2)) + '</li>');
+      i += 1; continue;
+    }
+
+    closeList();
+    out.push('<p>' + renderInlineMd(trim) + '</p>');
+    i += 1;
+  }
+  closeList();
+  return out.join('\n');
 }
 
 async function loadJson(path) {
@@ -68,6 +172,14 @@ function switchView(name) {
   if (name === 'finance') drawChart();
 }
 
+function setRadarMode(mode) {
+  state.radarMode = mode;
+  document.querySelectorAll('#view-radar .mode-bar .pill').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+  });
+  renderRadar();
+}
+
 function fillFilters() {
   const catSel = $('categoryFilter');
   const tagSel = $('tagFilter');
@@ -80,35 +192,136 @@ function fillFilters() {
   });
 }
 
+function renderSpotlight() {
+  const picks = (state.classics && state.classics.daily_picks) || [];
+  const box = $('classicSpotlight');
+  const grid = $('classicSpotlightGrid');
+  if (!box || !grid) return;
+  if (!picks.length) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  grid.textContent = '';
+  picks.forEach(function (c) {
+    grid.appendChild(el('div', { className: 'spot-item' }, [
+      el('div', { className: 'meta-row' }, [
+        el('span', { className: 'badge', text: c.category_label || c.category || '经典' }),
+        el('a', { href: c.url || '#', target: '_blank', rel: 'noopener noreferrer', text: c.name }),
+      ]),
+      el('p', { text: c.one_liner_zh || c.why_classic || '' }),
+    ]));
+  });
+}
+
 function renderRadar() {
   const q = ($('searchInput').value || '').trim().toLowerCase();
   const cat = $('categoryFilter').value;
   const tag = $('tagFilter').value;
+  const sortBy = ($('sortOrder') && $('sortOrder').value) || 'recommend';
   const grid = $('radarGrid');
   grid.textContent = '';
-  let n = 0;
-  state.projects.forEach(function (p) {
-    if (cat && p.category !== cat) return;
-    if (tag && !(p.tags || []).includes(tag)) return;
-    if (q) {
-      const blob = [p.name, p.one_liner_zh, (p.tags || []).join(' '), p.category, p.source].join(' ').toLowerCase();
-      if (blob.indexOf(q) < 0) return;
+
+  const hasScores = state.projects.some(function (p) { return p.score != null; });
+  const filtered = state.projects.filter(function (p) {
+    if (hasScores && state.radarMode === 'featured') {
+      if (p.score == null || p.score < 4) return false;
+    } else if (state.radarMode === 'gems') {
+      if (!p.is_hidden_gem) return false;
     }
-    n += 1;
-    const title = el('h3', null, [
-      el('a', { href: p.link || '#', target: '_blank', rel: 'noopener noreferrer', text: p.name || '(无标题)' }),
+    if (cat && p.category !== cat) return false;
+    if (tag && !(p.tags || []).includes(tag)) return false;
+    if (q) {
+      const blob = [p.name, p.one_liner_zh, p.audience, (p.tags || []).join(' '), p.category, p.source].join(' ').toLowerCase();
+      if (blob.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+
+  filtered.sort(function (a, b) {
+    if (sortBy === 'stars') return (b.stars || 0) - (a.stars || 0);
+    if (sortBy === 'date') {
+      const d = String(b.date || '').localeCompare(String(a.date || ''));
+      if (d !== 0) return d;
+      return (b.score || 0) - (a.score || 0);
+    }
+    // recommend: score desc -> gem -> stars desc
+    const sc = (b.score || 0) - (a.score || 0);
+    if (sc !== 0) return sc;
+    const gm = (b.is_hidden_gem ? 1 : 0) - (a.is_hidden_gem ? 1 : 0);
+    if (gm !== 0) return gm;
+    return (b.stars || 0) - (a.stars || 0);
+  });
+
+  filtered.forEach(function (p) {
+    const titleLink = el('a', { href: p.link || '#', target: '_blank', rel: 'noopener noreferrer', text: p.name || '(无标题)' });
+    const topBadges = [];
+    if (p.score != null) topBadges.push(el('span', { className: 'badge score', text: '⭐ ' + p.score + '分' }));
+    if (p.is_hidden_gem) topBadges.push(el('span', { className: 'badge gem', text: '💎 宝藏' }));
+    const head = el('div', { className: 'card-top' }, [
+      el('h3', null, [titleLink]),
+      topBadges.length ? el('div', { className: 'meta-row' }, topBadges) : null,
     ]);
     const one = el('p', { className: 'one-liner', text: p.one_liner_zh || '（无中文摘要）' });
+    const aud = p.audience ? el('p', { className: 'audience', text: '适用：' + p.audience }) : null;
     const meta = el('div', { className: 'meta-row' });
-    if (p.stars != null) meta.appendChild(el('span', { className: 'stars', text: '★ ' + p.stars }));
+    if (p.stars != null) meta.appendChild(el('span', { className: 'stars', text: '★ ' + p.stars.toLocaleString() }));
     meta.appendChild(el('span', { className: 'badge', text: p.category_label || p.category || '其他' }));
-    (p.tags || []).slice(0, 4).forEach(function (t) {
+    (p.tags || []).slice(0, 3).forEach(function (t) {
       meta.appendChild(el('span', { className: 'badge', text: t }));
     });
-    grid.appendChild(el('article', { className: 'card' }, [title, one, meta]));
+    grid.appendChild(el('article', { className: 'card' }, [head, one, aud, meta]));
   });
-  $('radarCount').textContent = '显示 ' + n + ' / ' + state.projects.length;
-  $('radarEmpty').classList.toggle('hidden', n > 0);
+  $('radarCount').textContent = '显示 ' + filtered.length + ' / ' + state.projects.length;
+  $('radarEmpty').classList.toggle('hidden', filtered.length > 0);
+}
+
+function renderClassicFilters() {
+  const bar = $('classicCatBar');
+  if (!bar) return;
+  bar.textContent = '';
+  const cats = [{ id: '', label: '全部经典' }].concat((state.classics && state.classics.categories) || []);
+  cats.forEach(function (c) {
+    const btn = el('button', {
+      type: 'button',
+      className: 'pill' + (state.classicCat === c.id ? ' active' : ''),
+      text: c.label || c.id,
+      onClick: function () {
+        state.classicCat = c.id;
+        renderClassicFilters();
+        renderClassics();
+      },
+    });
+    bar.appendChild(btn);
+  });
+}
+
+function renderClassics() {
+  const grid = $('classicsGrid');
+  if (!grid) return;
+  const items = (state.classics && state.classics.items) || [];
+  const q = (($('classicSearch') && $('classicSearch').value) || '').trim().toLowerCase();
+  grid.textContent = '';
+  const list = items.filter(function (c) {
+    if (state.classicCat && c.category !== state.classicCat) return false;
+    if (q) {
+      const blob = [c.name, c.one_liner_zh, c.why_classic, c.getting_started, c.audience, (c.tags || []).join(' ')].join(' ').toLowerCase();
+      if (blob.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+
+  list.forEach(function (c) {
+    const head = el('div', { className: 'card-top' }, [
+      el('h3', null, [el('a', { href: c.url || '#', target: '_blank', rel: 'noopener noreferrer', text: c.name })]),
+      el('span', { className: 'badge', text: c.category_label || c.category }),
+    ]);
+    const one = el('p', { className: 'one-liner', text: c.one_liner_zh });
+    const why = c.why_classic ? el('p', { className: 'classic-detail' }, [el('strong', { text: '为何经典：' }), c.why_classic]) : null;
+    const start = c.getting_started ? el('p', { className: 'audience', text: '上手：' + c.getting_started }) : null;
+    const meta = el('div', { className: 'meta-row' });
+    (c.tags || []).slice(0, 4).forEach(function (t) { meta.appendChild(el('span', { className: 'badge', text: t })); });
+    grid.appendChild(el('article', { className: 'card' }, [head, one, why, start, meta]));
+  });
+  if ($('classicCount')) $('classicCount').textContent = '共 ' + list.length + ' / ' + items.length + ' 个经典项目';
+  if ($('classicsEmpty')) $('classicsEmpty').classList.toggle('hidden', list.length > 0);
 }
 
 function fmtNum(v) {
@@ -218,7 +431,6 @@ function drawChart() {
     return n;
   }
   svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }));
-  // grid
   for (let g = 0; g < 4; g++) {
     const y = pad + g * (H - 2 * pad) / 3;
     svg.appendChild(svgEl('line', { x1: pad, y1: y, x2: W - pad, y2: y, stroke: 'currentColor', 'stroke-opacity': '0.15' }));
@@ -261,7 +473,7 @@ async function loadArchiveDoc(kind, date) {
   try {
     const res = await fetch('data/' + folder + '/' + encodeURIComponent(date) + '.md');
     const text = await res.text();
-    panel.textContent = text;
+    panel.innerHTML = renderMarkdown(text);
   } catch (e) {
     panel.textContent = '无法加载' + (kind === 'weekly' ? '周报' : '日报') + ': ' + e;
   }
@@ -290,9 +502,17 @@ async function boot() {
   document.querySelectorAll('.tab').forEach(function (t) {
     t.addEventListener('click', function () { switchView(t.getAttribute('data-view')); });
   });
+  if ($('goClassics')) {
+    $('goClassics').addEventListener('click', function () { switchView('classics'); });
+  }
+  document.querySelectorAll('#view-radar .mode-bar .pill').forEach(function (b) {
+    b.addEventListener('click', function () { setRadarMode(b.getAttribute('data-mode')); });
+  });
   $('searchInput').addEventListener('input', renderRadar);
   $('categoryFilter').addEventListener('change', renderRadar);
   $('tagFilter').addEventListener('change', renderRadar);
+  if ($('sortOrder')) $('sortOrder').addEventListener('change', renderRadar);
+  if ($('classicSearch')) $('classicSearch').addEventListener('input', renderClassics);
   $('dailySelect').addEventListener('change', function () {
     const cur = currentArchiveIndex();
     loadArchiveDoc(cur.kind, $('dailySelect').value);
@@ -308,13 +528,14 @@ async function boot() {
     });
   });
 
-  const [meta, projects, finance, changes, dailyIndex, weeklyIndex] = await Promise.all([
+  const [meta, projects, finance, changes, dailyIndex, weeklyIndex, classics] = await Promise.all([
     loadJson('data/meta.json'),
     loadJson('data/projects.json'),
     loadJson('data/finance.json'),
     loadJson('data/changes.json'),
     loadJson('data/daily_index.json'),
     loadJson('data/weekly_index.json').catch(function () { return []; }),
+    loadJson('data/classics.json').catch(function () { return { categories: [], daily_picks: [], items: [] }; }),
   ]);
   state.meta = meta;
   state.projects = projects;
@@ -322,9 +543,19 @@ async function boot() {
   state.changes = changes;
   state.dailyIndex = dailyIndex;
   state.weeklyIndex = weeklyIndex || [];
-  $('builtAt').textContent = '构建于 ' + (meta.built_at || '') + ' · 数据源 ' + (meta.data_source || '') + ' · ' + (meta.project_count || 0) + ' 条项目';
+  state.classics = classics || { categories: [], daily_picks: [], items: [] };
+  if (!state.projects.some(function (p) { return p.score != null; })) {
+    state.radarMode = 'all';
+    document.querySelectorAll('#view-radar .mode-bar .pill').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-mode') === 'all');
+    });
+  }
+  $('builtAt').textContent = '构建于 ' + (meta.built_at || '') + ' · ' + (meta.project_count || 0) + ' 条项目';
   fillFilters();
+  renderSpotlight();
   renderRadar();
+  renderClassicFilters();
+  renderClassics();
   renderFinance();
   renderChanges();
   renderArchive();

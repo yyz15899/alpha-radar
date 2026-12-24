@@ -23,6 +23,8 @@ CSV_HEADERS = [
     "source",
     "category",
     "date",
+    "score",
+    "is_hidden_gem",
 ]
 
 FINANCE_START = "<!-- finance-snapshot:start -->"
@@ -98,7 +100,9 @@ def export_daily_markdown(
                 star_bit = f" ★{it.stars}"
                 if it.stars_delta is not None:
                     star_bit += f" (Δ{it.stars_delta:+d})"
-            lines.append(f"### [{it.title}]({it.url}){star_bit}")
+            score_bit = f" · ⭐{it.score}/5" if it.score else ""
+            gem_bit = " · 💎小众宝藏" if it.is_hidden_gem else ""
+            lines.append(f"### [{it.title}]({it.url}){star_bit}{score_bit}{gem_bit}")
             if it.chinese_one_liner:
                 lines.append(f"- **一句话**：{it.chinese_one_liner}")
             if it.audience:
@@ -128,55 +132,101 @@ def export_ai_projects_csv(
 ) -> Path:
     csv_path = csv_path or (DATA_DIR / "ai_projects.csv")
     csv_path.parent.mkdir(parents=True, exist_ok=True)
+    existing_rows: list[dict[str, str]] = []
     existing_ids: set[str] = set()
+    need_rewrite = False
     file_exists = csv_path.is_file()
     if file_exists:
         with csv_path.open("r", encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
+            old_fields = list(reader.fieldnames or [])
+            if old_fields != CSV_HEADERS:
+                need_rewrite = True
             for row in reader:
-                # 用 link 去重追加
+                existing_rows.append(row)
                 if row.get("link"):
                     existing_ids.add(row["link"])
 
     new_rows = [it for it in items if it.url not in existing_ids]
-    with csv_path.open("a", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=CSV_HEADERS)
-        if not file_exists:
+
+    def _to_row(it: RadarItem) -> dict[str, object]:
+        return {
+            "name": it.title,
+            "link": it.url,
+            "stars": it.stars if it.stars is not None else "",
+            "stars_delta": it.stars_delta if it.stars_delta is not None else "",
+            "one_liner_zh": it.chinese_one_liner or it.summary[:120],
+            "audience": it.audience,
+            "tags": "|".join(it.tags),
+            "free_or_oss": it.free_or_oss,
+            "source": it.source,
+            "category": it.category,
+            "date": day,
+            "score": it.score if it.score is not None else "",
+            "is_hidden_gem": "1" if it.is_hidden_gem else "",
+        }
+
+    if need_rewrite:
+        with csv_path.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=CSV_HEADERS)
             writer.writeheader()
-        for it in new_rows:
-            writer.writerow(
-                {
-                    "name": it.title,
-                    "link": it.url,
-                    "stars": it.stars if it.stars is not None else "",
-                    "stars_delta": it.stars_delta if it.stars_delta is not None else "",
-                    "one_liner_zh": it.chinese_one_liner or it.summary[:120],
-                    "audience": it.audience,
-                    "tags": "|".join(it.tags),
-                    "free_or_oss": it.free_or_oss,
-                    "source": it.source,
-                    "category": it.category,
-                    "date": day,
-                }
-            )
+            for r in existing_rows:
+                writer.writerow({k: r.get(k, "") for k in CSV_HEADERS})
+            for it in new_rows:
+                writer.writerow(_to_row(it))
+    else:
+        with csv_path.open("a", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=CSV_HEADERS)
+            if not file_exists:
+                writer.writeheader()
+            for it in new_rows:
+                writer.writerow(_to_row(it))
     logger.info("已追加 CSV %s 行 → %s", len(new_rows), csv_path)
     return csv_path
 
 
-def build_digest_text(items: list[RadarItem], day: str, *, limit: int = 15) -> str:
-    """推送用短文本。"""
-    lines = [f"Alpha-Radar {day} · 新条目 {len(items)}", ""]
-    for i, it in enumerate(items[:limit], 1):
+def build_digest_text(items: list[RadarItem], day: str, *, limit: int = 10) -> str:
+    """推送用精炼短文本：优先推高分精选 Top 10，并附上今日经典回味。"""
+    ranked = sorted(
+        items,
+        key=lambda it: (
+            it.score if it.score is not None else 3,
+            1 if it.is_hidden_gem else 0,
+            it.stars or 0,
+        ),
+        reverse=True,
+    )
+    lines = [f"Alpha-Radar {day} · 今日精选（共收录 {len(items)} 条）", ""]
+    for i, it in enumerate(ranked[:limit], 1):
         one = it.chinese_one_liner or it.summary or ""
         one = one.replace("\n", " ")[:80]
         star = f" ★{it.stars}" if it.stars is not None else ""
-        lines.append(f"{i}. {it.title}{star}")
+        badge = ""
+        if it.is_hidden_gem:
+            badge += " 💎宝藏"
+        if it.score:
+            badge += f" ⭐{it.score}分"
+        lines.append(f"{i}. {it.title}{star}{badge}")
         if one:
             lines.append(f"   {one}")
         lines.append(f"   {it.url}")
         lines.append("")
     if len(items) > limit:
-        lines.append(f"… 另有 {len(items) - limit} 条，见 data/daily/{day}.md")
+        lines.append(f"… 另有 {len(items) - limit} 条，完整请看网页看板或 data/daily/{day}.md")
+
+    try:
+        from src.storage.classics import pick_daily_classics
+
+        picks = pick_daily_classics(day=day)
+        if picks:
+            lines.append("")
+            lines.append("🏛️ 今日经典回味（老牌工具 / 学习神库）")
+            for p in picks:
+                lines.append(f"• {p.get('name')} — {p.get('one_liner_zh')}")
+                lines.append(f"  {p.get('url')}")
+    except Exception as exc:  # noqa: BLE001
+        logger.debug("附加今日经典回味跳过: %s", exc)
+
     return "\n".join(lines)
 
 

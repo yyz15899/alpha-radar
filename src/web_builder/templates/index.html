@@ -24,6 +24,7 @@
 
   <nav class="tabs" role="tablist" aria-label="看板视图">
     <button type="button" class="tab active" data-view="radar" role="tab" aria-selected="true">今日 AI 雷达</button>
+    <button type="button" class="tab" data-view="classics" role="tab" aria-selected="false">🏛️ 经典宝库</button>
     <button type="button" class="tab" data-view="finance" role="tab" aria-selected="false">金融宏观</button>
     <button type="button" class="tab" data-view="changes" role="tab" aria-selected="false">监控变更墙</button>
     <button type="button" class="tab" data-view="archive" role="tab" aria-selected="false">历史归档</button>
@@ -31,14 +32,43 @@
 
   <main>
     <section id="view-radar" class="view active" role="tabpanel">
+      <div id="classicSpotlight" class="spotlight hidden">
+        <div class="spotlight-head">
+          <strong>🏛️ 今日经典回味</strong>
+          <button type="button" id="goClassics" class="link-btn">查看全部经典 →</button>
+        </div>
+        <div id="classicSpotlightGrid" class="spotlight-grid"></div>
+      </div>
+
+      <div class="mode-bar" role="group" aria-label="精选筛选">
+        <button type="button" class="pill active" data-mode="featured">⭐ 精选 (4-5分)</button>
+        <button type="button" class="pill" data-mode="gems">💎 小众宝藏</button>
+        <button type="button" class="pill" data-mode="all">全部条目</button>
+      </div>
+
       <div class="toolbar">
-        <input type="search" id="searchInput" placeholder="搜索标题 / 一句话 / 标签…" autocomplete="off" />
+        <input type="search" id="searchInput" placeholder="搜索标题 / 中文简介 / 适用人群 / 标签…" autocomplete="off" />
         <select id="categoryFilter" aria-label="分类筛选"><option value="">全部分类</option></select>
         <select id="tagFilter" aria-label="标签筛选"><option value="">全部标签</option></select>
+        <select id="sortOrder" aria-label="排序方式">
+          <option value="recommend">综合推荐</option>
+          <option value="stars">星标从高到低</option>
+          <option value="date">最新收录</option>
+        </select>
         <span class="count" id="radarCount"></span>
       </div>
       <div id="radarGrid" class="card-grid"></div>
-      <p id="radarEmpty" class="empty hidden">没有匹配的条目。</p>
+      <p id="radarEmpty" class="empty hidden">没有匹配的条目，可以切换“全部条目”或放宽筛选条件。</p>
+    </section>
+
+    <section id="view-classics" class="view" role="tabpanel" hidden>
+      <div class="mode-bar" id="classicCatBar" role="group" aria-label="经典分类"></div>
+      <div class="toolbar">
+        <input type="search" id="classicSearch" placeholder="搜索经典工具 / 学习教程 / 标签…" autocomplete="off" />
+        <span class="count" id="classicCount"></span>
+      </div>
+      <div id="classicsGrid" class="card-grid"></div>
+      <p id="classicsEmpty" class="empty hidden">暂无匹配的经典项目。</p>
     </section>
 
     <section id="view-finance" class="view" role="tabpanel" hidden>

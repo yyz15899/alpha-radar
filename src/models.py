@@ -22,6 +22,8 @@ class RadarItem:
     free_or_oss: str = "unknown"  # open-source / free / freemium / unknown
     chinese_one_liner: str = ""  # 一句话中文用途（摘要或降级填充）
     audience: str = ""  # 适用人群/场景
+    score: int | None = None  # DeepSeek 1-5 价值分
+    is_hidden_gem: bool = False  # 低星高分小众宝藏标记
     published_at: str = ""  # ISO 或可读日期
     raw: dict[str, Any] = field(default_factory=dict)
 

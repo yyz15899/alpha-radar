@@ -16,10 +16,11 @@ from src.models import RadarItem
 logger = logging.getLogger(__name__)
 
 SYSTEM_PROMPT = (
-    "你是 AI 开源情报编辑。对每条输入输出严格 JSON 数组，元素字段："
+    "你是 AI 开源情报主编。对每条输入输出严格 JSON 数组，元素字段："
     "id, one_liner (一句话中文核心价值，≤40字), audience (适用人群/场景，≤20字), "
-    "tags (字符串数组，1-4个中文或英文标签)。"
-    "过滤纯营销软文：若明显是广告且无实质工具价值，one_liner 以「低价值营销」开头。"
+    "tags (字符串数组，1-3个简短中文或英文标签), "
+    "score (整数1-5：5=必看硬核神器或惊艳宝藏，4=高质量值得关注，3=常规更新或偏小众，1-2=水文/套壳/营销)。"
+    "若明显是广告且无实质工具价值，score 给 1 且 one_liner 以「低价值营销」开头。"
     "只输出 JSON 数组，不要 Markdown 围栏。"
 )
 
@@ -108,11 +109,25 @@ def select_for_summarization(
     return selected, rest
 
 
+def _clean_truncate(text: str, limit: int = 80) -> str:
+    """按完整词边界截断，不把英文单词劈成两半。"""
+    s = (text or "").strip()
+    if len(s) <= limit:
+        return s
+    cut = s[:limit].rstrip()
+    # 如果末尾落在 ASCII 单词中间且前面有空格，退回到上一个空格
+    if s[limit : limit + 1].isascii() and s[limit : limit + 1].isalnum():
+        sp = cut.rfind(" ")
+        if sp >= int(limit * 0.5):
+            cut = cut[:sp].rstrip(" ,;:-")
+    return cut + "…"
+
+
 def _rule_fill(item: RadarItem) -> RadarItem:
     text = (item.summary or item.title or "").strip()
     text = re.sub(r"[ \t\n\r]+", " ", text)
     if not item.chinese_one_liner:
-        item.chinese_one_liner = (text or item.title)[:80]
+        item.chinese_one_liner = _clean_truncate(text or item.title, 80)
     if not item.audience:
         if item.category.startswith("github"):
             item.audience = "开发者 / 开源爱好者"
@@ -178,12 +193,23 @@ def _apply_api_result(items: list[RadarItem], data: list[dict[str, Any]]) -> Non
         one = str(row.get("one_liner") or "").strip()
         aud = str(row.get("audience") or "").strip()
         tags = row.get("tags") or []
+        raw_score = row.get("score")
         if one:
             it.chinese_one_liner = one[:80]
         if aud:
             it.audience = aud[:40]
         if isinstance(tags, list) and tags:
             it.tags = [str(t)[:20] for t in tags[:4]]
+        if raw_score is not None:
+            try:
+                sc = max(1, min(5, int(round(float(raw_score)))))
+                it.score = sc
+                if sc >= 4 and it.stars is not None and 50 <= it.stars <= 2500:
+                    it.is_hidden_gem = True
+                elif sc == 5 and it.category in {"github_repo", "github_trending", "hf_space"} and (it.stars or 0) <= 2500:
+                    it.is_hidden_gem = True
+            except (TypeError, ValueError):
+                pass
 
 
 def _strip_fences(content: str) -> str:
@@ -303,7 +329,7 @@ def summarize_items(
         body = {
             "model": model,
             "temperature": 0.2,
-            "max_tokens": 1200,
+            "max_tokens": 1800,
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": _build_user_payload(batch)},

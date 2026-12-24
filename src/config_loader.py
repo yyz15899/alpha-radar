@@ -102,7 +102,7 @@ def deepseek_settings() -> dict[str, Any]:
         "base_url": env("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/"),
         "model": env("DEEPSEEK_MODEL", "deepseek-chat"),
         "timeout": env_int("DEEPSEEK_TIMEOUT", 60),
-        "max_items": env_int("DEEPSEEK_MAX_ITEMS_PER_DAY", 40),
+        "max_items": env_int("DEEPSEEK_MAX_ITEMS_PER_DAY", 200),
     }
 
 

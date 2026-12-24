@@ -1,0 +1,614 @@
+version: 1
+daily_pick_count: 2
+
+categories:
+  - id: ai_tools
+    label: "AI 与效率神工具"
+  - id: learning
+    label: "AI 与编程学习宝库"
+  - id: finance_learning
+    label: "金融投资与量化经典"
+
+items:
+  # ---------- ai_tools ----------
+  - id: ollama
+    name: "ollama/ollama"
+    url: "https://github.com/ollama/ollama"
+    category: ai_tools
+    one_liner_zh: "一条命令在自己电脑上下载并运行开源大模型"
+    why_classic: "本地跑大模型的事实标准，安装简单，支持的模型持续更新"
+    getting_started: "从官网安装后，在终端执行 ollama run qwen3 即可开始对话"
+    audience: "想在本地免费体验大模型的人"
+    tags: ["本地模型", "CLI", "开源"]
+
+  - id: llama_cpp
+    name: "ggml-org/llama.cpp"
+    url: "https://github.com/ggml-org/llama.cpp"
+    category: ai_tools
+    one_liner_zh: "用 C/C++ 在普通电脑 CPU 或 GPU 上高效运行大模型"
+    why_classic: "众多本地模型工具的底层引擎，轻量高效，社区极其活跃"
+    getting_started: "下载 release 或编译后，用 llama-cli -hf 加载一个 GGUF 模型"
+    audience: "想深入本地推理的开发者"
+    tags: ["本地模型", "推理引擎", "C++"]
+
+  - id: open_webui
+    name: "open-webui/open-webui"
+    url: "https://github.com/open-webui/open-webui"
+    category: ai_tools
+    one_liner_zh: "给本地或在线大模型配一个类似 ChatGPT 的网页聊天界面"
+    why_classic: "本地大模型最常用的网页前端，支持多模型、文档问答和知识库"
+    getting_started: "先装好 Ollama，再用 Docker 启动 Open WebUI，浏览器打开本机端口"
+    audience: "想用网页界面聊本地模型的人"
+    tags: ["本地模型", "网页界面", "知识库"]
+
+  - id: whisper
+    name: "openai/whisper"
+    url: "https://github.com/openai/whisper"
+    category: ai_tools
+    one_liner_zh: "OpenAI 开源的语音识别模型，把录音转成文字和字幕"
+    why_classic: "开源语音转写的标杆，多语言效果稳定，衍生工具非常多"
+    getting_started: "pip install openai-whisper，再运行 whisper 音频.mp3"
+    audience: "需要转写录音或做字幕的人"
+    tags: ["语音识别", "字幕", "Python"]
+
+  - id: whisper_cpp
+    name: "ggml-org/whisper.cpp"
+    url: "https://github.com/ggml-org/whisper.cpp"
+    category: ai_tools
+    one_liner_zh: "Whisper 的轻量 C/C++ 版，普通电脑也能本地离线转写"
+    why_classic: "不依赖显卡和大框架，桌面、笔记本甚至手机都能跑，长期维护"
+    getting_started: "按 README 用 cmake 编译，下载模型后对 wav 文件执行 whisper-cli"
+    audience: "想本地离线转字幕的人"
+    tags: ["语音识别", "离线", "C++"]
+
+  - id: yt_dlp
+    name: "yt-dlp/yt-dlp"
+    url: "https://github.com/yt-dlp/yt-dlp"
+    category: ai_tools
+    one_liner_zh: "命令行下载视频和音频，支持大量网站，也能下载字幕"
+    why_classic: "youtube-dl 的活跃继承者，更新频繁，是日常下载的首选工具"
+    getting_started: "pip install -U yt-dlp，然后执行 yt-dlp 视频链接"
+    audience: "需要保存视频或音频素材的人"
+    tags: ["视频下载", "CLI", "音视频"]
+
+  - id: ffmpeg
+    name: "FFmpeg/FFmpeg"
+    url: "https://github.com/FFmpeg/FFmpeg"
+    category: ai_tools
+    one_liner_zh: "音视频处理瑞士军刀：转格式、剪辑、压缩、提取音频、加字幕"
+    why_classic: "几乎所有音视频软件的底层，二十多年仍是行业标准"
+    getting_started: "安装后执行 ffmpeg -i 输入.mp4 输出.mp3，即可从视频提取音频"
+    audience: "需要批量处理音视频的人"
+    tags: ["音视频", "CLI", "格式转换"]
+
+  - id: pandoc
+    name: "jgm/pandoc"
+    url: "https://github.com/jgm/pandoc"
+    category: ai_tools
+    one_liner_zh: "在 Markdown、Word、HTML、EPUB 等文档格式之间互相转换"
+    why_classic: "文档格式转换的经典工具，支持格式极多，稳定可靠"
+    getting_started: "安装后执行 pandoc 笔记.md -o 笔记.docx"
+    audience: "经常转换文档格式的写作者"
+    tags: ["文档转换", "Markdown", "CLI"]
+
+  - id: markitdown
+    name: "microsoft/markitdown"
+    url: "https://github.com/microsoft/markitdown"
+    category: ai_tools
+    one_liner_zh: "把 PDF、Word、PPT 等文件转成大模型易读的 Markdown"
+    why_classic: "微软开源，专为大模型准备资料，用法简单，增长迅速"
+    getting_started: "pip install markitdown，再运行 markitdown 文件.pdf"
+    audience: "要把资料喂给大模型的人"
+    tags: ["文档转换", "Markdown", "Python"]
+
+  - id: playwright
+    name: "microsoft/playwright"
+    url: "https://github.com/microsoft/playwright"
+    category: ai_tools
+    one_liner_zh: "用代码自动打开浏览器、点击、填表、截图和抓取网页内容"
+    why_classic: "微软维护的现代浏览器自动化框架，稳定、跨浏览器、文档完善"
+    getting_started: "pip install playwright，再运行 playwright install 装浏览器"
+    audience: "想自动化网页操作的人"
+    tags: ["浏览器自动化", "爬虫", "测试"]
+
+  - id: ocrmypdf
+    name: "ocrmypdf/OCRmyPDF"
+    url: "https://github.com/ocrmypdf/OCRmyPDF"
+    category: ai_tools
+    one_liner_zh: "给扫描版 PDF 加上可搜索、可复制的文字层"
+    why_classic: "基于 Tesseract 的成熟工具，一条命令处理整本扫描件"
+    getting_started: "pip install ocrmypdf，再运行 ocrmypdf 扫描.pdf 输出.pdf"
+    audience: "经常处理扫描文档的人"
+    tags: ["PDF", "OCR", "文档处理"]
+
+  - id: tesseract
+    name: "tesseract-ocr/tesseract"
+    url: "https://github.com/tesseract-ocr/tesseract"
+    category: ai_tools
+    one_liner_zh: "经典开源 OCR 引擎，从图片中识别文字，支持上百种语言"
+    why_classic: "历史最悠久的开源文字识别引擎之一，被大量软件集成"
+    getting_started: "安装后执行 tesseract 图片.png 输出 -l chi_sim+eng"
+    audience: "需要从图片提取文字的人"
+    tags: ["OCR", "文字识别", "CLI"]
+
+  - id: paddleocr
+    name: "PaddlePaddle/PaddleOCR"
+    url: "https://github.com/PaddlePaddle/PaddleOCR"
+    category: ai_tools
+    one_liner_zh: "中文识别效果好的开源 OCR 工具，还能解析表格和文档版面"
+    why_classic: "中文 OCR 口碑极佳，持续更新，支持把 PDF 转成结构化数据"
+    getting_started: "pip install paddleocr，按 README 示例对一张图片做文字识别"
+    audience: "需要中文文字识别的人"
+    tags: ["OCR", "中文", "文档解析"]
+
+  - id: logseq
+    name: "logseq/logseq"
+    url: "https://github.com/logseq/logseq"
+    category: ai_tools
+    one_liner_zh: "本地优先的开源大纲笔记和知识库，支持双向链接"
+    why_classic: "个人知识管理的知名开源选择，笔记以本地 Markdown 文件保存"
+    getting_started: "下载桌面版，选择一个本地文件夹作为笔记库即可开始记录"
+    audience: "想搭建本地知识库的人"
+    tags: ["知识库", "笔记", "本地优先"]
+
+  - id: siyuan
+    name: "siyuan-note/siyuan"
+    url: "https://github.com/siyuan-note/siyuan"
+    category: ai_tools
+    one_liner_zh: "思源笔记：本地优先、可自托管的开源块级笔记与知识库"
+    why_classic: "国产开源笔记代表，中文体验好，重视本地数据和隐私"
+    getting_started: "从 Releases 下载桌面客户端，新建笔记本后直接开始记录"
+    audience: "偏好中文界面的笔记用户"
+    tags: ["知识库", "笔记", "中文"]
+
+  - id: appflowy
+    name: "AppFlowy-IO/AppFlowy"
+    url: "https://github.com/AppFlowy-IO/AppFlowy"
+    category: ai_tools
+    one_liner_zh: "开源的 Notion 替代品，管理文档、看板、数据库和知识库"
+    why_classic: "注重数据自主的开源协作笔记，跨平台且长期迭代"
+    getting_started: "下载桌面客户端，新建一个文档或看板页面即可上手"
+    audience: "想要开源笔记协作工具的人"
+    tags: ["知识库", "笔记", "Notion替代"]
+
+  - id: fzf
+    name: "junegunn/fzf"
+    url: "https://github.com/junegunn/fzf"
+    category: ai_tools
+    one_liner_zh: "终端里的模糊查找器，快速搜索文件、目录和历史命令"
+    why_classic: "终端效率经典工具，体积小、速度快，命令行老手几乎人手一个"
+    getting_started: "安装后在终端运行 fzf，或按 Ctrl+R 模糊搜索历史命令"
+    audience: "经常使用终端的人"
+    tags: ["终端", "搜索", "效率"]
+
+  - id: ripgrep
+    name: "BurntSushi/ripgrep"
+    url: "https://github.com/BurntSushi/ripgrep"
+    category: ai_tools
+    one_liner_zh: "极快的命令行文本搜索，在大量文件里查找关键词"
+    why_classic: "现代 grep 替代品，速度极快，默认跳过无关文件，广受好评"
+    getting_started: "安装后执行 rg 关键词 目录"
+    audience: "需要在代码或文档中搜索的人"
+    tags: ["终端", "搜索", "效率"]
+
+  - id: bat
+    name: "sharkdp/bat"
+    url: "https://github.com/sharkdp/bat"
+    category: ai_tools
+    one_liner_zh: "带语法高亮和行号的 cat，在终端里更清楚地查看文件"
+    why_classic: "小而实用的终端工具，看代码和配置文件更轻松，口碑稳定"
+    getting_started: "安装后用 bat 文件名 代替 cat 文件名"
+    audience: "经常在终端查看文件的人"
+    tags: ["终端", "代码查看", "效率"]
+
+  - id: lazygit
+    name: "jesseduffield/lazygit"
+    url: "https://github.com/jesseduffield/lazygit"
+    category: ai_tools
+    one_liner_zh: "终端里的 Git 界面，用键盘完成提交、切分支和查看差异"
+    why_classic: "大幅降低 Git 日常操作成本，长期维护，用户众多"
+    getting_started: "进入一个 Git 仓库目录，运行 lazygit，按底部快捷键提示操作"
+    audience: "用 Git 但不想记命令的人"
+    tags: ["终端", "Git", "效率"]
+
+  - id: dify
+    name: "langgenius/dify"
+    url: "https://github.com/langgenius/dify"
+    category: ai_tools
+    one_liner_zh: "可视化搭建 AI 应用、Agent 工作流和知识库问答"
+    why_classic: "开源 LLM 应用平台的头部项目，功能完整，社区和企业用户众多"
+    getting_started: "克隆仓库后在 docker 目录执行 docker compose up -d，浏览器打开本机端口"
+    audience: "想搭 AI 应用但不想从零写代码的人"
+    tags: ["工作流", "Agent", "知识库"]
+
+  - id: n8n
+    name: "n8n-io/n8n"
+    url: "https://github.com/n8n-io/n8n"
+    category: ai_tools
+    one_liner_zh: "可视化自动化工作流工具，连接各种应用、接口和 AI 节点"
+    why_classic: "可自托管自动化领域的代表项目，节点丰富，社区活跃"
+    getting_started: "执行 npx n8n 启动，浏览器打开后拖拽节点搭建第一个流程"
+    audience: "想自动化重复工作的人"
+    tags: ["工作流", "自动化", "自托管"]
+
+  - id: stirling_pdf
+    name: "Stirling-Tools/Stirling-PDF"
+    url: "https://github.com/Stirling-Tools/Stirling-PDF"
+    category: ai_tools
+    one_liner_zh: "可自托管的网页 PDF 工具箱：合并、拆分、压缩、转换、OCR"
+    why_classic: "开源 PDF 工具里最受欢迎之一，功能齐全，文件不上传第三方"
+    getting_started: "用 Docker 启动后打开网页，选择需要的 PDF 操作即可"
+    audience: "经常处理 PDF 的办公人群"
+    tags: ["PDF", "文档处理", "自托管"]
+
+  - id: comfyui
+    name: "Comfy-Org/ComfyUI"
+    url: "https://github.com/Comfy-Org/ComfyUI"
+    category: ai_tools
+    one_liner_zh: "用节点连线的方式搭建 AI 图像和视频生成流程"
+    why_classic: "AI 绘图工作流的主流开源界面，灵活强大，社区生态庞大"
+    getting_started: "按 README 安装或下载桌面版，启动后在浏览器加载示例工作流"
+    audience: "想本地生成图片的创作者"
+    tags: ["AI绘图", "工作流", "图像生成"]
+
+  - id: aider
+    name: "Aider-AI/aider"
+    url: "https://github.com/Aider-AI/aider"
+    category: ai_tools
+    one_liner_zh: "在终端里和 AI 结对编程，让它直接修改你的代码仓库"
+    why_classic: "最早也最经典的终端 AI 编程助手之一，与 Git 结合紧密"
+    getting_started: "pip install aider-install 后按说明安装，在项目目录运行 aider"
+    audience: "想用 AI 辅助写代码的开发者"
+    tags: ["AI编程", "终端", "Git"]
+
+  # ---------- learning ----------
+  - id: generative_ai_for_beginners
+    name: "microsoft/generative-ai-for-beginners"
+    url: "https://github.com/microsoft/generative-ai-for-beginners"
+    category: learning
+    one_liner_zh: "微软出品的 21 课生成式 AI 入门课程，含代码示例"
+    why_classic: "体系完整、持续更新，是公认的生成式 AI 入门教材之一"
+    getting_started: "从第 1 课开始阅读，配合每课的 Python 示例动手运行"
+    audience: "想系统入门大模型应用的初学者"
+    tags: ["大模型", "入门课程", "微软"]
+
+  - id: ml_for_beginners
+    name: "microsoft/ML-For-Beginners"
+    url: "https://github.com/microsoft/ML-For-Beginners"
+    category: learning
+    one_liner_zh: "微软 12 周机器学习入门课，26 节课配测验和练习"
+    why_classic: "讲解清晰、配图友好，适合零基础学经典机器学习"
+    getting_started: "按课程目录从第一课开始，运行配套的 notebook 练习"
+    audience: "机器学习零基础的初学者"
+    tags: ["机器学习", "入门课程", "微软"]
+
+  - id: ai_agents_for_beginners
+    name: "microsoft/ai-agents-for-beginners"
+    url: "https://github.com/microsoft/ai-agents-for-beginners"
+    category: learning
+    one_liner_zh: "微软 18 课 AI Agent 入门教程，讲解原理并附代码"
+    why_classic: "系统讲清 Agent 的设计模式，课程新且持续维护"
+    getting_started: "从第 1 课读起，按说明配置环境后运行各课代码示例"
+    audience: "想学习 AI Agent 的开发者"
+    tags: ["Agent", "入门课程", "微软"]
+
+  - id: llms_from_scratch
+    name: "rasbt/LLMs-from-scratch"
+    url: "https://github.com/rasbt/LLMs-from-scratch"
+    category: learning
+    one_liner_zh: "用 PyTorch 从零一步步实现一个类 ChatGPT 的大模型"
+    why_classic: "理解大模型内部原理的最佳实战代码之一，讲解细致"
+    getting_started: "克隆仓库，按章节顺序打开 Jupyter notebook 逐个运行"
+    audience: "会基础 Python、想懂大模型原理的人"
+    tags: ["大模型", "原理", "PyTorch"]
+
+  - id: nanogpt
+    name: "karpathy/nanoGPT"
+    url: "https://github.com/karpathy/nanoGPT"
+    category: learning
+    one_liner_zh: "Karpathy 写的最简洁 GPT 训练与微调代码"
+    why_classic: "代码短小清晰，是学习 GPT 训练流程的经典参考实现"
+    getting_started: "按 README 准备莎士比亚数据集，运行 train.py 训练小模型"
+    audience: "想动手训练 GPT 的学习者"
+    tags: ["大模型", "GPT", "训练"]
+
+  - id: nn_zero_to_hero
+    name: "karpathy/nn-zero-to-hero"
+    url: "https://github.com/karpathy/nn-zero-to-hero"
+    category: learning
+    one_liner_zh: "Karpathy 神经网络系列课程的配套代码，从零讲到 GPT"
+    why_classic: "公认最好的神经网络与 GPT 原理视频课之一，代码可跟着敲"
+    getting_started: "按 README 的视频顺序观看，并在 notebook 里跟着实现"
+    audience: "想从原理理解神经网络的人"
+    tags: ["神经网络", "视频课程", "GPT"]
+
+  - id: micrograd
+    name: "karpathy/micrograd"
+    url: "https://github.com/karpathy/micrograd"
+    category: learning
+    one_liner_zh: "一百多行代码实现的自动求导引擎和小型神经网络库"
+    why_classic: "极简展示反向传播原理，是理解深度学习底层的经典教材代码"
+    getting_started: "打开 demo.ipynb，逐格运行并阅读 micrograd 源码"
+    audience: "想理解反向传播的初学者"
+    tags: ["自动求导", "原理", "Python"]
+
+  - id: d2l_zh
+    name: "d2l-ai/d2l-zh"
+    url: "https://github.com/d2l-ai/d2l-zh"
+    category: learning
+    one_liner_zh: "《动手学深度学习》中文版，理论讲解与可运行代码结合"
+    why_classic: "被全球数百所大学采用的深度学习教材，中文友好"
+    getting_started: "在线阅读或下载 notebook，从预备知识章节开始运行代码"
+    audience: "想系统学习深度学习的中文读者"
+    tags: ["深度学习", "教材", "中文"]
+
+  - id: huggingface_course
+    name: "huggingface/course"
+    url: "https://github.com/huggingface/course"
+    category: learning
+    one_liner_zh: "Hugging Face 官方课程的源码，学习 Transformers 生态"
+    why_classic: "官方出品，覆盖 NLP、微调与数据集使用，实用性强"
+    getting_started: "配合 huggingface.co 上的在线课程，运行仓库中的 notebook"
+    audience: "想上手 Transformers 的人"
+    tags: ["Transformers", "官方课程", "NLP"]
+
+  - id: thealgorithms_python
+    name: "TheAlgorithms/Python"
+    url: "https://github.com/TheAlgorithms/Python"
+    category: learning
+    one_liner_zh: "用 Python 实现的各类经典算法合集，附说明"
+    why_classic: "GitHub 上最知名的算法实现合集之一，覆盖面广、社区维护"
+    getting_started: "按目录找到感兴趣的算法，阅读源码并自己运行验证"
+    audience: "学习算法与数据结构的人"
+    tags: ["算法", "Python", "数据结构"]
+
+  - id: system_design_primer
+    name: "donnemartin/system-design-primer"
+    url: "https://github.com/donnemartin/system-design-primer"
+    category: learning
+    one_liner_zh: "系统设计入门经典，讲解如何设计大规模系统"
+    why_classic: "系统设计学习的标杆仓库，内容全面，面试与实战都适用"
+    getting_started: "从 README 的索引开始，按主题阅读并完成文末练习题"
+    audience: "准备系统设计面试的工程师"
+    tags: ["系统设计", "面试", "架构"]
+
+  - id: coding_interview_university
+    name: "jwasham/coding-interview-university"
+    url: "https://github.com/jwasham/coding-interview-university"
+    category: learning
+    one_liner_zh: "一份完整的计算机科学自学计划，从基础到面试"
+    why_classic: "作者靠它成功进入大厂，多年来一直是自学 CS 的经典路线图"
+    getting_started: "按 README 的主题顺序，逐项学习列出的课程和练习"
+    audience: "自学计算机基础的转行者"
+    tags: ["计算机基础", "学习路线", "面试"]
+
+  - id: thirty_days_of_python
+    name: "Asabeneh/30-Days-Of-Python"
+    url: "https://github.com/Asabeneh/30-Days-Of-Python"
+    category: learning
+    one_liner_zh: "30 天 Python 编程挑战，每天一课循序渐进"
+    why_classic: "结构清晰、例子丰富，是很受欢迎的 Python 入门教程"
+    getting_started: "从 Day 1 开始，每天阅读一课并完成课后练习"
+    audience: "Python 零基础初学者"
+    tags: ["Python", "入门", "教程"]
+
+  - id: labuladong_algo
+    name: "labuladong/fucking-algorithm"
+    url: "https://github.com/labuladong/fucking-algorithm"
+    category: learning
+    one_liner_zh: "labuladong 的算法小抄，讲清 LeetCode 题背后的套路"
+    why_classic: "中文算法学习的口碑之作，强调理解思路而非死记代码"
+    getting_started: "从动态规划或二叉树章节开始读，配合 LeetCode 练习"
+    audience: "刷 LeetCode 的中文学习者"
+    tags: ["算法", "LeetCode", "中文"]
+
+  - id: cs_notes
+    name: "CyC2018/CS-Notes"
+    url: "https://github.com/CyC2018/CS-Notes"
+    category: learning
+    one_liner_zh: "技术面试基础知识笔记：算法、操作系统、网络、系统设计"
+    why_classic: "中文面试复习经典笔记，条理清晰，长期被广泛收藏"
+    getting_started: "按 README 目录选择主题阅读，用作面试前的复习提纲"
+    audience: "准备技术面试的学生和工程师"
+    tags: ["面试", "计算机基础", "中文"]
+
+  - id: llm_course
+    name: "mlabonne/llm-course"
+    url: "https://github.com/mlabonne/llm-course"
+    category: learning
+    one_liner_zh: "大模型学习路线图，分基础与进阶两部分，配 Colab 笔记本"
+    why_classic: "路线清晰、资料实用，是入门大模型工程师的热门指南"
+    getting_started: "先看 LLM Fundamentals 路线图，再打开对应 Colab 动手"
+    audience: "想成为大模型工程师的学习者"
+    tags: ["大模型", "学习路线", "微调"]
+
+  - id: prompt_engineering_guide
+    name: "dair-ai/Prompt-Engineering-Guide"
+    url: "https://github.com/dair-ai/Prompt-Engineering-Guide"
+    category: learning
+    one_liner_zh: "提示词工程指南，汇总技巧、论文、课程和 notebook"
+    why_classic: "提示词学习领域最知名的资料库之一，内容持续整理"
+    getting_started: "从指南的 Introduction 开始阅读，再尝试其中的 notebook"
+    audience: "想提升大模型使用效果的人"
+    tags: ["提示词", "大模型", "指南"]
+
+  - id: self_llm
+    name: "datawhalechina/self-llm"
+    url: "https://github.com/datawhalechina/self-llm"
+    category: learning
+    one_liner_zh: "《开源大模型食用指南》：中文讲解开源大模型的部署与微调"
+    why_classic: "Datawhale 社区维护，针对国内环境，教程实用且更新及时"
+    getting_started: "选择一个自己感兴趣的模型目录，按教程完成部署或 LoRA 微调"
+    audience: "想部署或微调开源模型的中文用户"
+    tags: ["大模型", "部署", "微调"]
+
+  - id: llm_universe
+    name: "datawhalechina/llm-universe"
+    url: "https://github.com/datawhalechina/llm-universe"
+    category: learning
+    one_liner_zh: "面向小白的大模型应用开发教程，动手搭建知识库问答助手"
+    why_classic: "Datawhale 出品，从调用 API 到 RAG 应用一步步带做"
+    getting_started: "克隆仓库，按章节安装依赖并依次运行 notebook"
+    audience: "想做大模型应用的初学者"
+    tags: ["大模型应用", "RAG", "中文"]
+
+  - id: hands_on_llm
+    name: "HandsOnLLM/Hands-On-Large-Language-Models"
+    url: "https://github.com/HandsOnLLM/Hands-On-Large-Language-Models"
+    category: learning
+    one_liner_zh: "大模型实战书 Hands-On LLM 的官方配套 notebook"
+    why_classic: "图解丰富的大模型畅销书配套代码，每章都能动手运行"
+    getting_started: "按章节打开 notebook，在 Google Colab 中直接运行"
+    audience: "想通过实例学习大模型的人"
+    tags: ["大模型", "书籍配套", "notebook"]
+
+  # ---------- finance_learning ----------
+  - id: yfinance
+    name: "ranaroussi/yfinance"
+    url: "https://github.com/ranaroussi/yfinance"
+    category: finance_learning
+    one_liner_zh: "用 Python 免费下载 Yahoo Finance 的股票行情和财务数据"
+    why_classic: "个人投资者获取美股等行情数据最常用的开源库之一"
+    getting_started: "pip install yfinance，再用 yf.download('AAPL') 下载行情"
+    audience: "想用 Python 分析股票的个人投资者"
+    tags: ["金融数据", "美股", "Python"]
+
+  - id: akshare
+    name: "akfamily/akshare"
+    url: "https://github.com/akfamily/akshare"
+    category: finance_learning
+    one_liner_zh: "免费获取 A 股、基金、期货、宏观等中文金融数据的 Python 库"
+    why_classic: "国内最流行的免费金融数据接口之一，覆盖面广、持续更新"
+    getting_started: "pip install akshare，按文档调用如 stock_zh_a_hist 获取行情"
+    audience: "关注 A 股和国内市场的投资者"
+    tags: ["金融数据", "A股", "宏观"]
+
+  - id: qlib
+    name: "microsoft/qlib"
+    url: "https://github.com/microsoft/qlib"
+    category: finance_learning
+    one_liner_zh: "微软开源的 AI 量化投资平台，覆盖数据处理、建模与回测"
+    why_classic: "量化研究的完整框架，文档和示例丰富，持续维护"
+    getting_started: "pip install pyqlib，下载示例数据后运行 README 的工作流示例"
+    audience: "想研究机器学习量化的人"
+    tags: ["量化", "机器学习", "回测"]
+
+  - id: backtrader
+    name: "mementum/backtrader"
+    url: "https://github.com/mementum/backtrader"
+    category: finance_learning
+    one_liner_zh: "经典的 Python 交易策略回测框架，功能全面"
+    why_classic: "多年积累的成熟回测框架，教程和社区案例非常多"
+    getting_started: "pip install backtrader，运行官方 Quickstart 示例回测均线策略"
+    audience: "想学习策略回测的初学者"
+    tags: ["回测", "量化", "Python"]
+
+  - id: vectorbt
+    name: "polakowo/vectorbt"
+    url: "https://github.com/polakowo/vectorbt"
+    category: finance_learning
+    one_liner_zh: "基于向量化计算的高速回测与量化研究工具"
+    why_classic: "能快速测试大量参数组合，适合做策略研究和分析"
+    getting_started: "pip install vectorbt，运行 README 中的均线交叉示例"
+    audience: "会 pandas、想批量测试策略的人"
+    tags: ["回测", "向量化", "量化研究"]
+
+  - id: backtesting_py
+    name: "kernc/backtesting.py"
+    url: "https://github.com/kernc/backtesting.py"
+    category: finance_learning
+    one_liner_zh: "轻量易用的 Python 回测库，几行代码即可回测策略"
+    why_classic: "接口简洁、文档清楚，适合入门学习回测逻辑"
+    getting_started: "pip install backtesting，运行文档中的均线交叉示例"
+    audience: "刚接触回测的 Python 初学者"
+    tags: ["回测", "入门", "Python"]
+
+  - id: vnpy
+    name: "vnpy/vnpy"
+    url: "https://github.com/vnpy/vnpy"
+    category: finance_learning
+    one_liner_zh: "基于 Python 的开源量化交易平台开发框架"
+    why_classic: "国内历史最久、社区最大的开源量化框架之一，文档完善"
+    getting_started: "按 README 安装 VeighNa Studio，运行示例策略体验回测"
+    audience: "想深入量化交易开发的中文用户"
+    tags: ["量化", "交易框架", "中文"]
+
+  - id: freqtrade
+    name: "freqtrade/freqtrade"
+    url: "https://github.com/freqtrade/freqtrade"
+    category: finance_learning
+    one_liner_zh: "免费开源的加密货币交易机器人，支持回测和策略优化"
+    why_classic: "加密量化领域最知名的开源机器人，文档详尽、社区活跃"
+    getting_started: "按文档安装后先用 freqtrade backtesting 回测，不要急着实盘"
+    audience: "研究加密货币量化策略的人"
+    tags: ["加密货币", "回测", "交易机器人"]
+
+  - id: ccxt
+    name: "ccxt/ccxt"
+    url: "https://github.com/ccxt/ccxt"
+    category: finance_learning
+    one_liner_zh: "用统一的 API 获取上百家加密货币交易所的行情数据"
+    why_classic: "加密货币数据接口的事实标准，支持语言多、维护活跃"
+    getting_started: "pip install ccxt，调用交易所对象的 fetch_ticker 查价格"
+    audience: "需要加密货币行情数据的开发者"
+    tags: ["加密货币", "金融数据", "API"]
+
+  - id: pyportfolioopt
+    name: "PyPortfolio/PyPortfolioOpt"
+    url: "https://github.com/PyPortfolio/PyPortfolioOpt"
+    category: finance_learning
+    one_liner_zh: "投资组合优化库，支持有效前沿、Black-Litterman 等方法"
+    why_classic: "个人做资产配置的经典工具，文档讲解了背后的金融理论"
+    getting_started: "pip install PyPortfolioOpt，运行文档中的有效前沿示例"
+    audience: "想学习资产配置的投资者"
+    tags: ["资产配置", "组合优化", "Python"]
+
+  - id: quantstats
+    name: "ranaroussi/quantstats"
+    url: "https://github.com/ranaroussi/quantstats"
+    category: finance_learning
+    one_liner_zh: "分析投资组合收益表现，生成夏普比率等指标和图表报告"
+    why_classic: "一行代码生成完整绩效报告，是评估策略的常用工具"
+    getting_started: "pip install quantstats，对收益序列调用 qs.reports.html()"
+    audience: "想评估策略或基金表现的人"
+    tags: ["绩效分析", "投资组合", "报告"]
+
+  - id: ml_for_trading
+    name: "stefan-jansen/machine-learning-for-trading"
+    url: "https://github.com/stefan-jansen/machine-learning-for-trading"
+    category: finance_learning
+    one_liner_zh: "机器学习量化交易教材的配套代码，从数据到策略"
+    why_classic: "量化机器学习领域的经典教材代码，内容系统、持续更新"
+    getting_started: "克隆仓库，按章节目录打开 notebook 学习并运行"
+    audience: "想系统学习量化与机器学习的人"
+    tags: ["量化", "机器学习", "教材"]
+
+  - id: openbb
+    name: "openbq-org/OpenBB"
+    url: "https://github.com/openbq-org/OpenBB"
+    category: finance_learning
+    one_liner_zh: "面向分析师和量化研究者的开源金融数据平台"
+    why_classic: "整合多种公开数据源，可用 Python 统一获取股票、宏观等数据"
+    getting_started: "pip install openbb，在 Python 里导入 obb 后查询数据"
+    audience: "需要综合金融数据的研究者"
+    tags: ["金融数据", "宏观", "数据平台"]
+
+  - id: finrl
+    name: "AI4Finance-Foundation/FinRL"
+    url: "https://github.com/AI4Finance-Foundation/FinRL"
+    category: finance_learning
+    one_liner_zh: "金融强化学习框架，用强化学习训练和回测交易策略"
+    why_classic: "金融强化学习领域最早、最有影响力的开源框架之一"
+    getting_started: "克隆仓库，运行 examples 中的入门 notebook"
+    audience: "对强化学习量化感兴趣的学习者"
+    tags: ["强化学习", "量化", "回测"]
+
+  - id: mplfinance
+    name: "matplotlib/mplfinance"
+    url: "https://github.com/matplotlib/mplfinance"
+    category: finance_learning
+    one_liner_zh: "用 Matplotlib 绘制专业的 K 线图、成交量和均线"
+    why_classic: "Python 金融可视化的经典库，用法简单、效果专业"
+    getting_started: "pip install mplfinance，用 mpf.plot(df) 画出行情图"
+    audience: "想画 K 线图的 Python 用户"
+    tags: ["可视化", "K线图", "Python"]
