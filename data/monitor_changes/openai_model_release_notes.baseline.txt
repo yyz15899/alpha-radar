@@ -1,6 +1,6 @@
 Model Release Notes
 Review OpenAI model releases, capability updates, retirements, and changes to the Model Spec.
-Updated: 11 hours ago
+Updated: 1 minute ago
 December 23, 2026
 Retiring GPT-5.6 Sol and Terra in ChatGPT and Codex
 We’ve retired GPT-5.6 Sol in Chat and GPT-5.6 Sol and Terra in Work for eligible paid users. If you’re signed in with ChatGPT and have access to a
