@@ -295,6 +295,33 @@ def test_monitor_fixture() -> None:
     ok("fixture changelog v1≠v2")
 
 
+def test_web_watcher_noise() -> None:
+    section("web monitor 降噪：相对时间 / 导航外壳 / 真实变更")
+    from tests.test_web_watcher_noise import (
+        test_claude_chrome_oscillation_ignored,
+        test_claude_pricing_chrome_and_ab_copy,
+        test_claude_real_changelog_edit_detected,
+        test_extract_version_rebaseline_no_alert,
+        test_relative_time_plus_real_change_detected,
+        test_relative_time_same_hash,
+    )
+
+    cases = [
+        ("相对时间变化哈希不变", test_relative_time_same_hash),
+        ("相对时间+真实正文变化仍检出", test_relative_time_plus_real_change_detected),
+        ("Claude 导航/页脚/促销卡抖动不误报", test_claude_chrome_oscillation_ignored),
+        ("Claude changelog 真实更新仍检出", test_claude_real_changelog_edit_detected),
+        ("Claude pricing 外壳与 A/B 文案不误报、改价仍检出", test_claude_pricing_chrome_and_ab_copy),
+        ("提取规则升级只重建基线不告警", test_extract_version_rebaseline_no_alert),
+    ]
+    for label, fn in cases:
+        try:
+            fn()
+            ok(label)
+        except Exception as exc:  # noqa: BLE001
+            fail(f"{label}: {exc}")
+
+
 def test_degrade_without_key() -> None:
     section("无 DEEPSEEK_API_KEY 优雅降级")
     os.environ.pop("DEEPSEEK_API_KEY", None)
@@ -588,6 +615,7 @@ def main() -> int:
     test_summary_status_notes()
     test_finance_block_preserve()
     test_monitor_fixture()
+    test_web_watcher_noise()
     test_monitor_cli_fixture()
     test_radar_dry_run(args.require_network)
     test_degrade_without_key()

@@ -18,6 +18,7 @@ defaults:
   user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
   first_run_baseline_only: true  # 首次运行只建基线，不推送
   # 降噪：忽略这些正则匹配到的内容（时间戳、随机 token 等）
+  # 相对时间（Updated: N hours ago）由 web_watcher 内置规则处理，无需在此重复。
   ignore_patterns:
     - "\\b\\d{10,13}\\b"
     - "Ray ID:\\s*[0-9a-f]+"
@@ -33,7 +34,7 @@ monitors:
     fetch: http
     extract: html_text
     selector: "article"
-    note: "platform.openai.com/docs/changelog 从 Phase 0 测试出口返回 403（Cloudflare 拦截），改用 Help Center 发布说明。"
+    note: "platform.openai.com/docs/changelog 从 Phase 0 测试出口返回 403（Cloudflare 拦截），改用 Help Center 发布说明。正文含 Updated: N hours ago，归一化时忽略相对时间。"
   - id: openai_news
     name: "OpenAI News RSS"
     vendor: openai
@@ -77,6 +78,8 @@ monitors:
     role: primary
     fetch: http
     extract: html_text
+    selector: "main"
+    note: "全页 HTML 含易抖动的导航/页脚/促销卡；只监控 main。RSS 监控仍并行启用。"
   - id: claude_changelog_rss
     name: "Claude Changelog RSS"
     vendor: anthropic
@@ -93,7 +96,11 @@ monitors:
     role: primary
     fetch: http
     extract: html_text
-    note: "跳转到 claude.com/pricing。"
+    selector: "main"
+    ignore_patterns:
+      - "For teams of 20\\+ with security or compliance needs"
+      - "For large businesses operating at scale"
+    note: "跳转到 claude.com/pricing。导航/促销卡在 header；Enterprise 副标题存在 A/B 文案抖动，已加入 ignore_patterns。"
   - id: anthropic_api_release_notes
     name: "Anthropic API Release Notes（开发者文档）"
     vendor: anthropic
@@ -206,5 +213,7 @@ monitors:
     fetch: http          # 若静态抓取拿不到内容，Phase 2 会支持改为 playwright
     extract: html_text
     selector: ""         # 可选：CSS 选择器，只监控页面某一块，例如 ".price" 或 "#content"
+    strip_chrome: true   # 默认去掉 nav/header/footer/aside 等页面外壳
+    ignore_patterns: []  # 可选：本监控额外忽略的正则
     keyword: ""          # 可选：只在出现/消失某关键词时提醒
     note: "复制本条，改 id、name、url 即可 10 秒添加商品降价 / 招聘 / 公告页监控。"
