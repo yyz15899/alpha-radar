@@ -1,6 +1,6 @@
 {
-  "run_date": "2026-12-26",
-  "collected_at": "2026-12-26 14:31:29",
+  "run_date": "2026-12-27",
+  "collected_at": "2026-12-27 14:21:26",
   "quotes": [
     {
       "id": "sp500",
@@ -141,27 +141,9 @@
   ],
   "events": [
     {
-      "when": "2026-12-23 21:30",
+      "when": "2026-12-31 03:00",
       "country": "USD",
-      "title": "Core PCE Price Index m/m",
-      "impact": "High",
-      "forecast": "0.2%",
-      "previous": "0.3%",
-      "source": "forexfactory"
-    },
-    {
-      "when": "2026-12-23 21:30",
-      "country": "USD",
-      "title": "Final GDP q/q",
-      "impact": "High",
-      "forecast": "4.3%",
-      "previous": "4.3%",
-      "source": "forexfactory"
-    },
-    {
-      "when": "2026-12-24 11:44",
-      "country": "JPY",
-      "title": "BOJ Gov Ueda Speaks",
+      "title": "FOMC Meeting Minutes",
       "impact": "High",
       "forecast": "",
       "previous": "",

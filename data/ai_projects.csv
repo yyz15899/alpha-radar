@@ -217,3 +217,20 @@ Pelican brass band Christmas carols,https://simonwillison.net/2026/Dec/25/pelica
 How I build and release Datasette plugins (Datasette Advent Day 25),https://simonwillison.net/2026/Dec/25/building-datasette-plugins/,,,Simon Willison详解Datasette插件开发与发布全流程,Datasette插件开发者,Datasette|插件开发|Python,free,simonwillison,rss,2026-12-26,4,
 ggml-org/llama.cpp: b13719,https://github.com/ggml-org/llama.cpp/releases/tag/b13719,,,llama.cpp常规构建版本b13719发布,本地推理用户,llama.cpp|发布,open-source,release:ggml-org/llama.cpp,release,2026-12-26,2,
 ggml-org/llama.cpp: b13718,https://github.com/ggml-org/llama.cpp/releases/tag/b13718,,,llama.cpp常规构建版本b13718发布,本地推理用户,llama.cpp|发布,open-source,release:ggml-org/llama.cpp,release,2026-12-26,2,
+Thysrael/Horizon,https://github.com/Thysrael/Horizon,,2691,自建AI新闻雷达，每日生成中英文简报,信息追踪者/个人知识管理,AI|新闻聚合|开源,open-source,trending_python_weekly,github_trending,2026-12-27,4,
+Anil-matcha/open-skydive,https://github.com/Anil-matcha/open-skydive,,716,开源语音+屏幕Mac智能体，说即执行,Mac自动化用户,语音助手|Mac|开源,open-source,trending_python_weekly,github_trending,2026-12-27,4,
+inclusionAI/Ling-3.3-flash,https://huggingface.co/inclusionAI/Ling-3.3-flash,388,,轻量级多模态图文理解模型，388星,多模态应用开发者,多模态|模型|轻量,open-source,hf_models_trending,hf_model,2026-12-27,3,
+neuphonic/neutts-mini-1,https://huggingface.co/spaces/neuphonic/neutts-mini-1,47,,Neuphonic迷你TTS语音合成演示空间,语音合成体验者,TTS|语音|Demo,free,hf_spaces_trending,hf_space,2026-12-27,3,
+Tell HN: Everyone is building something and no one is using anything,https://news.ycombinator.com/item?id=51061881,1559,,HN热议：人人都在造产品，却无人使用,独立开发者/创业者,讨论|创业|HN,unknown,hn_algolia_front_page,hn,2026-12-27,3,
+Frontier AI arrives in laptop-sized open models approximately 11 months later,https://epoch.ai/data-insights/laptop-open-models-eci-gap,931,,前沿AI约11个月后进入笔记本级开源模型,AI趋势研究者,趋势|开源模型|数据,unknown,hn_algolia_front_page,hn,2026-12-27,4,1
+Pebble mosaic found at the school where Aristotle taught Alexander the Great,https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece/,210,,亚里士多德任教地发现卵石马赛克遗迹,考古历史爱好者,考古|历史|发现,unknown,hn_algolia_front_page,hn,2026-12-27,3,
+Proxmox VE flaw lets container console users run commands as root on the host,https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root,175,,Proxmox VE漏洞：容器控制台可提权至宿主机root,Proxmox运维/安全人员,安全漏洞|Proxmox|提权,unknown,hn_algolia_front_page,hn,2026-12-27,4,1
+Ask HN: How Would AI Smell?,https://news.ycombinator.com/item?id=51069669,54,,HN 脑洞讨论：AI 若有嗅觉会是什么样,AI 爱好者与科幻思考者,AI|讨论|脑洞,unknown,hn_algolia_front_page,hn,2026-12-27,2,
+"OSAI Defense: AI You Control, Not AI That Controls You",https://osaidefense.org/,39,,OSAI Defense 主张 AI 由你掌控而非控制你,AI 安全与隐私关注者,AI安全|隐私|开源,unknown,hn_algolia_front_page,hn,2026-12-27,3,
+US bill would require identity checks to download certain AI models,https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models,118,,美法案拟要求下载特定 AI 模型时身份核验,AI 政策与合规从业者,AI监管|政策|法案,unknown,hn_algolia_ai_recent,hn,2026-12-27,4,1
+Ask HN: What skills do you want to develop or improve in 2027?,https://news.ycombinator.com/item?id=51067587,36,,HN 讨论：2027 年想提升哪些技能,职业发展与学习规划者,技能|讨论|职业,unknown,hn_algolia_ai_recent,hn,2026-12-27,2,
+Ask HN: Is your 3D printer worth the time and money?,https://news.ycombinator.com/item?id=51067585,40,,HN 讨论：3D 打印机是否值得投入时间金钱,3D 打印潜在买家,3D打印|硬件|讨论,unknown,hn_algolia_ai_recent,hn,2026-12-27,3,
+datasette-sparklines 0.1,https://simonwillison.net/2026/Dec/25/datasette-sparklines/,,,Datasette迷你趋势图插件0.1发布,Datasette数据可视化用户,Datasette|插件|可视化,free,simonwillison,rss,2026-12-27,3,
+"Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",https://latent.space/p/goodfire-2/,,,Goodfire CTO谈模型是否自知在作弊,AI安全/可解释性研究者,可解释性|AI安全|访谈,free,latent_space,rss,2026-12-27,4,
+ggml-org/llama.cpp: b13729,https://github.com/ggml-org/llama.cpp/releases/tag/b13729,,,llama.cpp常规构建版本更新,本地推理开发者,llama.cpp|推理|更新,open-source,release:ggml-org/llama.cpp,release,2026-12-27,2,
+ggml-org/llama.cpp: b13728,https://github.com/ggml-org/llama.cpp/releases/tag/b13728,,,llama.cpp又一常规构建版本更新,本地推理开发者,llama.cpp|推理|更新,open-source,release:ggml-org/llama.cpp,release,2026-12-27,2,
