@@ -3,6 +3,7 @@
 - 优先 markdown_url（DeepSeek / xAI）
 - httpx + BeautifulSoup；Playwright 仅可选回退（非硬依赖）
 - 首次运行只建基线；后续实质变化才告警
+- 忽略相对时间、导航/页脚/促销卡、Cookie 标签和定价页地区货币席位价；提取规则升级时静默重建基线
 - dry-run：写入隔离目录、不真正推送
 """
 from __future__ import annotations
@@ -30,6 +31,8 @@ _SCRIPT_STYLE_RE = re.compile(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>"
 _TAG_RE = re.compile(r"(?s)<[^>]+>")
 _WS_RE = re.compile(r"[ \t\f\r]+")
 _BLANK_RE = re.compile(r"\n{3,}")
+# 提取/归一化规则版本。变更后旧快照只重建基线、不告警，避免规则升级本身触发误报。
+EXTRACT_VERSION = 3
 # 常见噪音：Unix 毫秒时间戳、Cloudflare Ray ID、长随机 hex
 _DEFAULT_IGNORE = [
     r"\b\d{10,13}\b",
@@ -38,6 +41,47 @@ _DEFAULT_IGNORE = [
     r"(?i)nonce=[\"']?[0-9a-zA-Z_-]+",
     r"(?i)build[_-]?id[\"'\s:=]+[0-9a-zA-Z_-]+",
 ]
+# Help Center 等页面的相对时间会随抓取时刻变化，例如 "Updated: 15 hours ago"
+_RELATIVE_TIME_RES = [
+    re.compile(
+        r"(?i)\b(?:updated|edited|published|posted|modified)\s*:?\s*"
+        r"(?:just now|yesterday|"
+        r"(?:\d+|an?)\s+(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\s+ago)"
+    ),
+    re.compile(
+        r"(?im)^\s*(?:just now|"
+        r"(?:\d+|an?)\s+(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\s+ago)\s*$"
+    ),
+    re.compile(
+        r"(?i)(?:更新于|更新於|发布于|發布於)\s*"
+        r"(?:刚刚|剛剛|\d+\s*(?:秒|分钟|分鐘|小时|小時|天|周|週|个月|個月|年)前)"
+    ),
+]
+# Cookie / privacy 横幅文案会随地区或 CMP 状态在两种标签间切换
+_COOKIE_LABEL_RE = re.compile(
+    r"(?im)^\s*(?:Your privacy choices|Manage Cookies|Cookie settings|Privacy choices)\s*$"
+)
+# ChatGPT 席位月费会随 GitHub Actions runner 地区显示 USD / CAD / JPY 等，
+# 但 API 的 `$x / 1M tokens` 单价保持美元，不能按“所有货币行”一刀切。
+_CURRENCY_AMOUNT = (
+    r"(?:US\$|CA\$|AU\$|NZ\$|HK\$|SG\$|A\$|S\$|R\$|\$|¥|€|£|₹|₩)"
+    r"\s*\d{1,3}(?:,\d{3})*(?:\.\d+)?"
+)
+_SEAT_PRICE_LINE_RES = [
+    re.compile(rf"^\s*{_CURRENCY_AMOUNT}\s*$"),
+    re.compile(
+        rf"^\s*{_CURRENCY_AMOUNT}/month if billed annually\.\s+"
+        rf"{_CURRENCY_AMOUNT}/month if billed monthly\.?\s*$",
+        re.I,
+    ),
+]
+_CHROME_TAGS = ("nav", "footer", "aside")
+_CHROME_ROLE_SELECTORS = (
+    "[role='navigation']",
+    "[role='banner']",
+    "[role='contentinfo']",
+    "[role='complementary']",
+)
 
 
 @dataclass
@@ -93,12 +137,16 @@ def normalize_text(
     ignore_patterns: list[re.Pattern[str]],
     *,
     kind: str = "",
+    drop_seat_prices: bool = False,
 ) -> str:
     """降噪：去脚本样式、压空白、抹时间戳/随机 token。
 
     kind="raw"（extract: raw_embedded）时，text 已由 _extract_raw_embedded()
     从 <script>/<noscript> 嵌入数据中提取成纯文本，这里不再剥离脚本，
     避免把 Gemini 放在 <noscript> 里的 Markdown 正文误删。
+
+    drop_seat_prices=True 时去掉随 runner 地区变化的 ChatGPT 席位月费行，
+    保留 `$x / 1M tokens` 这类 API 单价。
     """
     t = text or ""
     if kind != "raw":
@@ -111,6 +159,10 @@ def normalize_text(
             t = BeautifulSoup(t, "lxml").get_text("\n", strip=True)
         except Exception:  # noqa: BLE001
             t = _TAG_RE.sub(" ", t)
+    t = _strip_relative_times(t)
+    t = _strip_cookie_labels(t)
+    if drop_seat_prices:
+        t = _strip_subscription_seat_prices(t)
     for pat in ignore_patterns:
         t = pat.sub(" ", t)
     t = _WS_RE.sub(" ", t)
@@ -127,6 +179,52 @@ def content_hash(normalized: str) -> str:
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()
 
 
+def _strip_relative_times(text: str) -> str:
+    """抹掉随抓取时刻漂移的相对时间，保留正文里的普通时长表述。"""
+    t = text or ""
+    for pat in _RELATIVE_TIME_RES:
+        t = pat.sub(" ", t)
+    return t
+
+
+def _strip_cookie_labels(text: str) -> str:
+    """去掉 Cookie / privacy 横幅的整行标签，避免 Your privacy choices ↔ Manage Cookies 误报。"""
+    return _COOKIE_LABEL_RE.sub(" ", text or "")
+
+
+def _strip_subscription_seat_prices(text: str) -> str:
+    """去掉本地化 ChatGPT 席位月费行，保留 API token / 分钟单价。"""
+    kept: list[str] = []
+    for ln in (text or "").splitlines():
+        raw = ln.strip()
+        if raw and any(pat.match(raw) for pat in _SEAT_PRICE_LINE_RES):
+            continue
+        kept.append(ln)
+    return "\n".join(kept)
+
+
+def _strip_page_chrome(soup: Any) -> None:
+    """去掉站点导航 / 页脚 / 侧栏等易抖动外壳，保留 main/article 内正文。"""
+    for tag in soup(list(_CHROME_TAGS)):
+        tag.decompose()
+    # 页面级 header（Claude 促销卡、Products 菜单）去掉；article/main 内 header 保留
+    for tag in list(soup.find_all("header")):
+        if tag.find_parent(["article", "main"]) is None:
+            tag.decompose()
+    for sel in _CHROME_ROLE_SELECTORS:
+        for tag in list(soup.select(sel)):
+            if tag.name in {"main", "article", "body", "html"}:
+                continue
+            if tag.find_parent(["main", "article"]) is not None and tag.name not in {
+                "nav",
+                "footer",
+                "aside",
+                "header",
+            }:
+                continue
+            tag.decompose()
+
+
 def _read_local(url: str) -> str:
     """支持 file:///path 或相对项目根的本地路径。"""
     if url.startswith("file:"):
@@ -141,7 +239,7 @@ def _read_local(url: str) -> str:
     raise FileNotFoundError(url)
 
 
-def _extract_html(raw: str, selector: str = "") -> str:
+def _extract_html(raw: str, selector: str = "", *, strip_chrome: bool = True) -> str:
     try:
         from bs4 import BeautifulSoup
 
@@ -154,6 +252,8 @@ def _extract_html(raw: str, selector: str = "") -> str:
             ".advertisement, .advertisements, .ads, .adsbygoogle, .ad-banner, .ad-container, .ad-slot"
         ):
             tag.decompose()
+        if strip_chrome:
+            _strip_page_chrome(soup)
         node = soup
         if selector:
             found = soup.select_one(selector)
@@ -257,7 +357,7 @@ def _next_flight_text(raw: str) -> list[str]:
     return lines
 
 
-def _extract_raw_embedded(raw: str) -> str:
+def _extract_raw_embedded(raw: str, *, strip_chrome: bool = True) -> str:
     """extract: raw_embedded —— 正文/价格嵌在 <script>/<noscript> 里的页面。
 
     返回纯文本（不含标签），包含：
@@ -266,7 +366,7 @@ def _extract_raw_embedded(raw: str) -> str:
       3) Next.js Flight 脚本数据中的标题与价格（openai.com/api/pricing）。
     三者都没有实质内容时，退回原始 HTML 去标签。
     """
-    visible = _extract_html(raw)
+    visible = _extract_html(raw, strip_chrome=strip_chrome)
     embedded = _noscript_markdown(raw) + _next_flight_text(raw)
     parts: list[str] = []
     if visible.strip():
@@ -289,6 +389,7 @@ def fetch_monitor(
     """优先 markdown_url，再 url；支持 file:// 本地夹具。"""
     extract = (mon.get("extract") or "html_text").lower()
     selector = (mon.get("selector") or "").strip()
+    strip_chrome = bool(mon.get("strip_chrome", True))
     candidates: list[tuple[str, str]] = []
     md = (mon.get("markdown_url") or "").strip()
     url = (mon.get("url") or "").strip()
@@ -324,10 +425,10 @@ def fetch_monitor(
                 text = _extract_feed(raw)
                 kind = "feed"
             elif extract == "raw_embedded" or kind == "raw":
-                text = _extract_raw_embedded(raw)
+                text = _extract_raw_embedded(raw, strip_chrome=strip_chrome)
                 kind = "raw"
             else:
-                text = _extract_html(raw, selector=selector)
+                text = _extract_html(raw, selector=selector, strip_chrome=strip_chrome)
                 kind = "html"
             if not (text or "").strip():
                 last_err = f"空内容: {candidate}"
@@ -429,8 +530,7 @@ def run_web_monitors(
         defaults.get("user_agent")
         or "Mozilla/5.0 (compatible; alpha-radar/0.2; +https://github.com/)"
     )
-    ignore_raw = list(defaults.get("ignore_patterns") or []) + list(_DEFAULT_IGNORE)
-    ignore = _compile_ignores(ignore_raw)
+    default_ignore_raw = list(defaults.get("ignore_patterns") or []) + list(_DEFAULT_IGNORE)
     id_filter = _enabled_id_filter()
     force_ids = _force_enable_ids()
 
@@ -468,10 +568,23 @@ def run_web_monitors(
                 logger.error("[%s] 抓取失败: %s", mid, outcome.error)
                 continue
 
-            normalized = normalize_text(outcome.text, ignore, kind=outcome.kind)
+            ignore = _compile_ignores(
+                default_ignore_raw + list(mon.get("ignore_patterns") or [])
+            )
+            normalized = normalize_text(
+                outcome.text,
+                ignore,
+                kind=outcome.kind,
+                drop_seat_prices=bool(mon.get("drop_subscription_seat_prices")),
+            )
             digest = content_hash(normalized)
             excerpt = normalized[:500]
             prev = db.get_page_snapshot(mid)
+            snap_meta = {
+                "url": outcome.url_used,
+                "kind": outcome.kind,
+                "extract_version": EXTRACT_VERSION,
+            }
 
             if prev is None:
                 db.save_page_snapshot(
@@ -479,7 +592,7 @@ def run_web_monitors(
                     content_hash=digest,
                     updated_at=_now_iso(),
                     excerpt=excerpt,
-                    meta={"url": outcome.url_used, "kind": outcome.kind},
+                    meta=snap_meta,
                 )
                 # 同步落一份基线正文，便于本地 diff / Round2 模拟
                 (change_dir / f"{mid}.baseline.txt").write_text(
@@ -496,6 +609,37 @@ def run_web_monitors(
                     )
                 )
                 logger.info("[%s] 基线已建立 hash=%s… url=%s", mid, digest[:12], outcome.url_used)
+                continue
+
+            prev_version = (prev.get("meta") or {}).get("extract_version")
+            if prev_version != EXTRACT_VERSION:
+                db.save_page_snapshot(
+                    mid,
+                    content_hash=digest,
+                    updated_at=_now_iso(),
+                    excerpt=excerpt,
+                    meta={**snap_meta, "rebaseline": True, "prev_extract_version": prev_version},
+                )
+                (change_dir / f"{mid}.baseline.txt").write_text(
+                    normalized, encoding="utf-8"
+                )
+                results.append(
+                    MonitorResult(
+                        mid,
+                        name,
+                        "baseline",
+                        url_used=outcome.url_used,
+                        content_hash=digest,
+                        message="提取规则升级，已重建基线，不告警",
+                    )
+                )
+                logger.info(
+                    "[%s] 提取规则 %s → %s，重建基线 hash=%s…",
+                    mid,
+                    prev_version,
+                    EXTRACT_VERSION,
+                    digest[:12],
+                )
                 continue
 
             if prev.get("content_hash") == digest:
@@ -526,7 +670,7 @@ def run_web_monitors(
                     content_hash=digest,
                     updated_at=_now_iso(),
                     excerpt=excerpt,
-                    meta={"url": outcome.url_used, "kind": outcome.kind, "keyword_miss": True},
+                    meta={**snap_meta, "keyword_miss": True},
                 )
                 baseline_file.write_text(normalized, encoding="utf-8")
                 results.append(
@@ -550,7 +694,7 @@ def run_web_monitors(
                 content_hash=digest,
                 updated_at=_now_iso(),
                 excerpt=excerpt,
-                meta={"url": outcome.url_used, "kind": outcome.kind, "changed": True},
+                meta={**snap_meta, "changed": True},
             )
             baseline_file.write_text(normalized, encoding="utf-8")
             log_path = change_dir / f"{day}_{mid}.md"
