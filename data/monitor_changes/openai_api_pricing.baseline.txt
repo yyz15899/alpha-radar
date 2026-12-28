@@ -74,8 +74,6 @@ $1.375 / 1M tokens for cached inputs
 $10.00 / 1M tokens
 $10.00 / 1M tokens for inputs
 $10.00 / 1M tokens for outputs
-$100
-$100/month if billed annually. $125/month if billed monthly.
 $11.00 / 1M tokens
 $11.00 / 1M tokens for inputs
 $12.00 / 1M tokens for outputs
@@ -95,11 +93,9 @@ $2.50 / 1M tokens for inputs
 $2.50 / 1M tokens for inputs
 $2.50 / 1M tokens for inputs
 $2.64 / 1M tokens for outputs
-$20
 $20 per paid Standard seat and $100 per paid Premium seat per month, pooled up to $500 per workspace. Annual plans receive a year’s credits upfront.
 $20.00 / 1M tokens
 $20.00 / 1M tokens for outputs
-$20/month if billed annually. $25/month if billed monthly.
 $22.00 / 1M tokens for outputs
 $24.00 / 1M tokens for outputs
 $26.40 / 1M tokens for outputs
@@ -135,28 +131,6 @@ $8.00 / 1M tokens for inputs
 $8.80 / 1M tokens
 $8.80 / 1M tokens for inputs
 $8.80 / 1M tokens for inputs
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
-(opens in a new window)
 (opens in a new window)
 (opens in a new window)
 (opens in a new window)
@@ -239,16 +213,10 @@ A secure workspace with company context and flexible seat types for any budget.
 A speech-to-text model for asynchronous and batch workloads.
 A streaming speech-to-text model that transcribes speech live as the speaker talks.
 API
-API
-API Log In
 API Log In
 API Platform
 API Platform
-API Platform
-API Platform
 About Us
-About Us
-Academy
 Academy
 Academy
 Access across desktop, web, and mobile
@@ -302,8 +270,6 @@ Business
 Business
 Business
 Business
-Business
-Business
 Business Pricing | OpenAI
 Business Pricing | OpenAI
 Business pricing card header — Figma 01 — Astra
@@ -329,7 +295,6 @@ Canva
 Canvas
 Canvas
 Careers
-Careers
 Carlyle
 Casetext
 Centralized billing and administration
@@ -339,21 +304,16 @@ Chat with buying agent
 ChatGPT
 ChatGPT
 ChatGPT
-ChatGPT
-ChatGPT
 ChatGPT Ads
 ChatGPT Business
 ChatGPT Business
-ChatGPT Business
 ChatGPT Edu
-ChatGPT Enterprise
 ChatGPT Enterprise
 ChatGPT Enterprise
 ChatGPT Enterprise.
 ChatGPT Space
 ChatGPT Space
 ChatGPT Space to collaborate with your team and agents
-ChatGPT for Education
 ChatGPT for Education
 ChatGPT for Teachers
 ChatGPT manages a shared context window to understand your request, track the conversation, retrieve relevant information, and generate responses. The portion available for user input is smaller than the total window, as space is also used for system instructions (including tools and personality), memories (if enabled), and internal processing (reviewing information, reasoning, and response generation). The reported space for user input is an approximation and may change dynamically based on features in use and any memory content.
@@ -366,11 +326,8 @@ Codex
 Codex
 Codex
 Codex
-Codex
 Coming soon
 Coming soon
-Company
-Company
 Company
 Compare all features
 Compare all features
@@ -383,12 +340,9 @@ Connect to Google Workspace, Slack, GitHub, Microsoft 365, and more
 Connector registry
 Connector registry
 Contact Sales
-Contact Sales
 Contact our sales team
 Contact our sales team to discuss enterprise pricing.
 Contact our team
-Contact sales
-Contact sales
 Contact sales
 Contact sales
 Contact sales
@@ -407,9 +361,6 @@ Custom security review
 Custom security review
 Customer Service
 Customer Stories
-Customer Stories
-Customers
-Customers
 Customers
 Cybersecurity
 Data
@@ -428,26 +379,19 @@ Deep research
 Deploy
 DeployCo
 Deployment Safety
-Deployment Safety
 Descript
 Design
-Deutsch
 Developer Docs
 Developer Forum
 Developer Forum
-Developer Forum
 Developer mode (beta)
 Developer mode (beta)
-Developers
-Developers
 Developers
 Disclaimers
 Disclaimers
 Discord
 Discover & use Plugins
 Discover & use Plugins
-Docs
-Docs
 Docs
 Docs
 Does OpenAI offer a ChatGPT plan for educational institutions?
@@ -458,17 +402,13 @@ Dots
 Dots
 Dots
 Dots
-Dots
 Dots include extended usage for a limited time.
 Dots, your proactive assistant
 Duolingo
 Economic Research
-Economic Research
 Education
 Email address *
 Engineering
-English
-English United States
 Enhanced support
 Enhanced support
 Enterprise
@@ -506,7 +446,6 @@ Fastest
 Features
 File uploads
 File uploads
-Filipino
 Finance
 Financial Services
 Flex processing
@@ -563,7 +502,6 @@ GPT-5.6 Terra
 GPT-6 Astra
 GPT-6 Astra
 GPT-6 Astra
-GPT-6 Astra
 GPT-6 Luna
 GPT-6 Luna
 GPT-6 Luna
@@ -572,18 +510,15 @@ GPT-6 Sol
 GPT-6.1 Sol
 GPT-6.1 Sol
 GPT-6.1 Sol
-GPT-6.1 Sol
 GPT-6.1 Terra
 GPT-6.1 Terra
 GPT-6.1 Terra
-GPT-6.2
 GPT-6.2
 GPT-6.2 Astra
 GPT-6.2 Astra
 GPT-6.2 Sol
 GPT-6.2 Sol
 GPT-6.2 Sol
-GPT-6.3 Astra
 GPT-6.3 Astra
 GPT-6.3 Astra
 GPT-6.3 Astra
@@ -596,7 +531,6 @@ GPT-Live-Transcribe
 GPT-Realtime-2.1
 GPT-Realtime-2.1 mini
 GPT-Transcribe
-Gaeilge
 Gainsight
 Genmab
 Get OpenAI for Business updates
@@ -614,7 +548,6 @@ Granular GPT controls & group permissions
 Greystar
 Handshake
 Healthcare
-Help Center
 Help Center
 Help Center
 How does ChatGPT use my data?
@@ -643,7 +576,6 @@ Image:
 Image:
 Image:
 Image:
-Indonesia
 Industries
 Input:
 Input:
@@ -664,13 +596,9 @@ Intune for iOS
 Intune for iOS
 Invoicing and billing, volume discounts
 Is ChatGPT free to use?
-Jawa
 Jetblue
 Khan Academy
-Kiswahili
 Klarna
-Latest Advancements
-Latest Advancements
 Latest Advancements
 Law
 Learn
@@ -690,13 +618,10 @@ Life Sciences
 LinkedIn
 Live video
 Livestreams
-Livestreams
 Looking for personal plans?
 Lowes
-Malti
 Marketing
 Match Group
-Melayu
 Memory
 Memory
 Memory with past chats
@@ -705,17 +630,12 @@ Mix and match seat types
 Model
 Models
 Models
-Models
 Moderna
 Monthly API credits
 Monthly API credits
 More
-More
-More
 More usage than standard, with no 5-hour limit
 Natural, expressive voice conversations with live video understanding and simultaneous listening and speaking.
-Nederlands
-News
 News
 No training on your business data by default
 No.
@@ -727,8 +647,6 @@ OpenAI Forum
 OpenAI Frontier
 OpenAI Presence
 OpenAI Status
-OpenAI Status
-OpenAI © 2015–2026
 OpenAI © 2015–2026
 Operations
 Opportunities to test new features
@@ -738,8 +656,6 @@ Original Figma export, Card BGs frame 2004:6867. Source: https://www.figma.com/d
 Original Figma export, Card BGs frame 2004:6871. Source: https://www.figma.com/design/pjy5N1LRlnwXVAIedODCSc/-LAUNCH--Merge-Launch-Hub?node-id=1998-6379
 Original Figma export, Card BGs frame 2004:6875. Source: https://www.figma.com/design/pjy5N1LRlnwXVAIedODCSc/-LAUNCH--Merge-Launch-Hub?node-id=1998-6379
 Other Policies
-Other Policies
-Our Charter
 Our Charter
 Our fastest model for high-quality, everyday image generation.
 Our flagship model for your hardest projects.
@@ -761,9 +677,6 @@ Output:
 Output:
 Overview
 Overview
-Overview
-Overview
-Partner Network
 Partner Network
 Partner Network
 Partner Network
@@ -942,9 +855,6 @@ Plugins
 Plugins
 Plugins
 Plugins
-Plugins
-Plugins
-Podcast
 Podcast
 Premium only:
 Premium seat
@@ -965,24 +875,16 @@ Price
 Pricing
 Pricing
 Pricing
-Pricing
-Pricing
 Privacy
 Privacy Policy
 Privacy Policy
-Privacy Policy
 Product updates, practical guides, upcoming events, and more.
-Products
-Products
-Products
-Products
 Products
 Products
 Projects
 Projects
 Quizlet
 Quizlet logo in black.
-RSS
 RSS
 Ramp
 Read our Privacy commitment
@@ -991,20 +893,11 @@ Real Estate
 Regular quality & speed updates as models improve
 Regular quality & speed updates as models improve
 Release Notes
-Release Notes
-Research
-Research
 Research
 Research
 Research Index
-Research Index
-Research Overview
 Research Overview
 Reserved Tier
-Resources
-Resources
-Resources
-Resources
 Resources
 Resources
 Resources
@@ -1023,8 +916,6 @@ SAML SSO
 SCIM
 SCIM
 Safety
-Safety
-Safety
 Sales
 Samsara
 Scheduled tasks
@@ -1033,7 +924,6 @@ Search
 Search
 Secure workspace with SAML, SSO, and MFA
 Security & Administration
-Security & Privacy
 Security & Privacy
 See pricing for our business and enterprise plans.
 Share Plugins with your workspace
@@ -1044,16 +934,11 @@ Sites
 Sites
 Skills
 Skills
-Skip to main content
 Skydive to use your computer at the speed of thought
 Soc 2 Type 2 compliance
 Soc 2 Type 2 compliance
 Solutions
 Solutions
-Solutions
-Solutions
-Solutions
-Soomaali
 Sourcegraph
 Square
 Stack icon > Dark mode asset
@@ -1067,24 +952,17 @@ Standby mode
 Start creating with OpenAI’s powerful models.
 Starting in December, plan usage will have a shared limit across all of ChatGPT and Codex.
 Stories
-Stories
 Strava
 Study mode
 Study mode
 Subscribe
 Supply Co.
-Supply Co.
-Support
-Support
 Support
 Support
 Support for data residency in ten regions
 Syneos Health
 Teams
 Terms & Policies
-Terms & Policies
-Terms & Policies
-Terms of Use
 Terms of Use
 Text:
 Text:
@@ -1104,22 +982,16 @@ This page could not be found.
 TikTok
 Timer icon > Dark mode asset
 Timer icon > Light mode asset
-Tiếng Việt
 Token-based
 Token-based
-Trust & Transparency
 Trust & Transparency
 Trust Portal
 Trust Portal
 Trusted by teams at
 Try ChatGPT Business
 Try ChatGPT Business
-Try OpenAI
-Try OpenAI
-Türkçe
 Unified billing
 Unified billing
-United States
 University of Oxford
 Unlimited
 Unlimited
@@ -1145,8 +1017,6 @@ What’s included:
 What’s included:
 What’s included:
 Why OpenAI
-Why OpenAI
-Why OpenAI
 Work Plans
 Workspace connections
 Workspace connections
@@ -1157,45 +1027,21 @@ You can purchase ChatGPT Go, Plus, Pro, or Business with any major credit card. 
 YouTube
 Your Business plan now gives you 3x as much usage with GPT-6.3 Astra as with GPT-6.2 Astra.
 Your Business plan now gives you 3x as much usage with GPT-6.3 Astra as with GPT-6.2 Astra.
-Your privacy choices
 Zendesk
 [embedded]
 and our
-bosanski
-català
 contact sales
 contact sales
-dansk
-eesti
-español España
-español Latinoamérica
 for alternative payment options such as invoicing.
 for more details.
 for responsible disclosure of vulnerabilities discovered on our platform and products. Please visit our
-français Canada
-français France
 here
 here
 how your data is used
-hrvatski
-italiano
-latviešu
-lietuvių
-magyar
-norsk bokmål
 policies
 policies
-polski
-português Brasil
-português Portugal
 pricing is available for Enterprise plans.
 pricing is available for Enterprise plans.
-română
-shqip
-slovenčina
-slovenščina
-suomi
-svenska
 to get started.
 to learn more about our Enterprise plan.
 to learn more.
@@ -1205,34 +1051,6 @@ to learn more.
 ~320 pages of text
 ~320 pages of text
 ~40 pages of text
-íslenska
-čeština
-Ελληνικά
-български
-македонски
-монгол
-русский
-српски
-українська
-қазақ тілі
-հայերեն
-עברית
-اردو
-العربية
-فارسی
-मराठी
-हिन्दी
-বাংলা
-ਪੰਜਾਬੀ
-ગુજરાતી
-தமிழ்
-తెలుగు
-ಕನ್ನಡ
-മലയാളം
-ไทย
-မြန်မာ
-ქართული
-አማርኛ
 ⁠
 ⁠
 ⁠
@@ -1245,8 +1063,3 @@ to learn more.
 ⁠
 ⁠
 ⁠
-中文 中国
-中文 中國香港特別行政區
-中文 台灣
-日本語
-한국어

@@ -38,6 +38,7 @@
 ## December 19, 2024 {#12-19-2024}
 ## December 19, 2025 {#12-19-2025}
 ## December 2, 2026 {#12-02-2026}
+## December 22, 2026 {#12-22-2026}
 ## December 3, 2025 {#12-03-2025}
 ## December 3, 2026 {#12-03-2026}
 ## December 4, 2025 {#12-04-2025}
@@ -178,6 +179,7 @@ $7.50 per 1M output tokens, `gemini-4-hydrogen` introduces a fourth
 (WebRTC and WebSocket only; available on both the Free and Paid tiers with
 (WebRTC and WebSocket) and `BidiGenerateContent` (WebSocket). Delivers
 ([`gemini-3.1-flash-image`](/docs/models/gemini-3.1-flash-image)), it
+(`/v1beta/agents/templates`), `PATCH /v1beta/agents/{id}`, and persistent
 (`/v1beta/interactions/{id}:webrtc`) and WebSocket
 (`1:4`, `4:1`, `1:8`, `8:1`) across `1K`, `2K`, and `4K` resolutions.
 (`activityStart`, `activityEnd`) for manual turn control.
@@ -203,7 +205,9 @@ $7.50 per 1M output tokens, `gemini-4-hydrogen` introduces a fourth
 (default), `2K`, `4K`, or `8K` images with Google Web and Image Search
 (for up to 24 hours) and provides handles (session_resumption) to
 (full-length songs). Both models accept text and image inputs and generate
+(omit `environment` on `interactions.create` to resume it, and deleting the
 (~$0.10/sec, stereo audio included); see
+* **Agent templates, stateful managed agents, and `base_environment`
 * **Agentic video understanding**: Released agentic video understanding for
 * **Antigravity Agent 09-2026**: Released `antigravity-preview-09-2026`,
 * **Automatic (`AUTO`) video processing mode**: Added `"auto"`
@@ -583,6 +587,7 @@ $7.50 per 1M output tokens, `gemini-4-hydrogen` introduces a fourth
 **API version updates:**
 **August 17, 2026**:
 **Configuration** inline, manage Cron and Webhook **Triggers** (and run
+**January 15, 2027**. Existing `base_environment` calls continue to work
 **June 30, 2026**:
 **Model updates:**
 **Model updates:**
@@ -833,6 +838,7 @@ Use [Imagen 4](/docs/image-generation) instead. Refer to the
 Use [`gemini-3.5-flash`](/docs/models/gemini-3.5-flash) or
 Use](/docs/computer-use) tool in Gemini 3.5 Flash. This release includes
 You can use `gemini-2.5-flash-native-audio-preview-09-2025` instead.
+[Agent templates](/docs/custom-agents#agent-templates)
 [Agentic video understanding](/docs/video-understanding#agentic-video-understanding)
 [Agents in Google AI Studio guide](/docs/aistudio-agents#managed-agents-dashboard).
 [Antigravity agent](/docs/antigravity-agent) in Gemini Managed Agents. See
@@ -924,6 +930,7 @@ You can use `gemini-2.5-flash-native-audio-preview-09-2025` instead.
 [Lyria prompt guide](/docs/lyria-prompt-guide),
 [Managed Agents Dashboard](https://aistudio.google.com/agent-dashboard)
 [Mid-conversation system instructions](/docs/mid-conversation-instructions)
+[Migrating from `base_environment`](/docs/custom-agents#migrating-from-base-environment)
 [Model calibration and migration](/docs/decisions-api#calibration-migration),
 [Music generation guide](/docs/music-generation),
 [Office and OpenDocument files](/docs/document-processing#office-documents)
@@ -1036,6 +1043,7 @@ You can use `gemini-2.5-flash-native-audio-preview-09-2025` instead.
 [thinking levels](/docs/thinking) (`minimal` for near-off thinking, `low`,
 `
 ` groups) alongside a flattened PNG preview.
+`Agent.base_environment` is now deprecated and scheduled for removal on
 `InteractionWebRTCTransport` in `@google/genai`. See the
 `MINIMAL`) for over 3x faster Time to First Audio than Gemini 3.8 Live. Set
 `POST /v1beta/voices` with `gemini-3.8-flash-tts` (or remix interactively in
@@ -1044,6 +1052,7 @@ You can use `gemini-2.5-flash-native-audio-preview-09-2025` instead.
 `audio`, and `video` content blocks, in addition to `text` and `image`,
 `batchGenerateContent`) on the paid tier now store requests by default
 `deep-research-preview-04-2026` (or `deep-research-max-preview-04-2026`).
+`environment` or `template` on the same create call. Review
 `gemini-1.5-flash-8b-exp-0827`.
 `gemini-2.0-pro-exp-02-05`, an experimental model based on Gemini 2.0 Pro.
 `gemini-2.5-flash-exp-native-audio-thinking-dialog`, new Gemini models for
@@ -1086,6 +1095,7 @@ You can use `gemini-2.5-flash-native-audio-preview-09-2025` instead.
 `top_k` values between 1 and 41 (exclusive). Values greater than 40 will
 `total_reasoning_tokens` field has been renamed to `total_thought_tokens` to
 `v1alpha` and accept `processing`.
+`v1beta`. Managed agents created with `environment` or from a `template`
 `veo-3.0-fast-generate-preview` coming November 12, 2025.
 a `voice_...` ID, then synthesize speech with
 a test-time compute model that lets you see the model's thought process
@@ -1095,6 +1105,8 @@ across software engineering, web development, and agentic workflows,
 across turns by using `previous_interaction_id` on the Interactions API or
 actively used them in the past. These models are not deprecated and will
 additions include:
+agent deletes its owned environment).
+agent-owned environments (`environment` and `environment_id` on `Agent`) on
 agentic and coding capabilities.
 agentic processing without client-side duration checks. Supported Google
 and
@@ -1141,6 +1153,7 @@ available with no announced shutdown date.
 background reasoning, consistent voice stability across long multi-turn
 be [shut down](/docs/deprecations) March 9, 2026.
 be changed to 40.
+before switching: single-user persistent agents can switch to `environment`,
 being deprecated and will be [shut down](/docs/deprecations) on
 being deprecated and will be [shut down](/docs/deprecations) on
 better align with the concept of "thoughts" in thinking models.
@@ -1192,6 +1205,7 @@ default; set `content_layers` to `["page_image", "page_text"]` to include
 deprecated (no shutdown date announced). Migrate to
 deprecated and remains available through the API.
 deprecating on 5/11/26 and will be [shut down](/docs/deprecations) on May
+deprecation (effective January 15, 2027)**: Released versioned
 depth, and 3D surface normals.
 desktop environments, configurable safety policies, and advanced prompt
 details.
@@ -1213,6 +1227,7 @@ down](/docs/deprecations) on June 25, 2026.
 down](/docs/deprecations). Use
 down](/docs/deprecations). Use
 each edit turn. Lyria 4
+each user gets an isolated environment.
 edit or translate lyrics, and isolate, add, remove, or swap single stems
 editing (`source_text`). Paid-tier pricing is 37% lower than
 editing.
@@ -1399,6 +1414,7 @@ prompt caching becomes more predictable with a default minimum 5-minute TTL
 prompting with tools (JSON mode, function calling, or code execution).
 prompts and [function responses](/docs/function-calling#file-inspection-options).
 provide feedback on the quality of a response.
+provision a persistent sandbox reused automatically across interactions
 public preview. Gemini 2.0 Flash Experimental's partial list of features
 rapid iteration and building high-volume applications.
 re-indexing are needed.
@@ -1506,6 +1522,7 @@ tokens, ~$0.0032/min). See the [Audio transcription guide](/docs/transcribe),
 total length), improved character and subject consistency across up to 6
 transcripts) so you only process and pay for the content you need.
 true` and add a `{"type": "tool_search"}` tool to let Gemini retrieve
+unchanged during the transition window, but cannot be combined with
 understanding, affective dialogue, proactive audio, and
 understanding](/docs/video-understanding#agentic-video-understanding) guide.
 unmasked pixels unchanged.
@@ -1535,6 +1552,7 @@ were [shut down](/docs/deprecations#lyria-deprecated-models). The
 which defines the execution behavior for function calling.
 which replaces and deprecates `antigravity-preview-05-2026`.
 while it generates a response, and produces responses with stronger
+while multi-user or multi-tenant agents should move to Agent templates so
 will be [shut down](/docs/deprecations) on August 31, 2026.
 will be [shut down](/docs/deprecations) on March 31, 2026.
 will begin on January 5, 2026.
