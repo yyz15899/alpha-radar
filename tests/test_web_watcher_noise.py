@@ -14,6 +14,7 @@ from src.monitors.web_watcher import (  # noqa: E402
     _DEFAULT_IGNORE,
     _compile_ignores,
     _extract_html,
+    _extract_raw_embedded,
     content_hash,
     normalize_text,
     run_web_monitors,
@@ -199,6 +200,109 @@ def test_claude_pricing_chrome_and_ab_copy() -> None:
     print("PASS Claude pricing chrome/A-B copy ignored, real price edit detected")
 
 
+def _openai_pricing_page(*, seat_block: str, cookie_label: str, api_rate: str) -> str:
+    return f"""<!DOCTYPE html>
+<html><body>
+<main>
+  <h1>Business Pricing</h1>
+  <div>{seat_block}</div>
+  <p>$20 per paid Standard seat and $100 per paid Premium seat per month, pooled up to $500 per workspace.</p>
+  <p>{api_rate}</p>
+  <p>$0.15 / 1M tokens for cached inputs</p>
+  <p>GPT-6.3 Astra</p>
+</main>
+<footer>
+  <button>{cookie_label}</button>
+</footer>
+<script>
+self.__next_f.push([1, "{{\\"title\\":\\"GPT-6.3 Astra\\",\\"description\\":\\"{api_rate}\\"}}"])
+</script>
+</body></html>
+"""
+
+
+USD_SEATS = """
+  <div>$20</div>
+  <div>$20/month if billed annually. $25/month if billed monthly.</div>
+  <div>$100</div>
+  <div>$100/month if billed annually. $125/month if billed monthly.</div>
+"""
+CAD_SEATS = """
+  <div>CA$27</div>
+  <div>CA$27/month if billed annually. CA$34/month if billed monthly.</div>
+  <div>CA$135</div>
+  <div>CA$135/month if billed annually. CA$170/month if billed monthly.</div>
+"""
+JPY_SEATS = """
+  <div>¥3,050</div>
+  <div>¥3,050/month if billed annually. ¥3,850/month if billed monthly.</div>
+  <div>¥15,250</div>
+  <div>¥15,250/month if billed annually. ¥19,250/month if billed monthly.</div>
+"""
+
+
+def _norm_openai_pricing(raw: str) -> str:
+    extracted = _extract_raw_embedded(raw)
+    return normalize_text(
+        extracted,
+        IGNORE,
+        kind="raw",
+        drop_seat_prices=True,
+    )
+
+
+def test_openai_pricing_currency_and_cookie_jitter_same_hash() -> None:
+    usd = _openai_pricing_page(
+        seat_block=USD_SEATS,
+        cookie_label="Your privacy choices",
+        api_rate="$2.50 / 1M tokens",
+    )
+    cad = _openai_pricing_page(
+        seat_block=CAD_SEATS,
+        cookie_label="Manage Cookies",
+        api_rate="$2.50 / 1M tokens",
+    )
+    jpy = _openai_pricing_page(
+        seat_block=JPY_SEATS,
+        cookie_label="Manage Cookies",
+        api_rate="$2.50 / 1M tokens",
+    )
+    n_usd = _norm_openai_pricing(usd)
+    n_cad = _norm_openai_pricing(cad)
+    n_jpy = _norm_openai_pricing(jpy)
+    assert content_hash(n_usd) == content_hash(n_cad) == content_hash(n_jpy)
+    for text in (n_usd, n_cad, n_jpy):
+        assert "$2.50 / 1M tokens" in text
+        assert "$0.15 / 1M tokens for cached inputs" in text
+        assert "CA$" not in text
+        assert "¥" not in text
+        assert "Your privacy choices" not in text
+        assert "Manage Cookies" not in text
+        assert "$20/month if billed annually" not in text
+    print("PASS OpenAI pricing USD/CAD/JPY seat prices and cookie labels normalize to the same hash")
+
+
+def test_openai_pricing_real_api_rate_change_detected() -> None:
+    old = _openai_pricing_page(
+        seat_block=USD_SEATS,
+        cookie_label="Your privacy choices",
+        api_rate="$2.50 / 1M tokens",
+    )
+    new = _openai_pricing_page(
+        seat_block=CAD_SEATS,
+        cookie_label="Manage Cookies",
+        api_rate="$2.75 / 1M tokens",
+    )
+    n_old = _norm_openai_pricing(old)
+    n_new = _norm_openai_pricing(new)
+    assert content_hash(n_old) != content_hash(n_new)
+    assert "$2.75 / 1M tokens" in n_new
+    # 未打开 drop_seat_prices 时，Claude 这类订阅价监控仍应看到席位价
+    claude_like = normalize_text("$20\n$17\nPro", IGNORE, kind="html")
+    assert "$20" in claude_like and "$17" in claude_like
+    print("PASS real OpenAI API token price change still detected")
+
+
 def test_extract_version_rebaseline_no_alert() -> None:
     html = OPENAI_NOTES_HOURS
     with tempfile.TemporaryDirectory() as td:
@@ -272,6 +376,8 @@ def main() -> int:
         test_claude_chrome_oscillation_ignored,
         test_claude_real_changelog_edit_detected,
         test_claude_pricing_chrome_and_ab_copy,
+        test_openai_pricing_currency_and_cookie_jitter_same_hash,
+        test_openai_pricing_real_api_rate_change_detected,
         test_extract_version_rebaseline_no_alert,
     ]
     failed = 0

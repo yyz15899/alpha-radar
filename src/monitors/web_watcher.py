@@ -3,7 +3,7 @@
 - 优先 markdown_url（DeepSeek / xAI）
 - httpx + BeautifulSoup；Playwright 仅可选回退（非硬依赖）
 - 首次运行只建基线；后续实质变化才告警
-- 忽略相对时间、导航/页脚/促销卡等外壳抖动；提取规则升级时静默重建基线
+- 忽略相对时间、导航/页脚/促销卡、Cookie 标签和定价页地区货币席位价；提取规则升级时静默重建基线
 - dry-run：写入隔离目录、不真正推送
 """
 from __future__ import annotations
@@ -32,7 +32,7 @@ _TAG_RE = re.compile(r"(?s)<[^>]+>")
 _WS_RE = re.compile(r"[ \t\f\r]+")
 _BLANK_RE = re.compile(r"\n{3,}")
 # 提取/归一化规则版本。变更后旧快照只重建基线、不告警，避免规则升级本身触发误报。
-EXTRACT_VERSION = 2
+EXTRACT_VERSION = 3
 # 常见噪音：Unix 毫秒时间戳、Cloudflare Ray ID、长随机 hex
 _DEFAULT_IGNORE = [
     r"\b\d{10,13}\b",
@@ -55,6 +55,24 @@ _RELATIVE_TIME_RES = [
     re.compile(
         r"(?i)(?:更新于|更新於|发布于|發布於)\s*"
         r"(?:刚刚|剛剛|\d+\s*(?:秒|分钟|分鐘|小时|小時|天|周|週|个月|個月|年)前)"
+    ),
+]
+# Cookie / privacy 横幅文案会随地区或 CMP 状态在两种标签间切换
+_COOKIE_LABEL_RE = re.compile(
+    r"(?im)^\s*(?:Your privacy choices|Manage Cookies|Cookie settings|Privacy choices)\s*$"
+)
+# ChatGPT 席位月费会随 GitHub Actions runner 地区显示 USD / CAD / JPY 等，
+# 但 API 的 `$x / 1M tokens` 单价保持美元，不能按“所有货币行”一刀切。
+_CURRENCY_AMOUNT = (
+    r"(?:US\$|CA\$|AU\$|NZ\$|HK\$|SG\$|A\$|S\$|R\$|\$|¥|€|£|₹|₩)"
+    r"\s*\d{1,3}(?:,\d{3})*(?:\.\d+)?"
+)
+_SEAT_PRICE_LINE_RES = [
+    re.compile(rf"^\s*{_CURRENCY_AMOUNT}\s*$"),
+    re.compile(
+        rf"^\s*{_CURRENCY_AMOUNT}/month if billed annually\.\s+"
+        rf"{_CURRENCY_AMOUNT}/month if billed monthly\.?\s*$",
+        re.I,
     ),
 ]
 _CHROME_TAGS = ("nav", "footer", "aside")
@@ -119,12 +137,16 @@ def normalize_text(
     ignore_patterns: list[re.Pattern[str]],
     *,
     kind: str = "",
+    drop_seat_prices: bool = False,
 ) -> str:
     """降噪：去脚本样式、压空白、抹时间戳/随机 token。
 
     kind="raw"（extract: raw_embedded）时，text 已由 _extract_raw_embedded()
     从 <script>/<noscript> 嵌入数据中提取成纯文本，这里不再剥离脚本，
     避免把 Gemini 放在 <noscript> 里的 Markdown 正文误删。
+
+    drop_seat_prices=True 时去掉随 runner 地区变化的 ChatGPT 席位月费行，
+    保留 `$x / 1M tokens` 这类 API 单价。
     """
     t = text or ""
     if kind != "raw":
@@ -138,6 +160,9 @@ def normalize_text(
         except Exception:  # noqa: BLE001
             t = _TAG_RE.sub(" ", t)
     t = _strip_relative_times(t)
+    t = _strip_cookie_labels(t)
+    if drop_seat_prices:
+        t = _strip_subscription_seat_prices(t)
     for pat in ignore_patterns:
         t = pat.sub(" ", t)
     t = _WS_RE.sub(" ", t)
@@ -160,6 +185,22 @@ def _strip_relative_times(text: str) -> str:
     for pat in _RELATIVE_TIME_RES:
         t = pat.sub(" ", t)
     return t
+
+
+def _strip_cookie_labels(text: str) -> str:
+    """去掉 Cookie / privacy 横幅的整行标签，避免 Your privacy choices ↔ Manage Cookies 误报。"""
+    return _COOKIE_LABEL_RE.sub(" ", text or "")
+
+
+def _strip_subscription_seat_prices(text: str) -> str:
+    """去掉本地化 ChatGPT 席位月费行，保留 API token / 分钟单价。"""
+    kept: list[str] = []
+    for ln in (text or "").splitlines():
+        raw = ln.strip()
+        if raw and any(pat.match(raw) for pat in _SEAT_PRICE_LINE_RES):
+            continue
+        kept.append(ln)
+    return "\n".join(kept)
 
 
 def _strip_page_chrome(soup: Any) -> None:
@@ -530,7 +571,12 @@ def run_web_monitors(
             ignore = _compile_ignores(
                 default_ignore_raw + list(mon.get("ignore_patterns") or [])
             )
-            normalized = normalize_text(outcome.text, ignore, kind=outcome.kind)
+            normalized = normalize_text(
+                outcome.text,
+                ignore,
+                kind=outcome.kind,
+                drop_seat_prices=bool(mon.get("drop_subscription_seat_prices")),
+            )
             digest = content_hash(normalized)
             excerpt = normalized[:500]
             prev = db.get_page_snapshot(mid)

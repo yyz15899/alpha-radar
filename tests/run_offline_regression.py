@@ -302,6 +302,8 @@ def test_web_watcher_noise() -> None:
         test_claude_pricing_chrome_and_ab_copy,
         test_claude_real_changelog_edit_detected,
         test_extract_version_rebaseline_no_alert,
+        test_openai_pricing_currency_and_cookie_jitter_same_hash,
+        test_openai_pricing_real_api_rate_change_detected,
         test_relative_time_plus_real_change_detected,
         test_relative_time_same_hash,
     )
@@ -312,6 +314,8 @@ def test_web_watcher_noise() -> None:
         ("Claude 导航/页脚/促销卡抖动不误报", test_claude_chrome_oscillation_ignored),
         ("Claude changelog 真实更新仍检出", test_claude_real_changelog_edit_detected),
         ("Claude pricing 外壳与 A/B 文案不误报、改价仍检出", test_claude_pricing_chrome_and_ab_copy),
+        ("OpenAI pricing 地区货币与 Cookie 标签抖动不误报", test_openai_pricing_currency_and_cookie_jitter_same_hash),
+        ("OpenAI API 真实单价变化仍检出", test_openai_pricing_real_api_rate_change_detected),
         ("提取规则升级只重建基线不告警", test_extract_version_rebaseline_no_alert),
     ]
     for label, fn in cases:

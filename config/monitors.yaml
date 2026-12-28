@@ -51,7 +51,8 @@ monitors:
     role: primary
     fetch: http
     extract: raw_embedded
-    note: "会跳转到 openai.com/business/pricing/#api。API 单价（如 Input: $x / 1M tokens）在原始 HTML 的脚本数据中，可见文本里只有席位价格。"
+    drop_subscription_seat_prices: true
+    note: "会跳转到 openai.com/business/pricing/#api。API 单价（如 Input: $x / 1M tokens）在原始 HTML 的脚本数据中，可见文本里只有席位价格。席位月费会随 runner 地区显示 USD/CAD/JPY，归一化时丢弃席位价，保留 API 美元单价。"
   - id: openai_python_releases
     name: "openai-python SDK Releases"
     vendor: openai
