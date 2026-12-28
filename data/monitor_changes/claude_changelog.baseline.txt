@@ -8,18 +8,22 @@ Claude Cowork
 Claude Duet
 Claude Platform
 Claude Tag
+More from Claude
 Specialized
+Capabilities
+Extensions
+Models
+Product announcement
+Introducing Claude Duet
+Claude Duet is now available on Pro, Max, Ultra, and Team plans in supported countries, with no waitlist.
 Claude Security
 Claude Science
-Capabilities
 Artifacts
 Plugins
 Skills
-Extensions
 Claude in Chrome
 Claude for Google Workspace
 Claude for Microsoft 365
-Models
 Mythos (including Fable)
 Opus
 Sonnet
@@ -36,30 +40,42 @@ Claude Ship
 Code Review
 Managed Agents
 For developers
+Docs and reference
+Learn and community
+Featured story
+Stripe
+Stripe deploys Claude Code to 1,370 engineers with zero-configuration enterprise rollout
 Changelog
+Cookbooks
+Platform Docs
 Claude Academy
 Community
-Cookbooks
 Developer blog
-Platform Docs
 Developer docs
 Console
 Enterprise
-Enterprise
+Products
 Overview
 Claude Code for Enterprise
 Claude Platform
 Claude Ship
+Solutions
 Use Cases
+Departments
+Industries
+More for enterprises
+Claude Partner Network
+Startup program
+Featured story
+Palo Alto Networks
+Palo Alto Networks accelerates secure software development with Claude and Google Cloud
 AI Agents
 Coding
 Commerce
-Departments
 Customer support
 Cybersecurity
 Legal
 Sales
-Industries
 Financial advisors
 Financial services
 Government
@@ -69,11 +85,8 @@ K-12 teachers
 Life sciences
 Manufacturing
 Nonprofits
-More for enterprises
-Claude Partner Network
-Startup program
 Browse marketplace
-Customers
+Customer stories
 Contact sales
 Resources
 Insights
@@ -82,19 +95,27 @@ Articles
 Webinars
 Changelog
 Customer stories
-Marketplace
 Anthropic news
+Go further
 Learn
+Events
+Community
+Marketplace
+Featured article
+The AI-native SDLC playbook
+How to transform your software development lifecycle with AI—stage by stage.
 Claude Academy
 Courses
 Tutorials
 Use cases
-Connect
-Events
-Community
 Pricing
-Overview
+Plans
+Individual
+Team & Enterprise
 API
+Help choosing
+Not sure which plan fits?
+Chat with a buying specialist
 Login
 Contact sales
 Try Claude
@@ -365,6 +386,7 @@ Startups
 Developers
 Developer docs
 Developer blog
+Changelog
 Community
 Console
 Engineering at Anthropic
@@ -465,6 +487,7 @@ Startups
 Developers
 Developer docs
 Developer blog
+Changelog
 Community
 Console
 Engineering at Anthropic
