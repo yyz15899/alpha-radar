@@ -1,3 +1,7 @@
+v3.77.0
+https://github.com/openai/openai-python/releases/tag/v3.77.0
+2026-12-30T20:52:45Z
+---
 v3.76.1
 https://github.com/openai/openai-python/releases/tag/v3.76.1
 2026-12-23T03:12:19Z
@@ -33,7 +37,3 @@ https://github.com/openai/openai-python/releases/tag/v3.71.0
 v3.70.0
 https://github.com/openai/openai-python/releases/tag/v3.70.0
 2026-12-16T01:52:35Z
----
-v3.69.1
-https://github.com/openai/openai-python/releases/tag/v3.69.1
-2026-12-14T22:08:00Z
