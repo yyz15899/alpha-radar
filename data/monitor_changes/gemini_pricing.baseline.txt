@@ -462,9 +462,11 @@ $9.00, prompts > 200k
 * **Agentic video understanding:** When using agentic video understanding,
 * **Document token billing:** Tokens for the `DOCUMENT` modality (for example,
 * **Grounding with Google Search:** Billed per search query at the rates
-* **Search Grounding rate limits:** On the Gemini Developer API, Grounding
+* **Search Grounding rate limits and query billing:** On the Gemini Developer
 * **Session time:** You pay per second (rounded down to whole seconds) from
 * **Thinking tokens:** When the model reasons in the background or calls a
+* A customer-submitted request to Gemini may result in one or
+* A customer-submitted request to Gemini may result in one or
 * A customer-submitted request to Gemini may result in one or
 * A customer-submitted request to Gemini may result in one or
 * A customer-submitted request to Gemini may result in one or
@@ -509,6 +511,7 @@ $9.00, prompts > 200k
 * Estimated pricing is based on 25 audio tokens per second
 * Estimated pricing is based on 25 audio tokens per second
 * Estimated pricing is based on 25 audio tokens per second
+* For Gemini 3 and newer models, a customer-submitted request
 * Free input & output tokens
 * Google AI Studio access
 * Google AI Studio usage is free of charge in all [available
@@ -526,6 +529,7 @@ $9.00, prompts > 200k
 * Provisioned throughput
 * Volume-based discounts (based on usage)
 * `gemini-live-duplex-1` (released on `v1beta`) is available
+** A customer-submitted request to Gemini may result in one
 ** A customer-submitted request to Gemini may result in one
 ** A customer-submitted request to Gemini may result in one
 ** A customer-submitted request to Gemini may result in one
@@ -603,54 +607,54 @@ $9.00, prompts > 200k
 1,500 RPD (free, limit shared with Flash RPD), then $35 / 1,000 grounded
 1,500 RPD free (limit shared for Flash and Flash-Lite)
 1,500 RPD free (limit shared for Flash and Flash-Lite).
-1,500 requests per day (RPD) per project on the Gemini Developer API.)
+1,500 grounded API requests per day (RPD) per project on the Gemini Developer
 10,000 RPD free for Pro.
 16 kHz PCM audio, 1,000-term custom vocabulary, and Smart transcription across
 16:9 video with synchronized 48 kHz stereo audio on the
 2520 tokens and are equivalent to $0.151 per image.
 3.1 Flash Lite Image model is designed for ultra-low latency and cost-effective
-5,000 free search requests per month (shared across all Gemini 3 and newer
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models),
-5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+5,000 free search queries per month (shared across all Gemini 3 and newer
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models),
+5,000 free search queries per month (shared across all Gemini 3 and newer models), then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+5,000 free search queries per month (shared across all Gemini 3 and newer models), then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+5,000 free search queries per month (shared across all Gemini 3 and newer models), then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
 5,000 requests per month (free, shared across all Gemini 3 and newer models), then
 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
 5,000 requests per month (free, shared across all Gemini 3 and newer models), then $14 / 1,000
@@ -732,6 +736,8 @@ A cost-efficient model, optimized for high-volume agentic tasks, translation,
 A native image generation model, optimized for speed, flexibility, and
 A small and cost effective model, built for at scale usage.
 API (WebRTC and WebSocket) and `BidiGenerateContent`. Available on both the Free
+API, Grounding with Google Search on Gemini 3 and newer models is billed per
+API.)
 API](/docs/embeddings)
 API](/docs/embeddings)
 Agent usage costs are calculated based on the underlying token consumption and
@@ -981,6 +987,7 @@ Flex inference, or Priority inference.
 Flex, and $4.50 per 1M tokens for Priority).
 For developers and small projects getting started with the Gemini API.
 For enterprise deployments, powered by
+For high-volume production workloads requiring higher daily limits, consider
 For production applications that require higher volumes and advanced features.
 Free
 Free Tier
@@ -1198,9 +1205,9 @@ Gemini Enterprise Agent Platform. For Gemini Enterprise Agent Platform
 Gemini Robotics ER 2 Streaming is a vision-language model endpoint for robotics
 Gemini Robotics ER 2, short for Gemini Robotics Embodied Reasoning 2, is a
 Gemini always apply. Rate limits are subject to change.
-Google Search is not charged as input tokens.
-Google Search is not charged as input tokens.
-Google Search is not charged as input tokens.
+Google Search is not charged as input tokens. See [Counting billed search
+Google Search is not charged as input tokens. See [Counting billed search
+Google Search is not charged as input tokens. See [Counting billed search
 Google's family of legacy music generation models.
 Google's music generation and editing model for 48 kHz stereo songs up to 5
 Google's music generation model.
@@ -1245,11 +1252,6 @@ Grounding with Google Search
 Grounding with Google Search
 Grounding with Google Search
 Grounding with Google Search
-Grounding with Google Search
-Grounding with Google Search
-Grounding with Google Search
-Grounding with Google Search
-Grounding with Google Search
 Grounding with Google Search*
 Grounding with Google Search*
 Grounding with Google Search*
@@ -1282,6 +1284,11 @@ Grounding with Google Search*
 Grounding with Google Search*
 Grounding with Google Search*
 Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search*
+Grounding with Google Search**
 Grounding with Google Search***
 Grounding with Google Web and Image Search**
 Grounding with Google Web and Image Search**
@@ -1620,10 +1627,10 @@ Not available
 Not available
 Not available
 Not available
-Not available
-Not available
 Not available for Pro.
 Not available for Pro.
+Not available**
+Not available**
 Not available**
 Not available**
 Not available**
@@ -2081,7 +2088,7 @@ Without standby, an open session bills at the full session rate even when
 [Gemini Transcribe Live 1](/docs/pricing#gemini-transcribe-live-1).
 [Get started for Free](https://aistudio.google.com)
 [Google Maps](/docs/maps-grounding#pricing-and-rate-limits)
-[Google Search](/docs/google-search#pricing)
+[Google Search](/docs/google-search#pricing)*
 [Interactions API](/docs/genie), available on the paid tier of the Gemini API.
 [Managed agents in Gemini API](/docs/agents)
 [Models](/docs/models) page for which tools are available to each model.
@@ -2349,6 +2356,7 @@ audio outputs with better pacing, voice naturalness, verbosity, and mood.
 available to developers on the paid tier of the Gemini API.
 calculated at a rate of 5,792 tokens per second of 720p video. Under Standard
 capabilities, and vibe-coding.
+charged for each individual search query performed. See [Counting billed search
 complex software engineering, knowledge work, and science workflows, featuring a
 configurable thinking levels, over 2,000 preset voices, and Proactive Video.
 consume 3,780 tokens ($0.113 per image for Standard, $0.0567 for Batch). Output
@@ -2358,7 +2366,6 @@ context window, five configurable thinking levels, and automatic video
 contextual understanding.
 contextual understanding. **Text input and output** is priced the same as
 conversation and **thinking tokens** for background reasoning and tool calls.
-daily rate limit of 1,500 requests per day (RPD) per project across all paid
 detached `gemini-live-duplex-1` sessions also terminate automatically after the
 details.
 distinctions for Search Grounding (retrieved tokens excluded) versus
@@ -2408,7 +2415,9 @@ low-latency, controllable speech generation.
 low-latency, controllable speech generation.
 mathematical and scientific problem solving, high factual accuracy, autonomous
 minutes, instrumental audio references, and iterative song and stem editing.
-models), then $14 per 1,000 requests. (Subject to a default daily cap of
+models), then $14 per 1,000 search queries. (Subject to a default daily cap of
+more queries to Google Search. You will be charged for each individual search
+more queries to Google Search. You will be charged for each individual search
 more queries to Google Search. You will be charged for each individual search
 more queries to Google Search. You will be charged for each individual search
 more queries to Google Search. You will be charged for each individual search
@@ -2442,11 +2451,13 @@ or more queries to Google Search. You will be charged for each individual search
 or more queries to Google Search. You will be charged for each individual search
 or more queries to Google Search. You will be charged for each individual search
 or more queries to Google Search. You will be charged for each individual search
+or more queries to Google Search. You will be charged for each individual search
 output, and intermediate input / reasoning tokens generated during agentic
 output, and intermediate input / reasoning tokens generated during agentic
 output, and intermediate input / reasoning tokens generated during agentic
 page](https://cloud.google.com/products/gemini-enterprise-agent-platform).
 parallel subagents, and complex everyday tasks, featuring a unified 1M-token
+per project across all paid tiers, resetting daily at midnight Pacific Time.
 per second (`~$6.05` per minute). Always call `complete()` to end an active
 precisely, supporting agentic orchestration of robots, video progress
 preview period.
@@ -2458,33 +2469,68 @@ prompts
 prompts
 prompts
 prompts
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
-query performed.
+queries](/docs/google-search#counting-billed-search-queries)) and is subject
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
+queries](/docs/google-search#counting-billed-search-queries).
 query performed. Retrieved context (text or images) provided by Grounding with
 query performed. Retrieved context (text or images) provided by Grounding with
 query performed. Retrieved context (text or images) provided by Grounding with
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
+query performed. See [Counting billed search
 question adds tokens for its own instructions, criteria, and formatting, and
 question adds tokens for its own instructions, criteria, and formatting, and
 rate of approximately $0.0032 per min ($0.19 per hour) for Gemini Transcribe 1.
@@ -2523,6 +2569,7 @@ search queries.
 search queries.
 search queries.
 search queries.
+search query (see [Counting billed search
 seconds of video generation and editing with native audio, now generally
 seconds). After the conversation has been quiet for that long, the session
 segments). See [Agentic video
@@ -2536,48 +2583,49 @@ the
 the Live Interactions API (WebRTC and WebSocket). Available on both the Free
 the moment the session connects until it disconnects. This covers
 the preview period.
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
-then $14 per 1,000 requests for text and image-based grounding (subject to a [daily cap](/docs/pricing#pricing-for-tools) of 1,500 requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries for text and image-based grounding (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries for text and image-based grounding (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
+then $14 per 1,000 search queries for text and image-based grounding (subject to a default [daily cap](/docs/pricing#pricing-for-tools) of 1,500 grounded API requests per day).
 thinking tokens it uses.
-tiers, resetting daily at midnight Pacific Time. For high-volume production
 timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart
 to $0.067 per image. Output images at 2K (2048x2048px) consume 1680 tokens and
+to Gemini may result in one or more queries to Google Search. You will be
+to a default daily rate limit of 1,500 grounded API requests per day (RPD)
 to follow.
 token usage is variable based on the content loaded by the model rather than
 tokens (including thoughts and function calls). Audio and video the model
@@ -2592,12 +2640,11 @@ understanding, multi-robot collaboration, and advanced spatial reasoning.
 understanding](/docs/video-understanding#agentic-video-understanding).
 unified 1M-token context window and long-decode generation up to 1M tokens.
 usage of the tools.
+using
 video output tokens), this equates to an effective rate of approximately `$0.10`
 vision-language model endpoint that enables robots to understand their environments
 which provides a default quota of 1,000,000 search queries per day.
 window and long-decode generation up to 1M tokens.
-with Google Search on Gemini 3 and newer models is subject to a default
-workloads requiring higher daily limits, consider using
 | --- | --- |
 | Connected, talking or silent | Audio (or audio + video) rate, per second |
 | Ended (`interaction.complete`) or detached (`interaction.disconnect`) | $0 |
